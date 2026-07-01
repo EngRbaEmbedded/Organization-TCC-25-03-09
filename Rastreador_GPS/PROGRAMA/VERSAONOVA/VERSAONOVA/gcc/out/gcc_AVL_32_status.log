@@ -1,0 +1,189 @@
+ 
+---------------------------------------
+ 
+... Creation of dependency graph : ../out/gcc_AVL_32.dep
+Sun Mar  1 17:38:14 ESAST 2009
+ 
+---------------------------------------
+ 
+... Build sources filtering rules for gcc_AVL_32 via ../out/gcc_AVL_32.flt
+Sun Mar  1 17:38:14 ESAST 2009
+---------------------------------------
+ 
+ 
+---------------------------------------
+ 
+Get ../../src/appli.c appli.c
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_global.h adl_global.h
+Get c:/OpenAT/V302/TgtGen/WmHeader/wm_types.h wm_types.h
+Get c:/OpenAT/V302/TgtGen/WmHeader/wm_stdio.h wm_stdio.h
+Get c:/OpenAT/V302/TgtGen/WmHeader/wm_remote.h wm_remote.h
+Get c:/OpenAT/V302/TgtGen/WmHeader/wm_list.h wm_list.h
+Get c:/OpenAT/V302/TgtGen/WmHeader/wm_snd.h wm_snd.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_str.h adl_str.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_at.h adl_at.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_traces.h adl_traces.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_memory.h adl_memory.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_error.h adl_error.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_flash.h adl_flash.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gpio.h adl_gpio.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_bus.h adl_bus.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_fcm.h adl_fcm.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_AppliInit.h adl_AppliInit.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_UnSoHandler.h adl_UnSoHandler.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_RspHandler.h adl_RspHandler.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_CmdHandler.h adl_CmdHandler.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_CmdStackHandler.h adl_CmdStackHandler.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_TimerHandler.h adl_TimerHandler.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_sim.h adl_sim.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_sms.h adl_sms.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_call.h adl_call.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gprs.h adl_gprs.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_safe.h adl_safe.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_ad.h adl_ad.h
+Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gps.h adl_gps.h
+Get ../../inc/ed_common.h ed_common.h
+Get ../../inc/ed_socket.h ed_socket.h
+Get ../../inc/ed_dialup.h ed_dialup.h
+Get ../../inc/ed_gprs.h ed_gprs.h
+Get ../../inc/ed_udpsocket.h ed_udpsocket.h
+Get ../../inc/ipconnect.h ipconnect.h
+Get ../../inc/ed_msgcodes.h ed_msgcodes.h
+... Compiling appli.c
+ 
+ 
+---------------------------------------
+ 
+    Copy all needed library and object files
+ 
+ Make links C:/OpenAT/OtherLibs/TCPIP/v3.02/gcc_eDLib_302.lib ../out/gcc_eDLib_302.lib
+ Make links /cygdrive/c/OpenAT/V302/TgtGen/Adl/Library/gcc_wmadl_302.b03.lib ../out/gcc_wmadl_302.b03.lib
+---------------------------------------
+ 
+... Link step in progress ...
+ 
+Sun Mar  1 17:38:21 ESAST 2009
+ 
+... Link gcc_AVL_32.bin ...
+ 
+    Extract gcc_AVL_32.bin from gcc_AVL_32.axf (or from gcc_AVL_32.elf if Gcc ARM compiler is used)
+ 
+    Update symbol file -> ../out/s
+    Compress gcc_AVL_32.bin to gcc_AVL_32.wpb for DWLWIN application
+    Compress gcc_AVL_32.axf to gcc_AVL_32_axf.zip in ZIP format
+---------------------------------------
+ 
+ 
+... Make TMT directory ...
+Sun Mar  1 17:38:25 ESAST 2009
+ Make links ../out/s ../out/tmt/symbolfiles/s
+ Create ../out/tmt/config/DiagnoseTips.ini
+ Create ../out/tmt/config/MokaWatches.ini
+ Create ../out/tmt/config/RemoteDefs.ini
+ Create ../out/tmt/gcc.wks
+ 
+ No remote trace file found
+ 
+ Create TMT archive file
+  adding: s (176 bytes security) (deflated 66%)
+enter new zip file comment (end with .):
+current zip file comment is:
+[Binary Information]
+Stack Version = Open-AT
+Customer Version = gcc
+Binary Name = pro-lib.bin
+Size = 
+Date = Sun Mar 01 2009
+Time = 00:00:00
+enter new zip file comment (end with .):
+current zip file comment is:
+[Binary Information]
+Stack Version = Open-AT
+Customer Version = gcc
+Binary Name = pro-lib.bin
+Size = 
+Date = Sun Mar 01 2009
+Time = 00:00:00
+enter new zip file comment (end with .):
+  adding: DiagnoseTips.ini (176 bytes security) (deflated 87%)
+current zip file comment is:
+[Binary Information]
+Stack Version = Open-AT
+Customer Version = gcc
+Binary Name = pro-lib.bin
+Size = 
+Date = Sun Mar 01 2009
+Time = 00:00:00
+enter new zip file comment (end with .):
+  adding: MokaWatches.ini (176 bytes security) (deflated 67%)
+current zip file comment is:
+[Binary Information]
+Stack Version = Open-AT
+Customer Version = gcc
+Binary Name = pro-lib.bin
+Size = 
+Date = Sun Mar 01 2009
+Time = 00:00:00
+enter new zip file comment (end with .):
+  adding: RemoteDefs.ini (176 bytes security) (deflated 74%)
+current zip file comment is:
+[Binary Information]
+Stack Version = Open-AT
+Customer Version = gcc
+Binary Name = pro-lib.bin
+Size = 
+Date = Sun Mar 01 2009
+Time = 00:00:00
+enter new zip file comment (end with .):
+ Rename ../out/tmt/zip_tmt.zip ../out/tmt/gcc.zip
+ 
+---------------------------------------
+ 
+ 
+ Keep only the TMT archive file in ../out/tmt
+ 
+ Remove ../out/tmt/e2p_csn.cso
+ Remove ../out/tmt/sys_ftr.ho
+ Remove ../out/tmt/wm_ftr.ho
+ Remove ../out/tmt/remtrace.csv
+ Remove ../out/tmt/backtraces.axf
+ Remove ../out/tmt/backtraces64k.axf
+ Remove ../out/tmt/remtrace_full.csv
+ Remove ../out/tmt/symbolfiles directory
+ Remove ../out/tmt/config directory
+ 
+... Create binary in X-MODEM format from gcc_AVL_32.bin ...
+ 
+Sun Mar  1 17:38:27 ESAST 2009
+ 
+---------------------------------------
+... Build gcc_AVL_32.dwl ...
+ 
+
+-------------------------------------------------
+genBin : Version v1a06 Copyright (c) WAVECOM
+genBin : Debut 01/03/09 18:38:27
+
+genBin : Fin   01/03/09 17:38:27
+---------------------------------------
+ 
+ 
+Sun Mar  1 17:38:28 ESAST 2009
+---------------------------------------
+ Generation done with SGT v1.2.11
+ Binary files created :
+                        gcc_AVL_32.bin
+                        pro-dwl.bin
+ Binary files in Xmodem format :
+                        gcc_AVL_32.dwl
+ Compiler keyword     : gcc_arm
+ Compiler release     : GCC ARM
+ C compiler path      : /cygdrive/c/OpenAT/Tools/GCC/bin/arm-elf-gcc
+ ASM compiler path    : /cygdrive/c/OpenAT/Tools/GCC/bin/arm-elf-gcc
+ customer release      : gcc
+ Name of the current directory : gcc
+ Log file             : ../out/gcc_AVL_32_status.log
+ Release of the environement : CYGWIN_NT-5.1 TOSHIBAO 1.5.10(0.116/4/2) 2004-05-25 22:07 i686 unknown unknown Cygwin
+---------------------------------------
+ 
+ 

@@ -1,0 +1,3 @@
+-inc $(WMATHOME)/Samples/basic/Common/itf
+-extobj $(WMATHOME)/Samples/basic/Common/src
+-objpref ip_ping

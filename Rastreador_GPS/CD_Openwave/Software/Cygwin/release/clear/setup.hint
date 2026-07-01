@@ -1,0 +1,3 @@
+sdesc: "Clears the screen"
+category: Utils
+requires: cygwin

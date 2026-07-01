@@ -1,0 +1,3 @@
+sdesc: "GCC C++ compiler"
+category: Devel
+requires: cygwin ash binutils w32api mingw-runtime libintl2 gcc-mingw-g++ gcc

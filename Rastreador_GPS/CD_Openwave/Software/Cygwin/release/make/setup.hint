@@ -1,0 +1,3 @@
+sdesc: "The GNU version of the 'make' utility"
+category: Devel
+requires: cygwin fileutils ash libintl2 libiconv2

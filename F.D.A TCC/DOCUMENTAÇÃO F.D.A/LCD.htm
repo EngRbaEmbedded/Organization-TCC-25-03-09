@@ -1,0 +1,52 @@
+<html><head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<meta name="Generator" content="Microsoft Word 97">
+<title>Rotinas para LCD</title>
+</head><body link="#0000ff" vlink="#800080">
+
+<b><font size="6">
+<p align="center">Rotinas para LCD</p>
+</font><font size="5"></font></b><p align="center"><b><font size="5">Introdução</font></b></p>
+<b><font size="5"></font></b><font size="5"></font><p align="justify">Hoje
+em dia, é muito fácil encontrar na Internet rotinas para comunicação
+com LCD’s (Displays de cristal líquido), mas grande parte não funciona
+(ou funciona mal) ou então é lenta, ‘pendurando’ o microcontrolador por
+muitos milissegundos, o que pode ser muito crítico no projeto.</p>
+<h4 align="justify">Mas por que estas rotinas são lentas?</h4>
+<p align="justify">O LCD, como todo circuito lógico, leva um tempo de
+alguns mili ou microsegundos para realizar cada uma de suas operações.
+Durante este tempo, ele não pode receber dados ou comandos, então os
+desenvolvedores enviam um dado ou comando para o LCD e logo após isso,
+chamam uma rotina de delay (uma rotina de delay serve para gerar um
+‘atraso’ de tempo, ou seja, um tempo no qual o microcontrolador não faz
+nada) que dura alguns milissegundos (para esperar o LCD ficar livre),
+mas isto gera desperdício de tempo, pois o LCD pode já estar livre para
+recepção de dados e comandos antes do fim da rotina, então, o sistema
+fica ‘parado’ esperando a rotina de ‘delay’ acabar.</p>
+<h4 align="justify">Então, qual a solução?</h4>
+<p>A solução é simples:</p>
+<p align="justify">Os módulos LCD baseados no controlador HD44780
+possuem um ‘flag’ (sinalizador) chamado de ‘Busy Flag’, que indica se o
+LCD está ocupado (processando algum dado ou comando) ou se está livre
+para recepção. Para evitar desperdício de tempo, as rotinas que estão
+aqui para download, seguem SEMPRE este processo: põe-se no acumulador W
+o dado/comando que se deseja enviar; chama-se a rotina de comunicação
+adequada; ao término da rotina de comunicação é chamada outra rotina
+que testa o ‘Busy Flag’ e só retorna quando o LCD estiver livre.
+Fazendo isto, gastamos apenas o tempo necessário à execução da rotina
+de comunicação + o tempo de realização da operação pelo LCD, o que não
+gera desperdícios de tempo.</p>
+<b><font size="5"></font></b><p align="center"><b><font size="5">Os Circuitos</font></b></p>
+<b><font size="5"></font></b><font size="5"></font><p align="center">Estes são os circuitos que devem ser usados com as rotinas (as figuras já estão no arquivo zip)<br>
+<img src="LCD_files/Circuito4.gif" height="365" width="432"><br>
+<img src="LCD_files/Circuito8.gif" height="368" width="433"><br>
+<img src="LCD_files/Circuito4_877.gif" height="446" width="432"><br>
+<img src="LCD_files/Circuito8_877.gif" height="446" width="432"></p>
+<b><font size="5"></font></b><p align="center"><b><font size="5"><a name="rotinas">As Rotinas</a></font></b></p>
+<b><font size="5"><a name="rotinas"></a></font></b><p align="center"><b><a name="rotinas">Todas as rotinas são fartamente comentadas, facilitando seu entendimento.</a></b></p><b><a name="rotinas"></a></b>
+<p><a href="http://www.eletronica.etc.br/igor/lcd/lcd4.zip"><img src="LCD_files/Image2.gif" border="0" height="18" width="31">LCD4.zip:</a> Rotina de comunicação em 4 bits para PIC 16F84. <a href="http://www.eletronica.etc.br/igor/lcd/lcd4.html">Ler</a></p>
+<p><a href="http://www.eletronica.etc.br/igor/lcd/lcd8.zip"><img src="LCD_files/Image2.gif" border="0" height="18" width="31">LCD8.zip:</a> Rotina de comunicação em 8 bits para PIC 16F84. <a href="http://www.eletronica.etc.br/igor/lcd/lcd8.html">Ler</a></p>
+<p><a href="http://www.eletronica.etc.br/igor/lcd/lcd4_877.zip"><img src="LCD_files/Image2.gif" border="0" height="18" width="31">LCD4_877.zip:</a> Rotina de comunicação em 4 bits para PIC 16F877. <a href="http://www.eletronica.etc.br/igor/lcd/lcd4_877.html">Ler</a></p>
+<p><a href="http://www.eletronica.etc.br/igor/lcd/lcd8_877.zip"><img src="LCD_files/Image2.gif" border="0" height="18" width="31">LCD8_877.zip:</a> Rotina de comunicação em 8 bits para PIC 16F877. <a href="http://www.eletronica.etc.br/igor/lcd/lcd8_877.html">Ler</a></p>
+<p align="center"><a href="javascript:history.back(1);"><img src="LCD_files/Image6.gif" border="0" height="18" width="31">Página Anterior</a></p></body></html>

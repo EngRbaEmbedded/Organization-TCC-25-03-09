@@ -1,0 +1,11 @@
+Bill of Material for F.D.A+GPS.PrjPCB
+On 4/8/2009 at 07:08:00
+
+ Comment             Pattern     Quantity  Components
+------------------------------------------------------------------------------
+ 1N4148              DO-35            1    D1                           High Conductance Fast Diode 
+ 94SL475X0010ABP     A'               1    C5                           Solid Aluminum Capacitor with Organic Semiconductor Electrolyte: 4.7uF, 10V, Bulk Pack 
+ MAX3222CWN          WSO18_N          1    U1                           3.0V TO 5.5V, Low-Power, up to 1Mbps, True RS-232 Transceiver Using Four 0.1µF External Capacitor 
+ Res1                AXIAL-0.3        5    R2, R3, R4, R5, R6           Resistor             
+ SIMCARD                              1    SC                                                
+ VP31BY104           VP31-2.5         5    C3, C4, C6, C7, C8           Dipped Radial Multilayer Ceramic Capacitor X7R: 100nF 

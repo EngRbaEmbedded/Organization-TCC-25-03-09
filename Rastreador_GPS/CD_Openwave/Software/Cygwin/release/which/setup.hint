@@ -1,0 +1,3 @@
+sdesc: "Displays where a particular program in your path is located"
+category: Base
+requires: cygwin

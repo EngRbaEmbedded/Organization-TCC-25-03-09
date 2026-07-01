@@ -1,0 +1,27 @@
+#==================
+# BASIC DO file
+#==================
+# Phase 1
+#------------------
+bus diagonal
+fanout 5
+#
+# Phase 2
+#------------------
+route 20
+clean 2
+#
+# Phase 3
+#------------------
+route 25 16
+clean 2
+#
+# Phase 4 - Cleanup
+#------------------
+filter 5
+#
+# Phase 5 - Final 
+#------------------
+recorner diagonal
+status_file
+

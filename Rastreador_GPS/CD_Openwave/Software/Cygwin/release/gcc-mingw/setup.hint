@@ -1,0 +1,3 @@
+sdesc: "Mingw32 support headers and libraries for GCC"
+category: Devel
+requires: gcc-mingw-core

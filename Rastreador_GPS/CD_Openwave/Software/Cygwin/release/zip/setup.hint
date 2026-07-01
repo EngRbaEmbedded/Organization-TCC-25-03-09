@@ -1,0 +1,7 @@
+category: Archive
+requires: cygwin
+sdesc: "A file compression and packaging utility compatible with PKZIP"
+ldesc: "The zip program is a compression and file packaging utility.  Zip is
+analogous to a combination of the UNIX tar and compress commands and is
+compatible with PKZIP (a compression and file packaging utility for
+MS-DOS systems).  This version DOES include encryption support."

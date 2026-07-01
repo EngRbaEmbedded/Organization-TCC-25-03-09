@@ -1,0 +1,8 @@
+sdesc: "The GNU sed stream editor"
+category: Base
+requires: ash cygwin libintl2 libiconv2
+ldesc: "The sed (Stream EDitor) editor is a stream or batch (non-interactive)
+editor.  Sed takes text as input, performs an operation or set of
+operations on the text and outputs the modified text.  The operations
+that sed performs (substitutions, deletions, insertions, etc.) can be
+specified in a script file or from the command line."

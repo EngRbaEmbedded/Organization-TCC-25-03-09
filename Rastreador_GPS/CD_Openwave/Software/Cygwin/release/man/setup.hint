@@ -1,0 +1,7 @@
+sdesc: "Man, apropos and whatis"
+ldesc: "The man page suite, including man, apropos, and whatis consists of
+programs that are used to read most of the documentation available on a Cygwin
+system. The whatis and apropos programs can be used to find documentation
+related to a particular subject."
+category: Base Doc System
+requires: ash cygwin fileutils gawk groff less libiconv2 mktemp

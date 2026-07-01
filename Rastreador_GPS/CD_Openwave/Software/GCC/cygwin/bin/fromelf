@@ -1,0 +1,14 @@
+#! /bin/bash
+
+# Create AXF file
+cp $1.elf $1.axf
+
+# Create log files
+rm -f $1_fromelf.err
+touch $1_fromelf.err
+
+# Generate bin
+$WMGCCHOME/bin/arm-elf-objcopy --strip-all --strip-debug --strip-unneeded --discard-all --weaken $1.elf $1.tmp 2>> $1_fromelf.err
+$WMGCCHOME/bin/arm-elf-objcopy --output-target binary $1.tmp $1.tmp2 2>> $1_fromelf.err
+dd if=$1.tmp2 of=$1.bin bs=4 conv=sync 2>> $1_fromelf.err
+rm -f $1.tmp $1.tmp2

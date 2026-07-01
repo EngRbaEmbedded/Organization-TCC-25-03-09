@@ -1,0 +1,218 @@
+#!/bin/sh
+
+#-------------------------------------#
+#  SGT (Software Generation Toolkit)  #
+#-------------------------------------#
+#                                     #
+#     Build some files for            #
+#   old SGT based on PolyMake         #
+#                                     #
+#  GDE 03/07/2003 v1.1                #
+#       check \MAK subdirectory       #
+#                                     #
+#  GDE 15/05/2002 v1.0                #
+#       creation                      #
+#                                     #
+#-------------------------------------#
+# $1: specific rules                  #
+# $2: target makefile / compiler type #
+#-------------------------------------#
+
+
+
+#-------------------------------------#
+# Script informations
+#-------------------------------------#
+export SCRIPT_SGT_VER=1.1
+export SCRIPT_SGT_DATE=03/07/2003
+export SCRIPT_SGT_USER=GDE
+export SCRIPT_SGT_NAME=old_sgt
+export SCRIPT_SGT_USAGE="Build some files for old SGT based on PolyMake"
+#-------------------------------------#
+
+
+
+#---------------------
+# Create and go to output directory
+#---------------------
+if [ -d mak ]
+then
+	mkdir -p -m775 out
+	cd out
+else
+	export MSG_ERROR_SCRIPT=0
+	export CMD_SCRIPT=Error
+fi
+#---------------------
+
+
+
+#-------------------------------------#
+# Parameters section
+#-------------------------------------#
+#---------------------
+# Parameter 1 -> option
+#---------------------
+if [ ! -z $1 ] && [ -z $CMD_SCRIPT ]
+then
+	if [ $1 = -v ]
+	then
+		export CMD_SCRIPT=Version
+	else
+		if [ $1 = -h ]
+		then
+			export CMD_SCRIPT=Help
+		else
+			if [ $1 = --help ]
+			then
+				export CMD_SCRIPT=Help
+			else
+				if [ $1 = -u ]
+				then
+					export CMD_SCRIPT=Usage
+				fi
+			fi
+		fi
+	fi
+fi
+
+
+#-------------------------------------#
+# if no option is defined, display help
+#-------------------------------------#
+if [ $# -eq 0 ] && [ -z $CMD_SCRIPT ]
+then
+	export CMD_SCRIPT=Help
+fi
+
+
+#-------------------------------------#
+# Process section
+#-------------------------------------#
+if [ -z $CMD_SCRIPT ] && [ ! -z $1 ]
+then
+	#---------------------
+	# Build list of file to link for current TARGET
+	#---------------------
+	if [ $1 = -lnk ]
+	then
+		if [ ! -z $2 ]
+		then
+			#---------------------
+			# Check the existance of TARGET_LIB
+			#---------------------
+			if ! [ -f ../mak/$2.mak ]
+			then
+				export MSG_ERROR_SCRIPT=1
+				export CMD_SCRIPT=Error
+			else
+				export TARGET_LIB=$2
+				
+				echo " "
+				echo "    $SCRIPT_SGT_USAGE"
+				echo "    Build list of file to link for $TARGET_LIB"
+				echo " "
+				make -f ../mak/gen.mak TARGET=$TARGET_LIB MAKEFILE=old_sgt.mak make_lnk
+				exit
+			fi
+		else
+			export MSG_ERROR_SCRIPT=2
+			export CMD_SCRIPT=Error
+		fi
+	fi
+		
+	#---------------------
+	# Build compiler option files with COMPILER_CODE
+	#---------------------
+	if [ $1 = -opt ]
+	then
+		if [ ! -z $2 ]
+		then
+			export COMPILER_CODE=$2
+		fi
+		
+		echo " "
+		echo "    $SCRIPT_SGT_USAGE"
+		echo "    Build compiler option files"
+		echo " "
+		make -f ../mak/gen.mak TARGET=misc USE_TARGET_FILE=OFF MAKEFILE=old_sgt.mak OPT_EXT=$COMPILER_CODE make_opt
+		exit
+	fi
+	
+fi
+
+
+
+#-------------------------------------#
+# Help script section
+#-------------------------------------#
+if [ -z $CMD_SCRIPT ]
+then
+	export CMD_SCRIPT=Version
+fi
+
+#---------------------
+# Usage
+#---------------------
+if [ $CMD_SCRIPT = Usage ]
+then
+	echo "  $SCRIPT_SGT_NAME	$SCRIPT_SGT_USAGE"
+	exit
+fi
+
+#---------------------
+# Version
+#---------------------
+echo " "
+echo "-------------------------------------"
+echo " '$SCRIPT_SGT_NAME' (release "$SCRIPT_SGT_VER") for SGT "$SGT_VER". Last update by "$SCRIPT_SGT_USER" on "$SCRIPT_SGT_DATE
+echo "  $SCRIPT_SGT_USAGE"
+if [ $CMD_SCRIPT = Version ]
+then
+	exit
+fi
+
+#---------------------
+# Simple help
+#---------------------
+if [ $CMD_SCRIPT = Help ]
+then
+	echo "-------------------------------------"
+	echo " $SCRIPT_SGT_NAME [-OPTION] [TARGET] [COMPILER_CODE]"
+	echo " "
+	echo "  -lnk  Build list of file to link for current TARGET"
+	echo "  -opt  Build compiler option files with COMPILER_CODE"
+	echo " "
+	echo "  -h | --help  Display this help "
+	echo "  -hm          Display more help about SGT" $SGT_VER
+	echo "  -v           Display the version of the current script"
+fi
+
+
+#-------------------------------------#
+# Error messages section
+#-------------------------------------#
+if [ $CMD_SCRIPT = Error ]
+then
+	if [ $MSG_ERROR_SCRIPT = 0 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : The root path is not a valid SGT directory. Please check for the \MAK sub-directory"
+	fi
+	if [ $MSG_ERROR_SCRIPT = 1 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : $2 or ../mak/$2.mak doesn't exist !"
+	fi
+	if [ $MSG_ERROR_SCRIPT = 2 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : TARGET parameter is missing !"
+	fi
+	echo " "
+	echo " Check your command line or see help section -> $SCRIPT_SGT_NAME -h"
+fi
+

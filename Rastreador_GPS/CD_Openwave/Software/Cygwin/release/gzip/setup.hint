@@ -1,0 +1,3 @@
+sdesc: "The GNU compression utility"
+category: Base
+requires: cygwin

@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="../../../../WebResources/OpenAT.css"/>
+    <title>
+Wavecom Open AT 3.02 sample - Keyboard Library</title>
+  </head>
+  <body><h1><a href="http://www.wavecom.com/home/index.php"><img border="0" width="250" height="23" src="../../../../WebResources/logo.gif"/></a><a href="../../../../readme.html" class="LinkH1">
+    Open AT 3.02
+</a>sample - Keyboard Library</h1><ul><li><a href="&#10;    #Changes" class="&#10;    IndexTable&#10;    ">Changes</a></li><li><a href="&#10;    #Library Description" class="&#10;    IndexTable&#10;    ">Library Description</a></li><li><a href="&#10;    #Library API" class="&#10;    IndexTable&#10;    ">Library API</a></li></ul><a name="Changes"><h2>Changes</h2></a><ul><li>V2.10 : Initial revision</li><li>V3.00 : No changes</li></ul><a name="Library Description"><h2>Library Description</h2></a>
+
+<p>
+ This Keyboard sample ADL Library provides allows ADL applications to receive
+keyboard events.
+</p>
+
+<a name="Library API"><h2>Library API</h2></a>
+<p>
+ All constants and APIs are defined by the <span class="code">keyboard.h</span> header file, which must
+be included by any application to allows it to use the Keyboard Library.
+</p><p>
+ The library will need the global variable bellow on link operation, to define
+the trace level on which will be displayed the Keyboard traces :
+ </p><p>
+ <ul class="code">
+    <span class="keyw">extern</span> <span class="type">u8</span>  <span class="code">key_TraceLevel</span>;<br/>
+ </ul>
+ </p><p>
+ The Keyboard APIs are defined bellow :
+</p>
+<a name="key_Subscribe">
+        &nbsp;
+    </a><span class="cmdtitle">key_Subscribe</span><br/>
+    &nbsp;<span class="apidescr">This API can be used to subscribe to Keyboard library.</span><ul class="code"><span class="type">void</span>&nbsp;
+                <span class="code">key_Subscribe</span>
+        (
+        <span class="type">key_Handler_f</span>&nbsp;
+            <span class="code">KeyHandler</span>,&nbsp;<span class="type">u32</span>&nbsp;
+            <span class="code">RepeatTickTime</span>,&nbsp;<span class="type">u32</span>&nbsp;
+            <span class="code">RepeatTickDelay</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>KeyHandler</b></td><td width="600">keyboard handler, to reveive key-pressed and
+              key-released events. (see bellow).</td></tr><tr><td width="100"><b>RepeatTickTime</b></td><td width="600">after a key is pressed, key-pressed events are
+              repeated each RepeatTickTime ticks period.</td></tr><tr><td width="100"><b>RepeatTickDelay</b></td><td width="600">the repeated events are generated after a
+              RepeatTickDelay ticks delay.</td></tr></table></ul>
+<a name="key_Handler_f">
+        &nbsp;
+    </a><span class="cmdtitle">key_Handler_f</span><br/>
+    &nbsp;<span class="apidescr">This type is used to define keyboard callbacks.</span><ul class="code"><span class="keyw">typedef</span>&nbsp;
+                <span class="type">void</span>
+                ( * <span class="code">key_Handler_f</span> )
+            
+        (
+        <span class="type">u8</span>&nbsp;
+            <span class="code">Key</span>,&nbsp;<span class="type">u8</span>&nbsp;
+            <span class="code">Pressed</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>Key</b></td><td width="600">Pressed or released key code</td></tr><tr><td width="100"><b>Pressed</b></td><td width="600">on <b>0</b> : key released event<br/>
+                                    on <b>1</b> : key pressed event</td></tr></table></ul>
+<a name="key_Unsubscribe">
+        &nbsp;
+    </a><span class="cmdtitle">key_Unsubscribe</span><br/>
+    &nbsp;<span class="apidescr">This API has to be used to unsubscribe from Keyboard Library.</span><ul class="code"><span class="type">void</span>&nbsp;
+                <span class="code">key_Unsubscribe</span>
+        (
+        <span class="type">key_Handler_f</span>&nbsp;
+            <span class="code">KeyHandler</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>KeyHandler</b></td><td width="600">subscribed keyboard handler.</td></tr></table></ul>
+
+<br/><p class="update">
+Updated : Mon Jun 13 08:58:42 CEST 2005
+</p></body>
+</html>

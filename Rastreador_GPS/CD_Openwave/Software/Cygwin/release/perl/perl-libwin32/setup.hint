@@ -1,0 +1,11 @@
+@ perl-libwin32
+curr: 0.191-1
+sdesc: "Perl extensions for using the Win32 API"
+category: "System" "Libs" "Interpreters"
+requires: perl cygwin
+ldesc: "Perl extensions for using the Win32 API.
+Included modules: Win32CORE, Win32API::File, Win32API::Net, Win32API::Registry,
+ChangeNotify, Clipboard, Console, Event, EventLog, File, FileSecurity, Gui,
+IPC, Internet, Job, Mutex, NetAdmin, NetResource, ODBC, OLE, PerfLib, Pipe,
+Process, Registry, Semaphore, Service, Shortcut, Sound, TieRegistry and
+WinError."

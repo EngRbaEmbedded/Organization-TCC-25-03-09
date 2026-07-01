@@ -1,0 +1,4 @@
+sdesc: "A set of important system configuration and setup files"
+ldesc: "A set of important system configuration and setup files"
+requires: ash fileutils sh-utils textutils findutils sed
+category: base

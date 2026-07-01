@@ -1,0 +1,72 @@
+#! /bin/bash
+
+# Makefiles / Workspaces synchronizer
+
+# Declarations
+declare -i SynchTS
+declare -i ScsTS
+
+# Check argument
+if [ -z "$1" ]
+then
+    echo no file name provided...
+    exit 1
+fi
+
+# Get Scs RootName
+ScsName=${1%.scs}
+
+# Check SCS
+if [ ! -f ${ScsName}.scs ]
+then
+    echo Unable to find ${ScsName}.scs file...
+    exit 2
+fi
+
+# Get SCS TimeStamp
+ScsTS=$(date -r ${ScsName}.scs +%s)
+
+# Check xsltproc
+if [ -z "$(which xsltproc 2> /dev/null)" ]
+then
+    echo xsltproc package not installed on this system...
+    exit 3
+fi
+
+# Browse synchronizer needs
+for SynchNeed in .mak $WMSYNCLIST
+do
+    # Check File existence
+    if [ -f ${ScsName}${SynchNeed} ]
+    then
+        # Get Timestamp
+        SynchTS=$(date -r ${ScsName}${SynchNeed} +%s)
+    else
+        # 0 Timestamp
+        SynchTS=0
+    fi
+    
+    # Parse convert script
+    ConvScript=${SynchNeed##*.}
+    
+    # Gets suffix
+    if [ "$SynchNeed" == _2002.vcproj ]
+    then
+        Suffix="_2002.vcproj"
+    else
+        Suffix=".${ConvScript}"
+    fi
+    
+    # Check if SCS is newer than current settings
+    if [ $ScsTS -gt $SynchTS ]
+    then
+        # Call update script
+        wm_scs2${ConvScript} ${ScsName}.scs ${SynchNeed}
+        
+        # Echo...
+        echo ${ScsName}$SynchNeed file updated from Software Common Settings...
+        
+        # Touch new file with SCS timestamp
+        touch -r ${ScsName}.scs ${ScsName}${Suffix}
+    fi
+done

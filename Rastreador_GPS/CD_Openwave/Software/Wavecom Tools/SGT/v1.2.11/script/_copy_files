@@ -1,0 +1,306 @@
+#!/bin/sh
+
+#-------------------------------------#
+#  SGT (Software Generation Toolkit)  #
+#-------------------------------------#
+#                                     #
+#      Copy a list of file from       #
+#      a directory to an other        #
+#                                     #
+#  GDE 04/11/2003 v4.0                #
+#       Make hard links instead       #
+#       of files copy                 #
+#                                     #
+#  GDE 03/07/2003 v3.1                #
+#       remove -hm option             #
+#                                     #
+#  GDE 22/04/2003 v3.0                #
+#       improve fonctionality         #
+#                                     #
+#  GDE 03/03/2003 v2.1                #
+#       add error output in log file  #
+#                                     #
+#  GDE 18/02/2003 v2.0                #
+#       improve fonctionality         #
+#       add new features              #
+#                                     #
+#  CRO 28/08/2002 v1.0                #
+#       creation                      #
+#                                     #
+#-------------------------------------#
+# $1: status log file                 #
+# $2: item resources                  #
+# $3: input directory                 #
+# $4: output directory                #
+# $5-n: file(s) to copy               #
+#-------------------------------------#
+
+
+
+#-------------------------------------#
+# Script informations
+#-------------------------------------#
+export SCRIPT_SGT_VER=3.1
+export SCRIPT_SGT_DATE=03/07/2003
+export SCRIPT_SGT_USER=GDE
+export SCRIPT_SGT_NAME=_copy_files
+export SCRIPT_SGT_USAGE="Copy a list of files from a directory to an other"
+#-------------------------------------#
+
+
+
+
+#-------------------------------------#
+# specific variable(s) section
+#-------------------------------------#
+export CP="cp -f -R"
+export CP_LN="ln -f"
+
+
+#-------------------------------------#
+# Parameters section
+#-------------------------------------#
+#---------------------
+# Parameter 4 -> output directory
+#---------------------
+if [ ! -z $4 ]
+then
+	export OUTPUT_PATH=$4
+else
+	# The output directory is not defined
+	export MSG_ERROR_SCRIPT=1
+	export CMD_SCRIPT=Error
+fi
+
+
+#---------------------
+# Parameter 3 -> input directory
+#---------------------
+if [ ! -z $3 ]
+then
+	if [ -d $3 ]
+	then
+		export INPUT_PATH=$3
+	else
+		# The output directory is not valid
+		export MSG_ERROR_SCRIPT=2
+		export CMD_SCRIPT=Error
+	fi
+else
+	# The output directory is not defined
+	export MSG_ERROR_SCRIPT=3
+	export CMD_SCRIPT=Error
+fi
+
+
+#---------------------
+# Parameter 2 -> Item resources
+#---------------------
+if [ ! -z $2 ]
+then
+	export ITEM_RESOURCES=$2
+else
+	# The item directory is not defined
+	export MSG_ERROR_SCRIPT=4
+	export CMD_SCRIPT=Error
+fi
+
+
+#---------------------
+# Parameter 1 -> Status log file or specific option
+#---------------------
+if [ ! -z $1 ]
+then
+	if [ $1 = -v ]
+	then
+		export CMD_SCRIPT=Version
+	else
+		if [ $1 = -h ]
+		then
+			export CMD_SCRIPT=Help
+		else
+			if [ $1 = --help ]
+			then
+				export CMD_SCRIPT=Help
+			else
+				if [ $1 = -u ]
+				then
+					export CMD_SCRIPT=Usage
+				else
+					export STATUS_FILE=$1
+				fi
+			fi
+		fi
+	fi
+fi
+
+
+#-------------------------------------#
+# if no option is defined, display help
+#-------------------------------------#
+if [ $# -eq 0 ]
+then
+	export CMD_SCRIPT=Help
+fi
+
+#-------------------------------------#
+# Process section
+#-------------------------------------#
+if [ -z $CMD_SCRIPT ] && [ ! -z $STATUS_FILE ] && [ ! -z $ITEM_RESOURCES ] && [ ! -z $INPUT_PATH ] && [ ! -z $OUTPUT_PATH ]
+then
+	#---------------------
+	# Create a directory
+	#---------------------
+	mkdir -p -m770 $OUTPUT_PATH
+
+	echo " "
+	echo " " >> $STATUS_FILE
+
+	if [ $# -eq 5 ]
+	then
+		list=`find $INPUT_PATH -iname "$5" -type f`
+		cpt=0;
+		for i in $list
+		do
+			cpt=`expr $cpt + 1`;
+		done
+		if [ $cpt = 0 ]
+		then
+			# No file found in $INPUT_PATH
+			export MSG_ERROR_SCRIPT=5
+			export CMD_SCRIPT=Error
+		else
+			#---------------------
+			# copy the input files to $OUTPUT_PATH
+			#---------------------
+			echo " Make links for some $ITEM_RESOURCES resources from $INPUT_PATH to $OUTPUT_PATH"
+			echo " Make links for some $ITEM_RESOURCES resources from $INPUT_PATH to $OUTPUT_PATH" >> $STATUS_FILE
+			for i in $list
+			do
+				$CP_LN $i $OUTPUT_PATH/`basename $i`;
+			done
+			echo "    $cpt files have been copied"
+			echo "    $cpt files have been copied" >> $STATUS_FILE
+		fi
+	else
+		#---------------------
+		# copy all files of the $INPUT_PATH
+		#---------------------
+		echo " Get all $ITEM_RESOURCES resources (files and all subdirectory) from $INPUT_PATH to $OUTPUT_PATH"
+		echo " Get all $ITEM_RESOURCES resources (files and all subdirectory) from $INPUT_PATH to $OUTPUT_PATH" >> $STATUS_FILE
+		$CP $INPUT_PATH/* $OUTPUT_PATH/
+	fi
+	if [ -z $CMD_SCRIPT ]
+	then
+		echo " "
+		echo " ----------------------------------"
+		echo " " >> $STATUS_FILE
+		echo " ----------------------------------" >> $STATUS_FILE
+		exit
+	fi
+fi
+
+
+echo " "
+
+
+#-------------------------------------#
+# Help script section
+#-------------------------------------#
+if [ -z $CMD_SCRIPT ]
+then
+	export CMD_SCRIPT=Version
+fi
+
+#---------------------
+# Usage
+#---------------------
+if [ $CMD_SCRIPT = Usage ]
+then
+	echo "  $SCRIPT_SGT_NAME    $SCRIPT_SGT_USAGE"
+	exit
+fi
+
+#---------------------
+# Version
+#---------------------
+echo "-------------------------------------"
+echo " '$SCRIPT_SGT_NAME' (release "$SCRIPT_SGT_VER") for SGT "$SGT_VER". Last update by "$SCRIPT_SGT_USER" on "$SCRIPT_SGT_DATE
+echo "  $SCRIPT_SGT_USAGE"
+if [ $CMD_SCRIPT = Version ]
+then
+	exit
+fi
+
+#---------------------
+# Simple help
+#---------------------
+if [ $CMD_SCRIPT = Help ]
+then
+	echo "-------------------------------------"
+	echo " $SCRIPT_SGT_NAME [LOG_FILE] [ITEM_RESOURCES] [INPUT_PATH] [OUTPUT_PATH] [LIST_FILES]"
+	echo " "
+	echo " If [LIST_FILES] is not defined"
+	echo " all files and recursivity mode are selected"
+	echo " "
+	echo "  -h | --help  Display this help "
+	echo "  -v           Display the version of the current script"
+fi
+
+
+
+#-------------------------------------#
+# Error messages section
+#-------------------------------------#
+if [ $CMD_SCRIPT = Error ]
+then
+	if [ $MSG_ERROR_SCRIPT = 1 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : The output directory is not defined !"
+		echo "-------------------------------------" >> $STATUS_FILE
+		echo " " >> $STATUS_FILE
+		echo "ERROR : The output directory is not defined !" >> $STATUS_FILE
+	fi
+	if [ $MSG_ERROR_SCRIPT = 2 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : The input directory : $3 is not valid !"
+		echo "-------------------------------------" >> $STATUS_FILE
+		echo " " >> $STATUS_FILE
+		echo "ERROR : The input directory : $3 is not valid !" >> $STATUS_FILE
+	fi
+	if [ $MSG_ERROR_SCRIPT = 3 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : The input directory is not defined !"
+		echo "-------------------------------------" >> $STATUS_FILE
+		echo " " >> $STATUS_FILE
+		echo "ERROR : The input directory is not defined !" >> $STATUS_FILE
+	fi
+	if [ $MSG_ERROR_SCRIPT = 4 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : The item resources is not defined !"
+		echo "-------------------------------------" >> $STATUS_FILE
+		echo " " >> $STATUS_FILE
+		echo "ERROR : The item resources is not defined !" >> $STATUS_FILE
+	fi
+	if [ $MSG_ERROR_SCRIPT = 5 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : $5 has/have not been found in $INPUT_PATH"
+		echo "-------------------------------------" >> $STATUS_FILE
+		echo " " >> $STATUS_FILE
+		echo "ERROR : $5 has/have not been found in $INPUT_PATH" >> $STATUS_FILE
+	fi
+	echo " "
+	echo " Check your command line or see help section -> $SCRIPT_SGT_NAME -h"
+	echo "-------------------------------------"
+fi
+

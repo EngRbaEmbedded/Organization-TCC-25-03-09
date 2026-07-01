@@ -1,0 +1,211 @@
+#!/bin/bash
+
+# Script to call SGT "make_lib"
+
+# Get makefile name
+makname=$1
+
+# Shift makefile name
+shift
+
+# Detect internal libraries names
+if [ ${makname:0:5} == wmadl ] || [ ${makname:0:8} == wmopenat ]
+then
+    innerlib=1
+fi
+
+# Check environment...
+echo Check environment settings...
+if [ -z "$WMCOMPILER" ] || [ -z "$WMMEMORY" ] || [ -z "$(which make_lib 2> /dev/null)" ]
+then
+    # Environment is not correctly installed
+    echo
+    echo The Open-AT environment is not correctly installed.
+    echo Please run the \$WMATHOME/TgtGen/WmGen/wmcheck script and refer to the Tools Manual.
+    exit 1
+fi
+
+# Default values
+Compiler=$WMCOMPILER
+Memory=$WMMEMORY
+export WM_DEBUG_PP_OPTIONS=__DEBUG_APP__
+
+# Check parameters
+ParamList=$@
+for i in $ParamList
+do
+    case $i in
+
+        # Help mode
+        -h ) helpmode=on ;;
+
+        # Rebuild All mode
+        -c ) cleanmode=on
+             subCleanOpt="-c" ;;
+
+        # Forget -d option : always done
+        -d ) echo "" ;;
+
+        # No dependencies
+        -n ) nodep=on ;;
+
+        # All_clean option : just clean...
+        all_clean ) cleanmode=on
+                    justclean=on
+                    subCleanOpt="all_clean" ;;
+
+        # Arm Compiler
+        -arm ) Compiler=arm ;;
+        # Gcc Compiler
+        -gcc ) Compiler=gcc ;;
+
+        # 16 Mb memory
+        -16 ) Memory=16 ;;
+        # 32 Mb memory
+        -32 ) Memory=32 ;;
+        # 32W Mb memory
+        -32W ) Memory=32W ;;
+        
+        # Debug options
+        -debug )        echo -n "" ;;
+        -fulldebug )    export WM_DEBUG_PP_OPTIONS="__DEBUG_APP__ __DEBUG_FULL__"
+                        subDebugOpt="-fulldebug" ;;
+        -release )      unset WM_DEBUG_PP_OPTIONS
+                        subDebugOpt="-release" ;;
+        
+        # make_lib options
+        * ) MakeLibOpt="$MakeLibOpt $i"
+
+    esac
+done
+
+# Help mode
+if [ "$helpmode" == on ] || [ "$makname" == -h ]
+then
+    cat $WMATHOME/TgtGen/WmGen/wmmake.hlp
+    exit
+fi
+
+# Synchronize Makefiles (not for inner lib)
+if [ -z "$innerlib" ]
+then
+    wmsync ${makname%.mak}
+fi
+
+if [ "$nodep" != on ] && [ -z "$innerlib" ]
+then
+    # Browse for libraries dependencies
+    for LibPath in $(wmdisp ${makname%.mak}.mak PATH_ROOT_LIB)
+    do
+        # Update relative library path
+        if [ "${LibPath:0:1}" == "." ]
+        then
+            LibPath=$Compiler/mak/$LibPath
+        fi
+        
+        # Browse Library names
+        for LibName in $(wmdisp ${makname%.mak}.mak PREFIXED_LIB_LIST)
+        do
+            # Check if project exist
+            if [ -f $LibPath/$LibName.scs ]
+            then
+                # Update library project
+                cd $LibPath
+                wmmake $LibName -$Compiler ${subCleanOpt} ${subDebugOpt}
+                cd -
+            fi
+        done
+    done
+fi
+
+# Add compiler and memory options
+
+# Try for binary
+if [ -f ${Compiler}/mak/${Compiler}_${makname%.mak}_${Memory}.mak ]
+then
+    # Binary mode
+    makname="${Compiler}_${makname%.mak}_${Memory}"
+else
+    # Library mode
+    makname="${Compiler}_${makname%.mak}"
+fi
+
+# Go to compiler directory
+if [ ! -z "$Compiler" ]
+then
+    cd $Compiler
+fi
+
+# On clean mode : clean before
+if [ "$cleanmode" == on ]
+then
+    make_lib ${makname%.mak} all_clean
+fi
+
+# Test for Just Clean option
+if [ "$justclean" == on ]
+then
+    exit 0;
+fi
+
+# just call make_lib
+make_lib ${makname%.mak} -bin -dwl -ne2p -d
+
+# for binary files
+if [ -f out/${makname%.mak}.wpb ]
+then
+    # Get ROBASE address
+    if [ "${Memory}" != 16 ]
+    then
+        ROBASE=0x00210000
+    else
+        ROBASE=0x00180000
+    fi
+    
+    # Build compressed binary dwl
+    create_bin -fdwl ${makname%.mak}.wpb BINCOM $ROBASE
+fi
+
+# Displays error
+find_err -sgt
+
+# Get ZIP name
+zipname=$(basename $(pwd)).zip
+
+# build backtraces and symbol files
+if [ -f out/backtraces.axf ] && [ -f out/gen.backtraces64k.axf ]
+then
+    mv out/backtraces.axf out/backtraces.tmp
+    cat out/gen.backtraces64k.axf out/backtraces.tmp > out/backtraces.axf
+    
+    # Update workspace
+    cp out/backtraces.axf out/tmt
+    (cd out/tmt ; zip $zipname backtraces.axf)
+    
+    # CLean up...
+    rm out/backtraces.tmp out/gen.backtraces64k.axf
+fi
+if [ -f out/s ] && [ -f out/gen.s64k ]
+then
+    # Get Lines Nb
+    linesNb=$(wc -l out/s | sed -e 's/[ ]*\([0-9]*\).*/\1/')
+    
+    # Remove EOF line
+    head -n $(( linesNb )) out/s > out/s.tmp
+    
+    # Get Lines Nb
+    linesNb=$(wc -l out/gen.s64k | sed -e 's/[ ]*\([0-9]*\).*/\1/')
+    
+    # Remove EOF line
+    tail -n $(( linesNb - 2 )) out/gen.s64k > out/gen.s64k.tmp
+    
+    # Cat files
+    cat out/s.tmp out/gen.s64k.tmp > out/s
+    
+    # Update workspace
+    cp out/s out/tmt
+    (cd out/tmt ; zip $zipname s)
+    
+    # Clean up...
+    rm out/s.tmp out/gen.s64k out/gen.s64k.tmp
+fi

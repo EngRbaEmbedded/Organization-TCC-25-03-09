@@ -1,0 +1,1 @@
+@%WMATHOME_DOS%\TgtGen\WmGen\WmDispSettings -b "source $WMATHOME/TgtGen/WmGen/wmlauncher.sh %1 %2 %3 %4 %5 %6 %7 %8 %9"

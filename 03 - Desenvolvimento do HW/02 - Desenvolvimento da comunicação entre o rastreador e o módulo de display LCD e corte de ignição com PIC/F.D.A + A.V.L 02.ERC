@@ -1,0 +1,25 @@
+ELECTRICAL RULES CHECK REPORT
+=============================
+Design:   F.D.A + A.V.L GPS
+Doc. no.: 00
+Revision: 00
+Author:   RODRIGO B. ANTONIO AND MARCOS ALVES
+Created:  12/08/09
+Modified: 15/08/09
+
+#I:Compiling design 'D:\Organization TCC 25-03-09\03 - Desenvolvimento do HW\03 - Diagrama de blocos\PROTEUS SCHEMME\F.D.A + A.V.L\F.D.A + A.V.L 02.DSN'.
+%C=0002,00000003
+
+UNDRIVEN: U4,2A (Input)
+UNDRIVEN: U4,2B (Input)
+UNDRIVEN: U4,3A (Input)
+UNDRIVEN: U4,3B (Input)
+UNDRIVEN: U4,4A (Input)
+UNDRIVEN: U4,4B (Input)
+WARNING:  U4,1Y (Output) connected toU2,RC1/T1OSI/CCP2 (I/O) 
+WARNING:  U4,1Y (Output) connected toU2,RC2/CCP1 (I/O) 
+WARNING:  VDD,<TERM> (Power Terminal) connected toVCC,<TERM> (Power Terminal) 
+
+Netlist generated OK.
+ERC errors found.
+

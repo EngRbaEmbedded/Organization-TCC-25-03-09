@@ -1,0 +1,5 @@
+sdesc: "C compiler"
+category: Devel
+requires: cygwin ash binutils w32api mingw-runtime libintl2 gcc-mingw-core 
+external-source: gcc-core
+curr: 3.3.1-3

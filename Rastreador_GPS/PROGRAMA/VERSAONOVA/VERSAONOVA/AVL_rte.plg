@@ -1,0 +1,81 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: AVL_rte - Win32 Release--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating temporary file "C:\DOCUME~1\toshiba\LOCALS~1\Temp\RSPF3.tmp" with contents
+[
+/nologo /Zp4 /MD /W3 /GX /O2 /I "./inc" /I "./itf" /I "C:OpenATToolsGCCarm-elflib" /I "C:/OpenAT/OtherLibs/TCPIP/v3.02/inc" /I "c:\OpenAT\V302/TgtGen/WmHeader" /I "c:\OpenAT\V302/TgtGen/Adl/Headers" /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_USRDLL" /D "_MBCS" /D "__REMOTETASKS__" /D __OAT_API_VERSION__=302 /FR"rte/vc6/Release/" /Fp"rte/vc6/Release/AVL_rte.pch" /YX /Fo"rte/vc6/Release/" /Fd"rte/vc6/Release/" /FD /Zm200 /c 
+"C:\Rogerio\wavecom\VERSAONOVA\src\appli.c"
+]
+Creating command line "cl.exe @C:\DOCUME~1\toshiba\LOCALS~1\Temp\RSPF3.tmp" 
+Creating temporary file "C:\DOCUME~1\toshiba\LOCALS~1\Temp\RSPF4.tmp" with contents
+[
+rte_wmadl_302.b03.lib C:/OpenAT/OtherLibs/TCPIP/v3.02/rte_eDLib_302.lib /nologo /subsystem:windows /dll /incremental:no /pdb:"rte/vc6/Release/AVL_rte.pdb" /machine:I386 /include:"_opecCustomerTaskInit" /out:"rte/vc6/Release/AVL_rte.dll" /implib:"rte/vc6/Release/AVL_rte.lib" /libpath:"c:\OpenAT\V302\TgtGen\Library" /libpath:"c:\OpenAT\V302\TgtGen\Adl\Library" /libpath:"c:\OpenAT\V302\TgtGen\Rte_Lib" 
+.\rte\vc6\Release\appli.obj
+]
+Creating command line "link.exe @C:\DOCUME~1\toshiba\LOCALS~1\Temp\RSPF4.tmp"
+<h3>Output Window</h3>
+Compiling...
+appli.c
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(313) : warning C4101: 'distancia' : unreferenced local variable
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(314) : warning C4101: 'resp' : unreferenced local variable
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(447) : warning C4090: 'function' : different 'const' qualifiers
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(447) : warning C4024: 'adl_flhWrite' : different types for formal and actual parameter 1
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(457) : warning C4090: 'function' : different 'const' qualifiers
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(457) : warning C4024: 'adl_flhWrite' : different types for formal and actual parameter 1
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(457) : warning C4090: 'function' : different 'const' qualifiers
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(457) : warning C4024: 'adl_flhWrite' : different types for formal and actual parameter 4
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(574) : warning C4090: 'function' : different 'const' qualifiers
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(574) : warning C4024: 'adl_flhExist' : different types for formal and actual parameter 1
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(577) : warning C4090: 'function' : different 'const' qualifiers
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(577) : warning C4024: 'adl_flhRead' : different types for formal and actual parameter 1
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(612) : warning C4090: 'function' : different 'const' qualifiers
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(612) : warning C4024: 'adl_atCmdSubscribe' : different types for formal and actual parameter 1
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(613) : warning C4090: 'function' : different 'const' qualifiers
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(613) : warning C4024: 'adl_atCmdSubscribe' : different types for formal and actual parameter 1
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(627) : warning C4090: 'function' : different 'const' qualifiers
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(627) : warning C4024: 'adl_atCmdUnSubscribe' : different types for formal and actual parameter 1
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(628) : warning C4090: 'function' : different 'const' qualifiers
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(628) : warning C4024: 'adl_atCmdUnSubscribe' : different types for formal and actual parameter 1
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(641) : warning C4101: 'tt' : unreferenced local variable
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(655) : warning C4098: 'Timer_Inicia_nova_tentativa_de_conexao' : 'void' function returning a value
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(818) : warning C4101: 'resp' : unreferenced local variable
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(904) : warning C4101: 'LIXO' : unreferenced local variable
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(1339) : warning C4101: 'TEXTO_AUX' : unreferenced local variable
+C:\Rogerio\wavecom\VERSAONOVA\src\appli.c(829) : warning C4761: integral size mismatch in argument; conversion supplied
+Linking...
+   Creating library rte/vc6/Release/AVL_rte.lib and object rte/vc6/Release/AVL_rte.exp
+Creating temporary file "C:\DOCUME~1\toshiba\LOCALS~1\Temp\RSPF8.bat" with contents
+[
+@echo off
+%WMATHOME_DOS%\TgtGen\WmGen\wmlauncher.bat wmpostbuild.sh vc6/Release AVL_rte
+]
+Creating command line "C:\DOCUME~1\toshiba\LOCALS~1\Temp\RSPF8.bat"
+
+ 
+ 
+-----------------------------
+ Software Generation Toolkit
+-----------------------------
+ 
+ SGT_VER  = v1.2.11
+ SGT_DIR  = /cygdrive/c/OpenAT/Tools/SGT/v1.2.11
+ Scripts path for SGT :
+  /cygdrive/c/OpenAT/Tools/SGT/v1.2.11/script_sgt
+ 
+ Type help_sgt for a list of SGT commands
+ 
+-----------------------------
+ 
+
+
+
+<h3>Results</h3>
+AVL_rte.dll - 0 error(s), 26 warning(s)
+</pre>
+</body>
+</html>

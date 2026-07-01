@@ -1,0 +1,3 @@
+sdesc: "Encryption/Decryption utility and library"
+category: Libs
+requires: cygwin

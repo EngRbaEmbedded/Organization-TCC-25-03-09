@@ -1,0 +1,3 @@
+sdesc: "TENEX C Shell, an enhanced version of Berkeley csh"
+category: Shells
+requires: cygwin libncurses7 terminfo

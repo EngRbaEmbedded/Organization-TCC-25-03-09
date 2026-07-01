@@ -1,0 +1,6 @@
+VSWIZARD 7.0
+Wizard=VsWizard.VsWizardEngine
+
+Param="WIZARD_NAME = Wavecom Open AT"
+Param="ABSOLUTE_PATH = D:\Work\MSVC2003\Vc7\VCWizards\OpenAT"
+Param="FALLBACK_LCID = 1033"

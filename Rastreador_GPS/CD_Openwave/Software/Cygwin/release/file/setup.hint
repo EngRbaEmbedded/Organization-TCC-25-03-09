@@ -1,0 +1,3 @@
+sdesc: "Determines file type using 'magic' numbers"
+category: Utils
+requires: cygwin

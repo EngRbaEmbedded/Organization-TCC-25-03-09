@@ -1,0 +1,3 @@
+sdesc: "GNU file management utilities"
+category: Base
+requires: ash cygwin libncurses5 terminfo libintl2 libiconv2

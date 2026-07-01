@@ -1,0 +1,62 @@
+#! /bin/bash
+
+# SCS to DSP project file converter
+
+# Extract DspName
+DspName=${1%%.*}
+
+# Try html files
+HelpFileList=$(ls *.html 2> /dev/null)
+
+if [ -z "$HelpFileList" ]
+then
+    # Try txt files
+    HelpFileList=$(ls *.txt 2> /dev/null)
+fi
+
+# Use the first one
+for i in $HelpFileList
+do
+    HelpFile=$i
+done
+
+# Build DSPs
+xsltproc -o ${DspName}.dsp     --param HelpFile \'$HelpFile\'   $WMATHOME/TgtGen/WmGen/xsl/scs2dsp.xsl    $1
+xsltproc -o ${DspName}_rte.dsp --param HelpFile \'$HelpFile\'   $WMATHOME/TgtGen/WmGen/xsl/scs2rtedsp.xsl $1
+xsltproc -o ${DspName}.dsw     $WMATHOME/TgtGen/WmGen/xsl/scs2dsw.xsl    $1
+
+# Parse API
+if [ ! -z "$(grep API=.OAT $1)" ]
+then
+    # Basic API
+    LibName=$(basename $(ls $WMATHOME/TgtGen/Library/rte_wmopenat*.lib))
+else
+    # ADL API
+    LibName=$(basename $(ls $WMATHOME/TgtGen/Adl/Library/rte_wmadl*.lib))
+fi
+
+# Get Addons list
+AddonList=($(wmdisp ${DspName}.scs '//Addons/UseAddon'))
+
+# Build Addons real library list
+for lib in $AddonList
+do
+    # List files
+    RealAddonList="$RealAddonList $(ls $WMLIBHOME/$lib/[rv][tc][e6]_*.lib | sed -e s@$WMLIBHOME@\$\(WMLIBHOME\)@g)"
+done
+
+# Replace WMATHOME templates
+wmtxtpp "\(WMATHOME\)" "(WMATHOME_DOS)" ${DspName}.dsp
+wmtxtpp "\(WMATHOME\)" "(WMATHOME_DOS)" {LibList} "$LibName" {ADDONLIB} "$RealAddonList" ${DspName}_rte.dsp
+wmtxtpp "\(WMATHOME\)" "(WMATHOME_DOS)" ${DspName}.dsw
+
+# Get crlf tool path
+if [ -z "$(which crlf 2> /dev/null)" ]
+then
+    CRLF_PATH=${SGT_DIR}/tools/cygwin/
+fi
+
+# Convert in DOS format
+${CRLF_PATH}crlf -d ${DspName}.dsp
+${CRLF_PATH}crlf -d ${DspName}_rte.dsp
+${CRLF_PATH}crlf -d ${DspName}.dsw

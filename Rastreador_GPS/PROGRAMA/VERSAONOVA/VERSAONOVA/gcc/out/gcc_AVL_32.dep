@@ -1,0 +1,32 @@
+appli.o: ../../src/appli.c \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_global.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/WmHeader/wm_types.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/WmHeader/wm_stdio.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/WmHeader/wm_remote.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/WmHeader/wm_list.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/WmHeader/wm_snd.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_str.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_at.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_traces.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_memory.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_error.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_flash.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_gpio.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_bus.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_fcm.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_AppliInit.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_UnSoHandler.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_RspHandler.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_CmdHandler.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_CmdStackHandler.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_TimerHandler.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_sim.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_sms.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_call.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_gprs.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_safe.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_ad.h \
+  \cygdrive/c/OpenAT/V302/TgtGen/Adl/Headers/adl_gps.h \
+  ../../inc/ed_common.h ../../inc/ed_socket.h ../../inc/ed_dialup.h \
+  ../../inc/ed_gprs.h ../../inc/ed_udpsocket.h ../../inc/ipconnect.h \
+  ../../inc/ed_msgcodes.h

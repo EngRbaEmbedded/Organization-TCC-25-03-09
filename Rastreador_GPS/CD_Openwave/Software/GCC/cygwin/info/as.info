@@ -1,0 +1,430 @@
+This is as.info, produced by makeinfo version 4.0 from
+/cygdrive/u/projet/mmi/int/dpo/GccOpenAT/gcc_cygwin/Cross_gcc_build/binutils-2.12/gas/doc/as.texinfo.
+
+START-INFO-DIR-ENTRY
+* As: (as).                     The GNU assembler.
+* Gas: (as).                    The GNU assembler.
+END-INFO-DIR-ENTRY
+
+   This file documents the GNU Assembler "as".
+
+   Copyright (C) 1991, 92, 93, 94, 95, 96, 97, 98, 99, 2000, 2001, 2002
+Free Software Foundation, Inc.
+
+   Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.1 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with no Front-Cover Texts, and with no Back-Cover
+Texts.  A copy of the license is included in the section entitled "GNU
+Free Documentation License".
+
+
+Indirect:
+as.info-1: 836
+as.info-2: 50447
+as.info-3: 100238
+as.info-4: 149945
+as.info-5: 199853
+as.info-6: 249273
+as.info-7: 298943
+as.info-8: 348826
+as.info-9: 398650
+as.info-10: 444286
+
+Tag Table:
+(Indirect)
+Node: Top836
+Node: Overview1756
+Node: Manual18945
+Node: GNU Assembler19884
+Node: Object Formats21050
+Node: Command Line21497
+Node: Input Files22579
+Node: Object24558
+Node: Errors25505
+Node: Invoking26695
+Node: a28601
+Node: D30360
+Node: f30580
+Node: I31083
+Node: K31622
+Node: L31921
+Node: listing32753
+Node: M34339
+Node: MD38735
+Node: o39154
+Node: R39602
+Node: statistics40618
+Node: traditional-format41018
+Node: v41484
+Node: W41752
+Node: Z42652
+Node: Syntax43167
+Node: Preprocessing43757
+Node: Whitespace45317
+Node: Comments45707
+Node: Symbol Intro47850
+Node: Statements48533
+Node: Constants50447
+Node: Characters51073
+Node: Strings51566
+Node: Chars53719
+Node: Numbers54460
+Node: Integers54991
+Node: Bignums55634
+Node: Flonums55977
+Node: Sections57710
+Node: Secs Background58084
+Node: Ld Sections63110
+Node: As Sections65506
+Node: Sub-Sections66411
+Node: bss69410
+Node: Symbols70355
+Node: Labels71002
+Node: Setting Symbols71728
+Node: Symbol Names72093
+Node: Dot76566
+Node: Symbol Attributes77008
+Node: Symbol Value77740
+Node: Symbol Type78776
+Node: a.out Symbols79155
+Node: Symbol Desc79405
+Node: Symbol Other79687
+Node: COFF Symbols79843
+Node: SOM Symbols80472
+Node: Expressions80905
+Node: Empty Exprs81653
+Node: Integer Exprs81995
+Node: Arguments82385
+Node: Operators83482
+Node: Prefix Ops83808
+Node: Infix Ops84127
+Node: Pseudo Ops86515
+Node: Abort91334
+Node: ABORT91735
+Node: Align91997
+Node: Ascii94186
+Node: Asciz94487
+Node: Balign94727
+Node: Byte96585
+Node: Comm96818
+Node: Data98177
+Node: Def98487
+Node: Desc98855
+Node: Dim99348
+Node: Double99739
+Node: Eject100070
+Node: Else100238
+Node: Elseif100528
+Node: End100812
+Node: Endef101020
+Node: Endfunc101343
+Node: Endif101511
+Node: Equ101764
+Node: Equiv102067
+Node: Err102463
+Node: Exitm102766
+Node: Extern102926
+Node: Fail103180
+Node: File103618
+Node: Fill104227
+Node: Float105184
+Node: Func105518
+Node: Global106098
+Node: Hidden106841
+Node: hword107410
+Node: Ident107731
+Node: If108031
+Node: Incbin110622
+Node: Include111310
+Node: Int111854
+Node: Internal112228
+Node: Irp112863
+Node: Irpc113662
+Node: Lcomm114481
+Node: Lflags115222
+Node: Line115409
+Node: Linkonce116432
+Node: Ln117652
+Node: MRI117800
+Node: List118127
+Node: Long118730
+Node: Macro118900
+Node: Nolist121284
+Node: Octa121700
+Node: Org122026
+Node: P2align123301
+Node: Previous125222
+Node: PopSection125909
+Node: Print126410
+Node: Protected126632
+Node: Psize127269
+Node: Purgem127946
+Node: PushSection128160
+Node: Quad128743
+Node: Rept129189
+Node: Sbttl129595
+Node: Scl129953
+Node: Section130449
+Node: Set134147
+Node: Short134699
+Node: Single135012
+Node: Size135349
+Node: Sleb128136086
+Node: Skip136401
+Node: Space136716
+Node: Stab137601
+Node: String139596
+Node: Struct140015
+Node: SubSection140731
+Node: Symver141285
+Node: Tag143669
+Node: Text144177
+Node: Title144489
+Node: Type144861
+Node: Uleb128145968
+Node: Val146283
+Node: Version146644
+Node: VTableEntry146910
+Node: VTableInherit147191
+Node: Weak147625
+Node: Word147886
+Node: Deprecated149720
+Node: Machine Dependencies149945
+Node: AMD29K-Dependent152421
+Node: AMD29K Options152804
+Node: AMD29K Syntax152978
+Node: AMD29K-Macros153242
+Node: AMD29K-Chars153493
+Node: AMD29K-Regs153756
+Node: AMD29K Floating Point155020
+Node: AMD29K Directives155226
+Node: AMD29K Opcodes156634
+Node: Alpha-Dependent156970
+Node: Alpha Notes157401
+Node: Alpha Options157673
+Node: Alpha Syntax159823
+Node: Alpha-Chars160283
+Node: Alpha-Regs160501
+Node: Alpha-Relocs160872
+Node: Alpha Floating Point164907
+Node: Alpha Directives165120
+Node: Alpha Opcodes170146
+Node: ARC-Dependent170432
+Node: ARC Options170807
+Node: ARC Syntax171859
+Node: ARC-Chars172079
+Node: ARC-Regs172198
+Node: ARC Floating Point172309
+Node: ARC Directives172611
+Node: ARC Opcodes173893
+Node: ARM-Dependent174093
+Node: ARM Options174467
+Node: ARM Syntax179602
+Node: ARM-Chars179822
+Node: ARM-Regs180333
+Node: ARM Floating Point180505
+Node: ARM Directives180695
+Node: ARM Opcodes182762
+Node: CRIS-Dependent184812
+Node: CRIS-Opts185114
+Node: CRIS-Expand186852
+Node: CRIS-Syntax187677
+Node: CRIS-Chars188003
+Node: CRIS-Pic188541
+Ref: crispic188724
+Node: CRIS-Regs192239
+Node: CRIS-Pseudos192643
+Ref: crisnous193406
+Node: D10V-Dependent194468
+Node: D10V-Opts194811
+Node: D10V-Syntax195765
+Node: D10V-Size196285
+Node: D10V-Subs197245
+Node: D10V-Chars198267
+Node: D10V-Regs199853
+Node: D10V-Addressing200884
+Node: D10V-Word201557
+Node: D10V-Float202058
+Node: D10V-Opcodes202360
+Node: D30V-Dependent202744
+Node: D30V-Opts203089
+Node: D30V-Syntax203755
+Node: D30V-Size204278
+Node: D30V-Subs205236
+Node: D30V-Chars206258
+Node: D30V-Guarded208543
+Node: D30V-Regs209211
+Node: D30V-Addressing210337
+Node: D30V-Float210992
+Node: D30V-Opcodes211294
+Node: H8/300-Dependent211678
+Node: H8/300 Options212082
+Node: H8/300 Syntax212263
+Node: H8/300-Chars212550
+Node: H8/300-Regs212834
+Node: H8/300-Addressing213738
+Node: H8/300 Floating Point214764
+Node: H8/300 Directives215080
+Node: H8/300 Opcodes215600
+Node: H8/500-Dependent223953
+Node: H8/500 Options224357
+Node: H8/500 Syntax224538
+Node: H8/500-Chars224825
+Node: H8/500-Regs225116
+Node: H8/500-Addressing225872
+Node: H8/500 Floating Point226489
+Node: H8/500 Directives226805
+Node: H8/500 Opcodes227124
+Node: HPPA-Dependent232237
+Node: HPPA Notes232662
+Node: HPPA Options233409
+Node: HPPA Syntax233593
+Node: HPPA Floating Point234852
+Node: HPPA Directives235047
+Node: HPPA Opcodes241638
+Node: ESA/390-Dependent241886
+Node: ESA/390 Notes242336
+Node: ESA/390 Options243116
+Node: ESA/390 Syntax243315
+Node: ESA/390 Floating Point245476
+Node: ESA/390 Directives245745
+Node: ESA/390 Opcodes249022
+Node: i386-Dependent249273
+Node: i386-Options250331
+Node: i386-Syntax250942
+Node: i386-Mnemonics253345
+Node: i386-Regs255799
+Node: i386-Prefixes257833
+Node: i386-Memory260581
+Node: i386-Jumps263507
+Node: i386-Float264617
+Node: i386-SIMD266435
+Node: i386-16bit267533
+Node: i386-Bugs269558
+Node: i386-Arch270297
+Node: i386-Notes272161
+Node: i860-Dependent273006
+Node: Notes-i860273392
+Node: Options-i860273886
+Node: Directives-i860274891
+Node: Opcodes for i860275553
+Node: i960-Dependent277672
+Node: Options-i960278064
+Node: Floating Point-i960281945
+Node: Directives-i960282202
+Node: Opcodes for i960284222
+Node: callj-i960284828
+Node: Compare-and-branch-i960285303
+Node: M32R-Dependent287192
+Node: M32R-Opts287455
+Node: M32R-Warnings289207
+Node: M68K-Dependent292195
+Node: M68K-Opts292652
+Node: M68K-Syntax298943
+Node: M68K-Moto-Syntax300771
+Node: M68K-Float303349
+Node: M68K-Directives303858
+Node: M68K-opcodes304453
+Node: M68K-Branch304665
+Node: M68K-Chars308851
+Node: M68HC11-Dependent309249
+Node: M68HC11-Opts309652
+Node: M68HC11-Syntax312355
+Node: M68HC11-Float313171
+Node: M68HC11-opcodes313684
+Node: M68HC11-Branch313852
+Node: M88K-Dependent316359
+Node: M88K Directives316600
+Node: MIPS-Dependent318108
+Node: MIPS Opts319009
+Node: MIPS Object324590
+Node: MIPS Stabs326145
+Node: MIPS ISA326856
+Node: MIPS autoextend327986
+Node: MIPS insn328697
+Node: MIPS option stack329183
+Node: MMIX-Dependent329896
+Node: MMIX-Opts330262
+Node: MMIX-Expand333081
+Node: MMIX-Syntax334385
+Ref: mmixsite334524
+Node: MMIX-Chars335572
+Node: MMIX-Symbols336211
+Node: MMIX-Regs338264
+Node: MMIX-Pseudos339274
+Ref: MMIX-loc339397
+Ref: MMIX-local340477
+Ref: MMIX-is341009
+Ref: MMIX-greg341280
+Ref: GREG-base341572
+Ref: MMIX-byte343516
+Ref: MMIX-constants343987
+Ref: MMIX-prefix344632
+Ref: MMIX-spec345006
+Node: MMIX-mmixal345340
+Node: PDP-11-Dependent348826
+Node: PDP-11-Options349205
+Node: PDP-11-Pseudos354202
+Node: PDP-11-Syntax354536
+Node: PDP-11-Mnemonics355276
+Node: PDP-11-Synthetic355567
+Node: PJ-Dependent355774
+Node: PJ Options355989
+Node: PPC-Dependent356256
+Node: PowerPC-Opts356472
+Node: SH-Dependent358324
+Node: SH Options358706
+Node: SH Syntax359138
+Node: SH-Chars359397
+Node: SH-Regs359676
+Node: SH-Addressing360275
+Node: SH Floating Point361169
+Node: SH Directives361465
+Node: SH Opcodes361821
+Node: SH64-Dependent366068
+Node: SH64 Options366423
+Node: SH64 Syntax367848
+Node: SH64-Chars368117
+Node: SH64-Regs368402
+Node: SH64-Addressing369483
+Node: SH64 Directives370651
+Node: SH64 Opcodes371748
+Node: Sparc-Dependent372452
+Node: Sparc-Opts372825
+Node: Sparc-Aligned-Data375071
+Node: Sparc-Float375915
+Node: Sparc-Directives376105
+Node: Z8000-Dependent378054
+Node: Z8000 Options379013
+Node: Z8000 Syntax379188
+Node: Z8000-Chars379464
+Node: Z8000-Regs379682
+Node: Z8000-Addressing380472
+Node: Z8000 Directives381415
+Node: Z8000 Opcodes383013
+Node: Vax-Dependent392949
+Node: VAX-Opts393456
+Node: VAX-float397180
+Node: VAX-directives397801
+Node: VAX-opcodes398650
+Node: VAX-branch399028
+Node: VAX-operands401524
+Node: VAX-no402276
+Node: V850-Dependent402502
+Node: V850 Options402888
+Node: V850 Syntax404701
+Node: V850-Chars404927
+Node: V850-Regs405077
+Node: V850 Floating Point406614
+Node: V850 Directives406809
+Node: V850 Opcodes407709
+Node: Reporting Bugs412994
+Node: Bug Criteria413717
+Node: Bug Reporting414477
+Node: Acknowledgements421045
+Ref: Acknowledgements-Footnote-1425836
+Node: GNU Free Documentation License425862
+Node: Index444286
+
+End Tag Table

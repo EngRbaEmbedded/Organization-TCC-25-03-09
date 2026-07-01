@@ -1,0 +1,3 @@
+sdesc: "Apply a diff file to an original"
+category: Utils
+requires: cygwin

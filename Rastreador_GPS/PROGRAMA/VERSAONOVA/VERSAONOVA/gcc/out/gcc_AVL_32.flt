@@ -1,0 +1,1080 @@
+
+#------------------------------
+# appli.c
+#------------------------------
+appli.c : ../../src/appli.c
+	@echo "Get ../../src/appli.c appli.c"
+	@echo "Get ../../src/appli.c appli.c" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 ../../src/appli.c appli.c
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) ../../src/appli.c > appli.c
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)appli.c
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i ../../src/appli.c -o appli.c >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_global.h
+#------------------------------
+adl_global.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_global.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_global.h adl_global.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_global.h adl_global.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_global.h adl_global.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_global.h > adl_global.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_global.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_global.h -o adl_global.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# wm_types.h
+#------------------------------
+wm_types.h : c:/OpenAT/V302/TgtGen/WmHeader/wm_types.h
+	@echo "Get c:/OpenAT/V302/TgtGen/WmHeader/wm_types.h wm_types.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/WmHeader/wm_types.h wm_types.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/WmHeader/wm_types.h wm_types.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/WmHeader/wm_types.h > wm_types.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)wm_types.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/WmHeader/wm_types.h -o wm_types.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# wm_stdio.h
+#------------------------------
+wm_stdio.h : c:/OpenAT/V302/TgtGen/WmHeader/wm_stdio.h
+	@echo "Get c:/OpenAT/V302/TgtGen/WmHeader/wm_stdio.h wm_stdio.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/WmHeader/wm_stdio.h wm_stdio.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/WmHeader/wm_stdio.h wm_stdio.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/WmHeader/wm_stdio.h > wm_stdio.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)wm_stdio.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/WmHeader/wm_stdio.h -o wm_stdio.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# wm_remote.h
+#------------------------------
+wm_remote.h : c:/OpenAT/V302/TgtGen/WmHeader/wm_remote.h
+	@echo "Get c:/OpenAT/V302/TgtGen/WmHeader/wm_remote.h wm_remote.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/WmHeader/wm_remote.h wm_remote.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/WmHeader/wm_remote.h wm_remote.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/WmHeader/wm_remote.h > wm_remote.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)wm_remote.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/WmHeader/wm_remote.h -o wm_remote.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# wm_list.h
+#------------------------------
+wm_list.h : c:/OpenAT/V302/TgtGen/WmHeader/wm_list.h
+	@echo "Get c:/OpenAT/V302/TgtGen/WmHeader/wm_list.h wm_list.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/WmHeader/wm_list.h wm_list.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/WmHeader/wm_list.h wm_list.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/WmHeader/wm_list.h > wm_list.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)wm_list.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/WmHeader/wm_list.h -o wm_list.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# wm_snd.h
+#------------------------------
+wm_snd.h : c:/OpenAT/V302/TgtGen/WmHeader/wm_snd.h
+	@echo "Get c:/OpenAT/V302/TgtGen/WmHeader/wm_snd.h wm_snd.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/WmHeader/wm_snd.h wm_snd.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/WmHeader/wm_snd.h wm_snd.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/WmHeader/wm_snd.h > wm_snd.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)wm_snd.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/WmHeader/wm_snd.h -o wm_snd.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_str.h
+#------------------------------
+adl_str.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_str.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_str.h adl_str.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_str.h adl_str.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_str.h adl_str.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_str.h > adl_str.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_str.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_str.h -o adl_str.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_at.h
+#------------------------------
+adl_at.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_at.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_at.h adl_at.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_at.h adl_at.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_at.h adl_at.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_at.h > adl_at.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_at.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_at.h -o adl_at.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_traces.h
+#------------------------------
+adl_traces.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_traces.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_traces.h adl_traces.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_traces.h adl_traces.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_traces.h adl_traces.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_traces.h > adl_traces.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_traces.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_traces.h -o adl_traces.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_memory.h
+#------------------------------
+adl_memory.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_memory.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_memory.h adl_memory.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_memory.h adl_memory.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_memory.h adl_memory.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_memory.h > adl_memory.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_memory.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_memory.h -o adl_memory.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_error.h
+#------------------------------
+adl_error.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_error.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_error.h adl_error.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_error.h adl_error.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_error.h adl_error.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_error.h > adl_error.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_error.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_error.h -o adl_error.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_flash.h
+#------------------------------
+adl_flash.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_flash.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_flash.h adl_flash.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_flash.h adl_flash.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_flash.h adl_flash.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_flash.h > adl_flash.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_flash.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_flash.h -o adl_flash.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_gpio.h
+#------------------------------
+adl_gpio.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gpio.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gpio.h adl_gpio.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gpio.h adl_gpio.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gpio.h adl_gpio.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gpio.h > adl_gpio.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_gpio.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gpio.h -o adl_gpio.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_bus.h
+#------------------------------
+adl_bus.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_bus.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_bus.h adl_bus.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_bus.h adl_bus.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_bus.h adl_bus.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_bus.h > adl_bus.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_bus.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_bus.h -o adl_bus.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_fcm.h
+#------------------------------
+adl_fcm.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_fcm.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_fcm.h adl_fcm.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_fcm.h adl_fcm.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_fcm.h adl_fcm.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_fcm.h > adl_fcm.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_fcm.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_fcm.h -o adl_fcm.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_AppliInit.h
+#------------------------------
+adl_AppliInit.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_AppliInit.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_AppliInit.h adl_AppliInit.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_AppliInit.h adl_AppliInit.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_AppliInit.h adl_AppliInit.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_AppliInit.h > adl_AppliInit.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_AppliInit.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_AppliInit.h -o adl_AppliInit.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_UnSoHandler.h
+#------------------------------
+adl_UnSoHandler.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_UnSoHandler.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_UnSoHandler.h adl_UnSoHandler.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_UnSoHandler.h adl_UnSoHandler.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_UnSoHandler.h adl_UnSoHandler.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_UnSoHandler.h > adl_UnSoHandler.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_UnSoHandler.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_UnSoHandler.h -o adl_UnSoHandler.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_RspHandler.h
+#------------------------------
+adl_RspHandler.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_RspHandler.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_RspHandler.h adl_RspHandler.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_RspHandler.h adl_RspHandler.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_RspHandler.h adl_RspHandler.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_RspHandler.h > adl_RspHandler.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_RspHandler.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_RspHandler.h -o adl_RspHandler.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_CmdHandler.h
+#------------------------------
+adl_CmdHandler.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_CmdHandler.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_CmdHandler.h adl_CmdHandler.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_CmdHandler.h adl_CmdHandler.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_CmdHandler.h adl_CmdHandler.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_CmdHandler.h > adl_CmdHandler.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_CmdHandler.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_CmdHandler.h -o adl_CmdHandler.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_CmdStackHandler.h
+#------------------------------
+adl_CmdStackHandler.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_CmdStackHandler.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_CmdStackHandler.h adl_CmdStackHandler.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_CmdStackHandler.h adl_CmdStackHandler.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_CmdStackHandler.h adl_CmdStackHandler.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_CmdStackHandler.h > adl_CmdStackHandler.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_CmdStackHandler.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_CmdStackHandler.h -o adl_CmdStackHandler.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_TimerHandler.h
+#------------------------------
+adl_TimerHandler.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_TimerHandler.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_TimerHandler.h adl_TimerHandler.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_TimerHandler.h adl_TimerHandler.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_TimerHandler.h adl_TimerHandler.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_TimerHandler.h > adl_TimerHandler.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_TimerHandler.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_TimerHandler.h -o adl_TimerHandler.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_sim.h
+#------------------------------
+adl_sim.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_sim.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_sim.h adl_sim.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_sim.h adl_sim.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_sim.h adl_sim.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_sim.h > adl_sim.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_sim.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_sim.h -o adl_sim.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_sms.h
+#------------------------------
+adl_sms.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_sms.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_sms.h adl_sms.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_sms.h adl_sms.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_sms.h adl_sms.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_sms.h > adl_sms.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_sms.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_sms.h -o adl_sms.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_call.h
+#------------------------------
+adl_call.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_call.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_call.h adl_call.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_call.h adl_call.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_call.h adl_call.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_call.h > adl_call.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_call.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_call.h -o adl_call.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_gprs.h
+#------------------------------
+adl_gprs.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gprs.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gprs.h adl_gprs.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gprs.h adl_gprs.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gprs.h adl_gprs.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gprs.h > adl_gprs.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_gprs.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gprs.h -o adl_gprs.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_safe.h
+#------------------------------
+adl_safe.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_safe.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_safe.h adl_safe.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_safe.h adl_safe.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_safe.h adl_safe.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_safe.h > adl_safe.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_safe.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_safe.h -o adl_safe.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_ad.h
+#------------------------------
+adl_ad.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_ad.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_ad.h adl_ad.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_ad.h adl_ad.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_ad.h adl_ad.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_ad.h > adl_ad.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_ad.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_ad.h -o adl_ad.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# adl_gps.h
+#------------------------------
+adl_gps.h : c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gps.h
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gps.h adl_gps.h"
+	@echo "Get c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gps.h adl_gps.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gps.h adl_gps.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gps.h > adl_gps.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)adl_gps.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i c:/OpenAT/V302/TgtGen/Adl/Headers/adl_gps.h -o adl_gps.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# ed_common.h
+#------------------------------
+ed_common.h : ../../inc/ed_common.h
+	@echo "Get ../../inc/ed_common.h ed_common.h"
+	@echo "Get ../../inc/ed_common.h ed_common.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 ../../inc/ed_common.h ed_common.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) ../../inc/ed_common.h > ed_common.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)ed_common.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i ../../inc/ed_common.h -o ed_common.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# ed_socket.h
+#------------------------------
+ed_socket.h : ../../inc/ed_socket.h
+	@echo "Get ../../inc/ed_socket.h ed_socket.h"
+	@echo "Get ../../inc/ed_socket.h ed_socket.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 ../../inc/ed_socket.h ed_socket.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) ../../inc/ed_socket.h > ed_socket.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)ed_socket.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i ../../inc/ed_socket.h -o ed_socket.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# ed_dialup.h
+#------------------------------
+ed_dialup.h : ../../inc/ed_dialup.h
+	@echo "Get ../../inc/ed_dialup.h ed_dialup.h"
+	@echo "Get ../../inc/ed_dialup.h ed_dialup.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 ../../inc/ed_dialup.h ed_dialup.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) ../../inc/ed_dialup.h > ed_dialup.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)ed_dialup.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i ../../inc/ed_dialup.h -o ed_dialup.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# ed_gprs.h
+#------------------------------
+ed_gprs.h : ../../inc/ed_gprs.h
+	@echo "Get ../../inc/ed_gprs.h ed_gprs.h"
+	@echo "Get ../../inc/ed_gprs.h ed_gprs.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 ../../inc/ed_gprs.h ed_gprs.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) ../../inc/ed_gprs.h > ed_gprs.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)ed_gprs.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i ../../inc/ed_gprs.h -o ed_gprs.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# ed_udpsocket.h
+#------------------------------
+ed_udpsocket.h : ../../inc/ed_udpsocket.h
+	@echo "Get ../../inc/ed_udpsocket.h ed_udpsocket.h"
+	@echo "Get ../../inc/ed_udpsocket.h ed_udpsocket.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 ../../inc/ed_udpsocket.h ed_udpsocket.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) ../../inc/ed_udpsocket.h > ed_udpsocket.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)ed_udpsocket.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i ../../inc/ed_udpsocket.h -o ed_udpsocket.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# ipconnect.h
+#------------------------------
+ipconnect.h : ../../inc/ipconnect.h
+	@echo "Get ../../inc/ipconnect.h ipconnect.h"
+	@echo "Get ../../inc/ipconnect.h ipconnect.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 ../../inc/ipconnect.h ipconnect.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) ../../inc/ipconnect.h > ipconnect.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)ipconnect.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i ../../inc/ipconnect.h -o ipconnect.h >> $(STATUS_FILE)
+endif
+
+
+#------------------------------
+# ed_msgcodes.h
+#------------------------------
+ed_msgcodes.h : ../../inc/ed_msgcodes.h
+	@echo "Get ../../inc/ed_msgcodes.h ed_msgcodes.h"
+	@echo "Get ../../inc/ed_msgcodes.h ed_msgcodes.h" >> $(STATUS_FILE)
+ifeq ($(FILTRE1),)
+ifeq ($(FILTRE2),)
+ifeq ($(FILTRE3),)
+	install -p --mode=770 ../../inc/ed_msgcodes.h ed_msgcodes.h
+endif
+endif
+endif
+ifneq ($(FILTRE1),)
+	@echo " Use  YTPP"
+	$(FILTRE1) ../../inc/ed_msgcodes.h > ed_msgcodes.h
+endif
+ifneq ($(FILTRE2),)
+	@echo " Use  REMTRACE"
+	$(FILTRE2)ed_msgcodes.h
+endif
+ifneq ($(FILTRE3),)
+	@echo " Use  WMTPP"
+	export ODBCINI=/projet/tools/mysql/share/etc/odbc.ini;\
+	export ODBCSYSINI=/projet/tools/mysql/share/etc;\
+	$(FILTRE3) -i ../../inc/ed_msgcodes.h -o ed_msgcodes.h >> $(STATUS_FILE)
+endif
+
+appli.o:	appli.c\
+	adl_global.h\
+	wm_types.h\
+	wm_stdio.h\
+	wm_remote.h\
+	wm_list.h\
+	wm_snd.h\
+	adl_str.h\
+	adl_at.h\
+	adl_traces.h\
+	adl_memory.h\
+	adl_error.h\
+	adl_flash.h\
+	adl_gpio.h\
+	adl_bus.h\
+	adl_fcm.h\
+	adl_AppliInit.h\
+	adl_UnSoHandler.h\
+	adl_RspHandler.h\
+	adl_CmdHandler.h\
+	adl_CmdStackHandler.h\
+	adl_TimerHandler.h\
+	adl_sim.h\
+	adl_sms.h\
+	adl_call.h\
+	adl_gprs.h\
+	adl_safe.h\
+	adl_ad.h\
+	adl_gps.h\
+	ed_common.h\
+	ed_socket.h\
+	ed_dialup.h\
+	ed_gprs.h\
+	ed_udpsocket.h\
+	ipconnect.h\
+	ed_msgcodes.h

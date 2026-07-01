@@ -1,0 +1,56 @@
+===============================================================================
+                                W A V E C O M
+===============================================================================
+
+OPEN AT V2.10
+Updated : July 17th, 2003
+
+===============================================================================
+
+(To print this file : use Notepad and remove all margins and default header.)
+
+                       ---------------------------------
+                              Content of this file
+                       ---------------------------------
+
+Secured Sample application description
+
+I.      Changes
+II.     Application description
+
+
+
+   
+I - Changes
+===========
+
+* 03/07/17  -   V2.10
+  Initial revision.
+
+
+
+
+II - Application description
+============================
+
+ This application filters AT+WOPEN and AT+WDWL commands, in order to require
+a password before the command processing. The new syntax is :
+
+    AT+WDWL=<password>
+    
+        and
+        
+    AT+WOPEN=<mode>,<password>
+ 
+ The WDWL and WOPEN commands will run only if the provided password is the right
+one. By default, it is "openat", but it may be changed by the following
+command :
+
+    AT+PASSWORD=<OldPassword>,<NewPassword>
+ 
+        <OldPassword> : Current password (20 chars max)
+                 
+        <NewPassword> : New password (20 chars max)
+                      
+ The new password will be stored in flash memory and read on each application
+startup.

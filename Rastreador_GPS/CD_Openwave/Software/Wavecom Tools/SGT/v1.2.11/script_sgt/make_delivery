@@ -1,0 +1,184 @@
+#!/bin/sh
+
+#-------------------------------------#
+#  SGT (Software Generation Toolkit)  #
+#-------------------------------------#
+#                                     #
+#     Generate a delivery workspace   #
+#                                     #
+#  GDE 03/07/2003 v1.2                #
+#       check \MAK subdirectory       #
+#                                     #
+#  GDE 22/04/2003 v1.1                #
+#       Update comments               #
+#                                     #
+#  GDE 21/02/2003 v1.0                #
+#       creation                      #
+#                                     #
+#-------------------------------------#
+# $1: target makefile                 #
+#-------------------------------------#
+
+
+
+#-------------------------------------#
+# Script informations
+#-------------------------------------#
+export SCRIPT_SGT_VER=1.2
+export SCRIPT_SGT_DATE=03/07/2003
+export SCRIPT_SGT_USER=GDE
+export SCRIPT_SGT_NAME=make_delivery
+export SCRIPT_SGT_USAGE="Generate a delivery workspace"
+#-------------------------------------#
+
+
+
+#---------------------
+# Create and go to output directory
+#---------------------
+if [ -d mak ]
+then
+	mkdir -p -m775 out
+	cd out
+else
+	export MSG_ERROR_SCRIPT=0
+	export CMD_SCRIPT=Error
+fi
+#---------------------
+
+
+
+#-------------------------------------#
+# Parameters section
+#-------------------------------------#
+#---------------------
+# Parameter 1 -> target makefile
+#---------------------
+if [ ! -z $1 ] && [ -z $CMD_SCRIPT ]
+then
+	if [ $1 = -v ]
+	then
+		export CMD_SCRIPT=Version
+	else
+		if [ $1 = -h ]
+		then
+			export CMD_SCRIPT=Help
+		else
+			if [ $1 = --help ]
+			then
+				export CMD_SCRIPT=Help
+			else
+				if [ $1 = -u ]
+				then
+					export CMD_SCRIPT=Usage
+				else
+					if [ -f ../mak/$1.mak ]
+					then
+						export TARGET_LIB=$1
+					else
+						export MSG_ERROR_SCRIPT=1
+						export CMD_SCRIPT=Error
+					fi
+				fi
+			fi
+		fi
+	fi
+fi
+
+
+#-------------------------------------#
+# if no option is defined, display help
+#-------------------------------------#
+if [ $# -eq 0 ] && [ -z $CMD_SCRIPT ]
+then
+	export CMD_SCRIPT=Help
+fi
+
+
+#-------------------------------------#
+# Process section
+#-------------------------------------#
+#---------------------
+# Launch compilation
+#---------------------
+if [ -z $CMD_SCRIPT ]
+then
+	echo " "
+	echo "    $SCRIPT_SGT_USAGE"
+	echo " "
+	make -f ../mak/gen.mak TARGET=$TARGET_LIB USE_TARGET_FILE=OFF MAKEFILE=makedel.mak
+	exit
+fi
+
+
+#-------------------------------------#
+# Help script section
+#-------------------------------------#
+if [ -z $CMD_SCRIPT ]
+then
+	export CMD_SCRIPT=Version
+fi
+
+#---------------------
+# Usage
+#---------------------
+if [ $CMD_SCRIPT = Usage ]
+then
+	echo "  $SCRIPT_SGT_NAME	$SCRIPT_SGT_USAGE"
+	exit
+fi
+
+#---------------------
+# Version
+#---------------------
+echo " "
+echo "-------------------------------------"
+echo " '$SCRIPT_SGT_NAME' (release "$SCRIPT_SGT_VER") for SGT "$SGT_VER". Last update by "$SCRIPT_SGT_USER" on "$SCRIPT_SGT_DATE
+echo "  $SCRIPT_SGT_USAGE"
+if [ $CMD_SCRIPT = Version ]
+then
+	exit
+fi
+
+#---------------------
+# Simple help
+#---------------------
+if [ $CMD_SCRIPT = Help ]
+then
+	echo "-------------------------------------"
+	echo " $SCRIPT_SGT_NAME [TARGET] [-OPTIONS]"
+	echo " "
+	echo "  -h | --help  Display this help "
+	echo "  -v           Display the version of the current script"
+fi
+
+#---------------------
+# More help
+#---------------------
+if [ $CMD_SCRIPT = More ]
+then
+	make -f ../mak/gen.mak help USE_TARGET_FILE=OFF
+fi
+
+
+
+#-------------------------------------#
+# Error messages section
+#-------------------------------------#
+if [ $CMD_SCRIPT = Error ]
+then
+	if [ $MSG_ERROR_SCRIPT = 0 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : The root path is not a valid SGT directory. Please check for the \MAK sub-directory"
+	fi
+	if [ $MSG_ERROR_SCRIPT = 1 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : $1 or ../mak/$1.mak doesn't exist !"
+	fi
+	echo " "
+	echo " Check your command line or see help section -> $SCRIPT_SGT_NAME -h"
+fi

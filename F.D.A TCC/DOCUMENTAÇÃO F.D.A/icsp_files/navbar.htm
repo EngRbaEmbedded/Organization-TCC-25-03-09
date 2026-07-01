@@ -1,0 +1,145 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html dir="ltr"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"><link href="navbar_data/3328360018-navbar.css" rel="stylesheet" type="text/css">
+<link href="navbar_data/1297325411-1.css" rel="stylesheet" type="text/css">
+<!-- base --></head><body><script type="text/javascript" src="navbar_data/3625575137-cookies.js"></script>
+<script type="text/javascript" src="navbar_data/1019856700-common.js"></script>
+<script type="text/javascript" src="navbar_data/107652916-dom.js"></script>
+<script type="text/javascript">
+
+  
+   var ID = "4122542794788558771";
+   var FLAG_COOKIE_NAME = 'flaggedBlog';
+   var MAX_FLAGGED_BLOGS = 10;
+   var FLAG_BLOG_URL = "http://www.blogger.com" +
+                       "/flag-blog.g?nav=" +
+                       "1" +
+                       "&toFlag=" + ID;
+   var UNFLAG_BLOG_URL = "http://www.blogger.com" +
+                       "/unflag-blog.g?nav=" +
+                       "1" +
+                       "&toFlag=" + ID;
+
+   var ncHasFlagged = false;
+   var servletTarget = new Image();
+
+  
+  function hasFlagged() {
+    if (getCookie(FLAG_COOKIE_NAME)) {
+      var bloglist = getCookie(FLAG_COOKIE_NAME);
+      var blogarray = bloglist.split(",")
+      if (FindInArray(blogarray, ID) > 0) {
+        return true;
+      }
+    }
+    return ncHasFlagged;
+  }
+  
+
+  function toggleFlag() {
+    var date = new Date();
+    var flagBtn = document.getElementById('b-flag-this');
+
+    if (hasFlagged()) {
+      removeBlogFromFlagCookie();
+      servletTarget.src = UNFLAG_BLOG_URL + '&d=' + date.getTime();
+
+      RemoveClass(flagBtn, 'flagged');
+      ncHasFlagged = false;
+    } else {
+      setBloggerFlagCookie();
+      servletTarget.src = FLAG_BLOG_URL + '&d=' + date.getTime();
+
+      AddClass(flagBtn, 'flagged');
+      ncHasFlagged = true;
+    }
+
+    refreshDrop();
+  }
+
+  
+  function showDrop() {
+   var overlap = 5;
+   var dropdown_position =
+     GetPageOffsetRight(document.getElementById('b-flag-this')) - overlap + "px";
+
+   document.getElementById('unflagi').style.display = 'none';
+   document.getElementById('flagi').style.display = 'none';
+
+   if (!hasFlagged()) {
+      document.getElementById('flagi').style.display = 'inline';
+      document.getElementById('flagi').style.left = dropdown_position;
+      showElement(document.getElementById('flagi'));
+    } else {
+      document.getElementById('unflagi').style.display = 'inline';
+      document.getElementById('unflagi').style.left = dropdown_position;
+      showElement(document.getElementById('unflagi'));
+    }
+  }
+
+  
+  function hideDrop() {
+      hideElement(document.getElementById('flagi'));
+      hideElement(document.getElementById('unflagi'));
+  }
+
+  
+  function refreshDrop() {
+    hideDrop();
+    showDrop();
+  }
+
+  
+  function setBloggerFlagCookie() {
+    var bloglist = ""
+    if (getCookie(FLAG_COOKIE_NAME)) {
+      bloglist = getCookie(FLAG_COOKIE_NAME)
+      var blogarray = bloglist.split(",")
+      if (blogarray.length >= MAX_FLAGGED_BLOGS) {
+        blogarray.shift()
+      }
+      InsertArray(blogarray, ID)
+      bloglist = blogarray.toString();
+    } else {
+      bloglist = ID
+    }
+    setCookie(FLAG_COOKIE_NAME, bloglist, null, null, '/', null)
+   }
+
+  
+  function removeBlogFromFlagCookie(){
+    if (getCookie(FLAG_COOKIE_NAME)) {
+      var bloglist = getCookie(FLAG_COOKIE_NAME);
+      var blogarray = bloglist.split(",")
+      if (FindInArray(blogarray, ID) > 0) {
+        DeleteArrayElement(blogarray, ID)
+        bloglist = blogarray.toString();
+      }
+      setCookie(FLAG_COOKIE_NAME, bloglist, null, null, '/', null);
+    }
+  }
+  
+
+  </script>
+<div id="flagi" style="position: absolute;" onmouseover="showDrop()" onmouseout="hideDrop();">Use esta página para notificar o Blogger sobre  <a href="http://help.blogger.com/bin/answer.py?answer=42517" target="_blank">conteúdo impróprio</a>.</div>
+<div id="unflagi" style="position: absolute;" onmouseover="showDrop()" onmouseout="hideDrop()">Você sinalizou este blog por  <a href="http://help.blogger.com/bin/answer.py?answer=42517" target="_blank">conteúdo impróprio</a>.</div>
+<div id="b-navbar"><a href="http://www.blogger.com/" id="b-logo" tabindex="1" title="Ir para Blogger.com"><div id="navbar-logo"><span>Blogger</span></div></a>
+<div id="b-sms" class="b-mobile"><a href="sms:?body=Oi%2C%20d%C3%AA%20uma%20olhada%20em%20PIC%20-%20Programmable%20Integrated%20Circuits%20no%20http%3A%2F%2Fpic-rosa.blogspot.com%2F" tabindex="2">Enviar como SMS</a></div>
+<div id="b-search"><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="navsearch" valign="middle" nowrap="nowrap"><form id="searchthis" action="http://pic-rosa.blogspot.com/search" method="get" style="display: inline;"><table cellpadding="0" cellspacing="0"><tbody><tr><td valign="middle"><input id="b-query" name="q" tabindex="3" title="Pesquisar blog" type="text"></td>
+<td class="navbutton" valign="middle"><noscript><input type="image"
+src="http://www.blogger.com/img/navbar/1/btn_search_this.png"
+id="b-searchbtn" tabindex="4" alt="Pesquisar este blog"
+title="Pesquisar este blog"></noscript>
+<script type="text/javascript">
+  document.write("\74div id\75\42b-search-this\42 class\75\42btn\42 onclick\75\42document.getElementById(\47searchthis\47).submit()\42 tabindex\75\0424\42\76\74div\76Pesquisar blog\74/div\76\74/div\076");
+</script><div id="b-search-this" class="btn" onclick="document.getElementById('searchthis').submit()" tabindex="4"><div>Pesquisar blog</div></div></td>
+<td class="navbutton" valign="middle"><script type="text/javascript">
+  document.write("\74div id\75\42b-flag-this\42 class\75\42btn\42 onclick\75\42toggleFlag();\42 onmouseover\75\42showDrop()\42 onmouseout\75\42hideDrop()\42 tabindex\75\0425\42\76\74div id\75\42bt-flag-body\42\76\74img class\75\42flag\42 alt\75\42\42 src\75\42http://www.blogger.com/img/navbar/1/flag.gif\42\76\nSinalizar blog\74/div\76\n\74div id\75\42bt-unflag-body\42\76\74img class\75\42flag\42 alt\75\42\42 src\75\42http://www.blogger.com/img/navbar/1/unflag.gif\42\76\nNão sinalizar blog\74/div\76\74/div\076");
+</script><div id="b-flag-this" class="btn" onclick="toggleFlag();" onmouseover="showDrop()" onmouseout="hideDrop()" tabindex="5"><div id="bt-flag-body"><img class="flag" alt="" src="navbar_data/flag.gif">
+Sinalizar blog</div>
+<div id="bt-unflag-body"><img class="flag" alt="" src="navbar_data/unflag.gif">
+Não sinalizar blog</div></div></td></tr></tbody></table></form></td>
+<td valign="middle" width="100%" nowrap="nowrap"><a href="http://www.blogger.com/next-blog?navBar=true" id="b-next" tabindex="6">Próximo blog»</a></td>
+<td class="navbar-right" valign="middle" align="right" nowrap="nowrap"><a href="http://www.blogger.com/signup.g" id="b-getorpost" tabindex="7">Criar um blog</a>
+|
+<a href="http://www.blogger.com/" tabindex="8">Login</a></td></tr></tbody></table></div></div></body></html>

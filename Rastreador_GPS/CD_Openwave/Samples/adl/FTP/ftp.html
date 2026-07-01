@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="../../../WebResources/OpenAT.css"/>
+    <title>
+Wavecom Open AT 3.02 sample - FTP</title>
+  </head>
+  <body><h1><a href="http://www.wavecom.com/home/index.php"><img border="0" width="250" height="23" src="../../../WebResources/logo.gif"/></a><a href="../../../readme.html" class="LinkH1">
+    Open AT 3.02
+</a>sample - FTP</h1><ul><li><a href="&#10;    #Changes" class="&#10;    IndexTable&#10;    ">Changes</a></li><li><a href="&#10;    #Dependencies" class="&#10;    IndexTable&#10;    ">Dependencies</a></li><li><a href="&#10;    #Application Description" class="&#10;    IndexTable&#10;    ">Application Description</a></li></ul><a name="Changes"><h2>Changes</h2></a><ul><li>V2.10 : Initial revision</li><li>V3.00 : Multi-Uart support</li></ul><a name="Dependencies"><h2>Dependencies</h2></a>
+<p>
+This sample depends on the following libraries :
+<ul><li><a href="../Libraries/IPConnect/ipconnect.html">IPConnect</a><br/>
+This IP Connect sample ADL Library provides TCPIP library configuration
+commands, and APIs to connect and process FTP tranfers. <br/>&nbsp;</li><li>TCPIP v3.02 Add-on<br/>&nbsp;</li></ul>
+</p>
+<a name="Application Description"><h2>Application Description</h2></a>
+<p>
+This application provides a command to get or put a file on a FTP server.
+ The IP connection settings are provided by the <a href="&#10;../Libraries/IPConnect/ipconnect.html&#10;">IPConnect</a> library commands.
+</p><p>
+The +FTP command start the GET/PUT operation, and is available as soon as the IP connection is active.
+</p>
+<p>&nbsp;</p><a name="+FTP">
+        &nbsp;
+    </a><span class="cmdtitle">AT+FTP (FTP get/put command)</span><table border="1" bgcolor="#F5F9FC"><tr><td width="350" class="title">Command</td><td width="350" class="title">Answers</td></tr><tr><td width="350"><b>AT+FTP?</b></td><td width="350">+FTP: 
+                        
+                                &lt;Mode&gt;
+                            ,
+                                &lt;State&gt;
+                            <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+FTP=?</b></td><td width="350">+FTP: 
+                            
+                                    (0-1)
+                                ,
+                                    (120)
+                                ,
+                                    (120)
+                                <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+FTP=
+                                &lt;Mode&gt;
+                                ,
+                                &lt;FileName&gt;
+                                ,
+                                &lt;FilePath&gt;
+                                </b></td><td width="350">+CME ERROR: 3<br/>
+                            or<br/>
+                            OK
+                        </td></tr></table>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="100" class="title">Values range</td><td width="400" class="title">Description</td><td width="100" class="title">Default value</td></tr><tr><td width="100"><b>Mode</b></td><td width="100">0-1</td><td width="400">0 for FTP Get<br/>
+                     1 for FTP Put</td><td width="100">mandatory</td></tr><tr><td width="100"><b>State</b></td><td width="100">0-1</td><td width="400">0 for Idle mode<br/>
+                      1 for FTP processing mode</td><td width="100">NA</td></tr><tr><td width="100"><b>FileName</b></td><td width="100">120</td><td width="400">file name on the FTP server</td><td width="100">mandatory</td></tr><tr><td width="100"><b>FilePath</b></td><td width="100">120</td><td width="400">file relative path on the FTP server</td><td width="100">mandatory</td></tr></table>
+
+<p>
+With FTP get, if the process is successful, the file is displayed on the
+serial link.
+</p><p>
+ With FTP put, if the connection is successful, test file datas are read from
+the serial link, until Ctrl-Z key is pressed.
+</p><p>
+ The FTP process result is displayed in the following unsolicited result :
+ </p>
+ <ul class="code">
+ +FTP: &lt;Mode&gt;,&lt;Result&gt;
+ </ul>
+ <p>
+ where <b>Result</b> is the TCPIP library result code.
+ Please refer to the TCPIP documentation for more information.
+</p>
+
+<br/><p class="update">
+Updated : Mon Jun 13 08:58:42 CEST 2005
+</p></body>
+</html>

@@ -1,0 +1,278 @@
+#!/bin/sh
+
+#-------------------------------------#
+#  SGT (Software Generation Toolkit)  #
+#-------------------------------------#
+#                                     #
+#      Manage the resources           #
+#       directory for TMT             #
+#                                     #
+#  GDE 17/12/2003 v3.0                #
+#       Create just the archive file  #
+#       Options :                     #
+#          Add '64k' and 'nzip'       #
+#          Remove 'zip' and 'all'     #
+#                                     #
+#  GDE 03/07/2003 v2.1                #
+#       check \MAK subdirectory       #
+#                                     #
+#  GDE 14/03/2003 v2.0                #
+#       add 'zip', 'clean'            #
+#       and 'all' options             #
+#                                     #
+#  GDE 09/12/2002 v1.1                #
+#       update help section           #
+#                                     #
+#  GDE 19/09/2002 v1.0                #
+#       creation                      #
+#                                     #
+#-------------------------------------#
+# $1: specific option                 #
+#-------------------------------------#
+
+
+
+#-------------------------------------#
+# Script informations
+#-------------------------------------#
+export SCRIPT_SGT_VER=3.0
+export SCRIPT_SGT_DATE=17/12/2003
+export SCRIPT_SGT_USER=GDE
+export SCRIPT_SGT_NAME=create_tmt
+export SCRIPT_SGT_USAGE="Manage the resources directory for TMT"
+#-------------------------------------#
+
+
+
+
+#---------------------
+# Create and go to output directory
+#---------------------
+if [ -d mak ]
+then
+	mkdir -p -m775 out
+	cd out
+else
+	export MSG_ERROR_SCRIPT=0
+	export CMD_SCRIPT=Error
+fi
+#---------------------
+
+
+
+
+#-------------------------------------#
+# Parameters section
+#-------------------------------------#
+
+#-------------------------------------#
+# Default parameters
+#-------------------------------------#
+export TMT_PROCESS=zip
+export WKS_PROCESS=OFF
+
+
+#---------------------
+# Parameter 2 -> input file
+#---------------------
+if [ ! -z $2 ]
+then
+	if [ $2 = -64k ]
+	then
+		export WKS_PROCESS=ON
+	else
+		export MSG_ERROR_SCRIPT=2
+		export CMD_SCRIPT=Error
+	fi
+fi
+
+
+#---------------------
+# Parameter 1 -> target file / specific option
+#---------------------
+if [ ! -z $1 ] && [ -z $CMD_SCRIPT ]
+then
+	if [ $1 = -v ]
+	then
+		export CMD_SCRIPT=Version
+	else
+		if [ $1 = -h ]
+		then
+			export CMD_SCRIPT=Help
+		else
+			if [ $1 = --help ]
+			then
+				export CMD_SCRIPT=Help
+			else
+				if [ $1 = -hm ]
+				then
+					export CMD_SCRIPT=More
+				else
+					if [ $1 = -u ]
+					then
+						export CMD_SCRIPT=Usage
+					else
+						if [ $1 = -clean ]
+						then
+							export TMT_PROCESS=clean
+						else
+							if [ $1 = -nzip ]
+							then
+								export TMT_PROCESS=nzip
+							else
+								if [ $1 = -64k ]
+								then
+									export WKS_PROCESS=ON
+								else
+									export MSG_ERROR_SCRIPT=1
+									export CMD_SCRIPT=Error
+								fi
+							fi
+						fi
+					fi
+				fi
+			fi
+		fi
+	fi
+fi
+
+
+#-------------------------------------#
+# Process section
+#-------------------------------------#
+#---------------------
+# Build the resources directory for TMT
+#---------------------
+if [ -z $CMD_SCRIPT ] && [ ! -z $TMT_PROCESS ]
+then
+
+	#---------------------
+	# Clean TMT resources
+	#---------------------
+	if [ $TMT_PROCESS = clean ]
+	then
+		echo " "
+		echo "    Clean all resources used by TMT application"
+		echo " "
+		make -f ../mak/gen.mak TARGET=misc USE_TARGET_FILE=OFF TMT_RULE=clean_tmt manage_tmt
+		exit
+	fi
+	
+	#---------------------
+	# Create TMT resources
+	#---------------------
+	if [ $TMT_PROCESS = zip ]
+	then
+		echo " "
+		echo "    $SCRIPT_SGT_USAGE"
+		echo " "
+		make -f ../mak/gen.mak TARGET=misc USE_TARGET_FILE=OFF MAKE_64K_WKS=$WKS_PROCESS TMT_RULE=only_zip_tmt manage_tmt
+		exit
+	fi
+
+	#---------------------
+	# Create TMT resources
+	#---------------------
+	if [ $TMT_PROCESS = nzip ]
+	then
+		echo " "
+		echo "    $SCRIPT_SGT_USAGE"
+		echo " "
+		make -f ../mak/gen.mak TARGET=misc USE_TARGET_FILE=OFF MAKE_64K_WKS=$WKS_PROCESS TMT_RULE=make_tmt manage_tmt
+		exit
+	fi
+
+fi
+
+
+#-------------------------------------#
+# Help script section
+#-------------------------------------#
+#---------------------
+# Help script section
+#---------------------
+
+if [ -z $CMD_SCRIPT ]
+then
+	export CMD_SCRIPT=Version
+fi
+
+
+#---------------------
+# Usage
+#---------------------
+if [ $CMD_SCRIPT = Usage ]
+then
+	echo "  $SCRIPT_SGT_NAME	$SCRIPT_SGT_USAGE"
+	exit
+fi
+
+#---------------------
+# Version
+#---------------------
+echo " "
+echo "-------------------------------------"
+echo " '$SCRIPT_SGT_NAME' (release "$SCRIPT_SGT_VER") for SGT "$SGT_VER". Last update by "$SCRIPT_SGT_USER" on "$SCRIPT_SGT_DATE
+echo "  $SCRIPT_SGT_USAGE"
+if [ $CMD_SCRIPT = Version ]
+then
+	exit
+fi
+
+#---------------------
+# Simple help
+#---------------------
+if [ $CMD_SCRIPT = Help ]
+then
+	echo "-------------------------------------"
+	echo " $SCRIPT_SGT_NAME [-OPTION] [-ADDITIONAL_OPTIONS]"
+	echo " "
+	echo "  -nzip   Create also the TMT resources tree"
+	echo "  -clean  Remove the TMT directory"
+	echo " "
+	echo " ADDITIONAL_OPTIONS :"
+	echo "  -64k    Create a second workspace for TMT"
+	echo "          with resources link to pro_64k binary"
+	echo " "
+	echo "-------------------------------------"
+	echo "  -h | --help  Display this help "
+	echo "  -hm          Display more help about SGT" $SGT_VER
+	echo "  -v           Display the version of the current script"
+fi
+
+#---------------------
+# More help
+#---------------------
+if [ $CMD_SCRIPT = More ]
+then
+	make -f ../mak/gen.mak help USE_TARGET_FILE=OFF
+fi
+
+
+
+#-------------------------------------#
+# Error messages section
+#-------------------------------------#
+if [ $CMD_SCRIPT = Error ]
+then
+	if [ $MSG_ERROR_SCRIPT = 0 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : The root path is not a valid SGT directory. Please check for the \MAK sub-directory"
+	fi
+	if [ $MSG_ERROR_SCRIPT = 1 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : $1 This option is unknown !"
+	fi
+	if [ $MSG_ERROR_SCRIPT = 2 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : $2 This option is unknown !"
+	fi
+	echo " "
+	echo " Check your command line or see help section -> $SCRIPT_SGT_NAME -h"
+fi

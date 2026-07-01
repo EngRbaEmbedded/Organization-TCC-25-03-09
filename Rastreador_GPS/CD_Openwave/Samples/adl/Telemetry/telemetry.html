@@ -1,0 +1,177 @@
+<?xml version="1.0"?>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="../../../WebResources/OpenAT.css"/>
+    <title>
+Wavecom Open AT 3.02 sample - Telemetry</title>
+  </head>
+  <body><h1><a href="http://www.wavecom.com/home/index.php"><img border="0" width="250" height="23" src="../../../WebResources/logo.gif"/></a><a href="../../../readme.html" class="LinkH1">
+    Open AT 3.02
+</a>sample - Telemetry</h1><ul><li><a href="&#10;    #Changes" class="&#10;    IndexTable&#10;    ">Changes</a></li><li><a href="&#10;    #Dependencies" class="&#10;    IndexTable&#10;    ">Dependencies</a></li><li><a href="&#10;    #Application Description" class="&#10;    IndexTable&#10;    ">Application Description</a></li></ul><a name="Changes"><h2>Changes</h2></a><ul><li>V1.00 : Initial revision.</li><li>V1.10 : New Wavecom sample library.</li><li>V2.00 : Now using ADL. The <a href="&#10;#+TELESTART">+TELESTART</a> command disables/enables the application.</li><li>V2.10 : Sample behaviour updates</li><li>V3.00 : Multi-Uart support ; <a href="&#10;../Libraries/MultiApp/multiapp.html&#10;">MultiApp</a> library support ; New Q2501 product</li></ul><a name="Dependencies"><h2>Dependencies</h2></a>
+<p>
+This sample depends on the following libraries :
+<ul><li><a href="../Libraries/MultiApp/multiapp.html">MultiApp</a><br/>
+This MultiApp sample library provides start/stop mechanism to handle several running ADL applications. <br/>&nbsp;</li></ul>
+</p>
+<a name="Application Description"><h2>Application Description</h2></a>
+
+<p>
+As this application uses the <a href="&#10;../Libraries/MultiApp/multiapp.html&#10;">MultiApp</a> library, the following start/stop command has to be
+used to control the application execution.
+</p>
+<p>&nbsp;</p><a name="+TELESTART">
+        &nbsp;
+    </a><span class="cmdtitle">AT+TELESTART (Telemetry start/stop command)</span><table border="1" bgcolor="#F5F9FC"><tr><td width="350" class="title">Command</td><td width="350" class="title">Answers</td></tr><tr><td width="350"><b>AT+TELESTART?</b></td><td width="350">+TELESTART: 
+                        
+                                &lt;state&gt;
+                            <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+TELESTART=?</b></td><td width="350">+TELESTART: 
+                            
+                                    (0-1)
+                                <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+TELESTART=
+                                &lt;state&gt;
+                                </b></td><td width="350">+CME ERROR: 3<br/>
+                            or<br/>
+                            OK
+                        </td></tr></table>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="100" class="title">Values range</td><td width="400" class="title">Description</td><td width="100" class="title">Default value</td></tr><tr><td width="100"><b>state</b></td><td width="100">0-1</td><td width="400">The current application running state. This parameter is stored in non-volatile memory.</td><td width="100">0</td></tr></table>
+<p>
+The init entry point sent to the <a href="&#10;../Libraries/MultiApp/multiapp.html&#10;">MultiApp</a> library is the <span class="code">tele_init()</span> function.
+The start/stop entry points linked to the <a href="&#10;#+TELESTART">+TELESTART</a> command are the <span class="code">tele_start()</span> and <span class="code">tele_stop()</span> functions.
+</p>
+<p>
+This application checks some GPIO states every 3 seconds. On a state change,
+it sends a SMS report to the number set by the application (via the <a href="&#10;#+TEL">+TEL</a> command) :
+</p>
+
+<p>&nbsp;</p><a name="+TEL">
+        &nbsp;
+    </a><span class="cmdtitle">AT+TEL (Phone number set command)</span><table border="1" bgcolor="#F5F9FC"><tr><td width="350" class="title">Command</td><td width="350" class="title">Answers</td></tr><tr><td width="350"><b>AT+TEL=?</b></td><td width="350">+TEL: 
+                            
+                                    (20)
+                                <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+TEL?</b></td><td width="350">+TEL: 
+                        
+                                &lt;number&gt;
+                            <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+TEL=
+                                &lt;number&gt;
+                                </b></td><td width="350">WRONG PARAMETER<br/>
+                            or<br/>
+                            OK
+                        </td></tr></table>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="100" class="title">Values range</td><td width="400" class="title">Description</td><td width="100" class="title">Default value</td></tr><tr><td width="100"><b>number</b></td><td width="100">20</td><td width="400">Destination phone number for GPIO SMS report</td><td width="100">mandatory</td></tr></table>
+
+<p>
+This command is always available. When <b>number</b> is set in IDLE state, the
+SMS report is sent. When it is set out of IDLE state, the SMS will be sent as
+soon as the Application returns to IDLE state.
+<br/>
+ The read GPIO are set by the <a href="&#10;#+IOSET">+IOSET</a> command :
+</p>
+
+<p>&nbsp;</p><a name="+IOSET">
+        &nbsp;
+    </a><span class="cmdtitle">AT+IOSET (GPIO settings command)</span><table border="1" bgcolor="#F5F9FC"><tr><td width="350" class="title">Command</td><td width="350" class="title">Answers</td></tr><tr><td width="350"><b>AT+IOSET=?</b></td><td width="350">+IOSET: 
+                            
+                                    (1-2047)
+                                <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+IOSET?</b></td><td width="350">+IOSET: 
+                        
+                                &lt;settings&gt;
+                            <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+IOSET=
+                                &lt;settings&gt;
+                                </b></td><td width="350">WRONG PARAMETER<br/>
+                            or<br/>
+                            OK
+                        </td></tr></table>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="100" class="title">Values range</td><td width="400" class="title">Description</td><td width="100" class="title">Default value</td></tr><tr><td width="100"><b>settings</b></td><td width="100">1-2047</td><td width="400">Gpio settings, according to current product see below). On any programmed input state change, the SMS report is sent.</td><td width="100">0</td></tr></table>
+
+<p>
+The Gpio settings are, for each product :
+<ul><li>
+    <b>Wismo Quik Q24X3 Product</b><br/>
+                                bit 0 : GPI<br/>
+                                bit 1 : cannot be set, output only (GPO 1)<br/>
+                                bit 2 : cannot be set, output only (GPO 2)<br/>
+                                bit 3 : GPIO 0<br/>
+                                bit 4 : GPIO 4<br/>
+                                bit 5 : GPIO 5
+    <br/>&nbsp;</li><li>
+    <b>Wismo Quik Q24X6 Product</b><br/>
+                                bit 0 : GPI<br/>
+                                bit 1 : cannot be set, output only (GPO 0)<br/>
+                                bit 2 : cannot be set, output only (GPO 1)<br/>
+                                bit 3 : cannot be set, output only (GPO 2)<br/>
+                                bit 4 : cannot be set, output only (GPO 3)<br/>
+                                bit 5 : GPIO 0<br/>
+                                bit 6 : GPIO 4<br/>
+                                bit 7 : GPIO 5
+    <br/>&nbsp;</li><li>
+    <b>Wismo Quik Q24X0 Product</b><br/>
+                                bit 0 : GPI<br/>
+                                bit 1 : cannot be set, output only (GPO 0)<br/>
+                                bit 2 : cannot be set, output only (GPO 1)<br/>
+                                bit 3 : cannot be set, output only (GPO 2)<br/>
+                                bit 4 : cannot be set, output only (GPO 3)<br/>
+                                bit 5 : GPIO 0<br/>
+                                bit 6 : GPIO 4<br/>
+                                bit 7 : GPIO 5
+    <br/>&nbsp;</li><li>
+    <b>Wismo Quik Q25X1 Product</b><br/>
+                                bit 0 : GPI<br/>
+                                bit 1 : cannot be set, output only (GPO 0)<br/>
+                                bit 2 : cannot be set, output only (GPO 1)<br/>
+                                bit 3 : cannot be set, output only (GPO 2)<br/>
+                                bit 4 : cannot be set, output only (GPO 3)<br/>
+                                bit 5 : GPIO 0<br/>
+                                bit 6 : GPIO 1<br/>
+                                bit 7 : GPIO 2<br/>
+                                bit 8 : GPIO 3<br/>
+                                bit 9 : GPIO 4<br/>
+                                bit 10 : GPIO 5
+    <br/>&nbsp;</li><li>
+    <b>Wismo Pac P32X3 Product</b><br/>
+                                bit 0 : GPI<br/>
+                                bit 1 : GPIO 0<br/>
+                                bit 2 : GPIO 2<br/>
+                                bit 3 : GPIO 3<br/>
+                                bit 4 : GPIO 4<br/>
+                                bit 5 : GPIO 5
+    <br/>&nbsp;</li><li>
+    <b>Wismo Pac P32X6 Product</b><br/>
+                                bit 0 : GPI<br/>
+                                bit 1 : cannot be set, output only (GPO 0)<br/>
+                                bit 2 : GPIO 0<br/>
+                                bit 3 : GPIO 2<br/>
+                                bit 4 : GPIO 3<br/>
+                                bit 5 : GPIO 4<br/>
+                                bit 6 : GPIO 5<br/>
+                                bit 7 : GPIO 8
+    <br/>&nbsp;</li><li>
+    <b>Wismo Pac P5186 Product</b><br/>
+                                bit 0 : cannot be set, output only (GPO 0)<br/>
+                                bit 1 : cannot be set, output only (GPO 1)<br/>
+                                bit 2 : GPIO 0<br/>
+                                bit 3 : GPIO 4<br/>
+                                bit 4 : GPIO 5<br/>
+                                bit 5 : GPIO 8<br/>
+                                bit 6 : GPIO 9<br/>
+                                bit 7 : GPIO 10<br/>
+                                bit 8 : GPIO 11<br/>
+                                bit 9 : GPIO 12
+    <br/>&nbsp;</li></ul>
+</p>
+
+<br/><p class="update">
+Updated : Mon Jun 13 08:58:42 CEST 2005
+</p></body>
+</html>

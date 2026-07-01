@@ -1,0 +1,7 @@
+sdesc: "A small collection of programs that operate on patch files"
+ldesc: "Patchutils is a small collection of programs that operate
+on patch files. You can use the programs to combine,
+filter and split, correct output from 'cvs diff', list
+and grep patch files."
+category: Text Utils Devel
+requires: cygwin diffutils patch

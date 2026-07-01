@@ -1,0 +1,52 @@
+#----------------------------------------------------------------
+# Ce script permet d'extraire la liste des archives d'un projet
+# lancement du script : pcli run -s..\get_files.pcli <base> <login> <project> <label>
+#----------------------------------------------------------------
+
+
+# Récupération des parametres
+set -vBASE \"$1\"
+set -vPROJECT \"$2\"
+set -vLABEL \"$3\"
+
+set -vLOGIN \"$4\"
+
+# Variable PVCS
+set -vPCLI_PR $BASE
+set -vPCLI_PP $PROJECT
+set -vPCLI_ID $LOGIN
+
+set -vWorkDir \"$5\"
+
+#----------------------------------------------------------------
+# récupération des fichiers
+#----------------------------------------------------------------
+# 'lvf' options
+# -a  Lists the full archive path, including the file name, instead of just the entity path.
+# -z  Recursively lists all subprojects.
+#----------------------------------------------------------------
+run ->files.txt lvf -a -z
+
+#----------------------------------------------------------------
+# 'run' option
+# -e Executes an external program
+#----------------------------------------------------------------
+# 'get' options
+#
+# -q : Selects the quiet mode of operation, in which Version Manager only reports error conditions.
+#
+# -r : Specifies the revision, promotion group, or version to act upon.
+#      Note the operation will fail if the exact promotion group does
+#      not exist in the versioned file. Use the -g option to continue
+#      searching for a match higher in the promotion model hierarchy.
+#
+# -w : Makes the workfile writable without locking the revision.
+#      Optionally, allows you to specify the revision to obtain. By
+#      default, the default revision associated with the workspace is
+#      acted on. Note you can also specify the revision with the -r
+#      option.
+#
+# -y : Answers yes in advance to any question the program may ask you.
+#----------------------------------------------------------------
+run ->err_get.txt -e get -w -q -y -r$LABEL @files.txt
+#run ->err_get.txt -e get -z -v$LABEL -pr$BASE -pp"/" -bp"/" -o $PROJECT

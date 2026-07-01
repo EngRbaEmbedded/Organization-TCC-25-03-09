@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="../../../WebResources/OpenAT.css"/>
+    <title>
+Wavecom Open AT 3.02 sample - LCD Game</title>
+  </head>
+  <body><h1><a href="http://www.wavecom.com/home/index.php"><img border="0" width="250" height="23" src="../../../WebResources/logo.gif"/></a><a href="../../../readme.html" class="LinkH1">
+    Open AT 3.02
+</a>sample - LCD Game</h1><ul><li><a href="&#10;    #Changes" class="&#10;    IndexTable&#10;    ">Changes</a></li><li><a href="&#10;    #Dependencies" class="&#10;    IndexTable&#10;    ">Dependencies</a></li><li><a href="&#10;    #Application Description" class="&#10;    IndexTable&#10;    ">Application Description</a></li></ul><a name="Changes"><h2>Changes</h2></a><ul><li>V2.10 : Initial revision</li><li>V3.00 : Multi-Uart support ; <a href="&#10;../Libraries/MultiApp/multiapp.html&#10;">MultiApp</a> library support</li></ul><a name="Dependencies"><h2>Dependencies</h2></a>
+<p>
+This sample depends on the following libraries :
+<ul><li><a href="../Libraries/MultiApp/multiapp.html">MultiApp</a><br/>
+This MultiApp sample library provides start/stop mechanism to handle several running ADL applications. <br/>&nbsp;</li><li><a href="../Libraries/Drivers/drivers.html">Drivers</a><br/>
+This Drivers sample ADL Library allows applications to use directly some
+specefic devices, plugged on SPI, I2C or Parallel bus. <br/>&nbsp;</li><li><a href="../Libraries/Draw/draw.html">Draw</a><br/>
+This Draw sample ADL Library provides to ADL applications APIs to draw and
+move sprites on a graphical LCD. The used SPI LCD in this sample is the Samsung KS 0719. <br/>&nbsp;</li></ul>
+</p>
+<a name="Application Description"><h2>Application Description</h2></a>
+<p>
+This application provides a game, running with LCD and
+                        keyboards interfaces.
+</p>
+<p>
+As this application uses the <a href="&#10;../Libraries/MultiApp/multiapp.html&#10;">MultiApp</a> library, the following start/stop command has to be
+used to control the application execution.
+</p>
+<p>&nbsp;</p><a name="+GAMSTART">
+        &nbsp;
+    </a><span class="cmdtitle">AT+GAMSTART (LCD Game start/stop command)</span><table border="1" bgcolor="#F5F9FC"><tr><td width="350" class="title">Command</td><td width="350" class="title">Answers</td></tr><tr><td width="350"><b>AT+GAMSTART?</b></td><td width="350">+GAMSTART: 
+                        
+                                &lt;state&gt;
+                            <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+GAMSTART=?</b></td><td width="350">+GAMSTART: 
+                            
+                                    (0-1)
+                                <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+GAMSTART=
+                                &lt;state&gt;
+                                </b></td><td width="350">+CME ERROR: 3<br/>
+                            or<br/>
+                            OK
+                        </td></tr></table>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="100" class="title">Values range</td><td width="400" class="title">Description</td><td width="100" class="title">Default value</td></tr><tr><td width="100"><b>state</b></td><td width="100">0-1</td><td width="400">The current application running state. This parameter is stored in non-volatile memory.</td><td width="100">0</td></tr></table>
+<p>
+The init entry point sent to the <a href="&#10;../Libraries/MultiApp/multiapp.html&#10;">MultiApp</a> library is the <span class="code">gam_init()</span> function.
+The start/stop entry points linked to the <a href="&#10;#+GAMSTART">+GAMSTART</a> command are the <span class="code">gam_Start()</span> and <span class="code">gam_Stop()</span> functions.
+</p>
+
+<p>
+ This application is a &quot;Hardball&quot; game using the keyboard and LCD interfaces.
+</p><p>
+ The defined keys are :
+<ul><li>0 : go left.<br/>&nbsp;</li><li>4 : go right.<br/>&nbsp;</li><li>2 : select -&gt; to start or resume the game.<br/>&nbsp;</li></ul>
+  </p><p>
+ When all bricks are destroyed, or whan the ball fall on the ground, the score
+is displayed, and the game can restart with the &quot;select&quot; key.
+</p>
+
+<br/><p class="update">
+Updated : Mon Jun 13 08:58:42 CEST 2005
+</p></body>
+</html>

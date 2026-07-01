@@ -1,0 +1,10 @@
+Output: Report Single Pin Nets
+Type  : SinglePinNetReporter
+From  : Project [F.D.A+GPS.PrjPCB]
+   Generated File[F.D.A+GPS.REP]
+
+
+Files Generated   : 1
+Documents Printed : 0
+
+Finished Output Generation At 07:08:16 On 4/8/2009

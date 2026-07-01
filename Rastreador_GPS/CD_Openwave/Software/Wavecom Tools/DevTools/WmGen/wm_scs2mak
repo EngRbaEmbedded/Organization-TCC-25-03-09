@@ -1,0 +1,58 @@
+#! /bin/bash
+
+# SCS to SGT Makefile converter
+
+# Extract MakName
+MakName=${1%%.*}
+
+# Build Makefile
+xsltproc -o ${MakName}.mak $WMATHOME/TgtGen/WmGen/xsl/scs2mak.xsl $1
+
+# Update relative path :
+# ./  becomes ../../
+# ../ becomes ../../../
+wmtxtpp "^\.\./" ../../../ ${MakName}.mak
+wmtxtpp "^[^\.]\./" ../../ "^\./" ../../ ${MakName}.mak
+
+# Browse compilers
+for comp in arm gcc
+do
+    # Check Directory
+    if [ ! -d "$comp/mak" ]
+    then
+        # Make Directory
+        mkdir -p "$comp/mak"
+        
+        # Copy Templates
+        cp $WMATHOME/TgtGen/WmGen/template/gen.mak $WMATHOME/TgtGen/WmGen/template/options.mak $WMATHOME/TgtGen/WmGen/template/customer.mak "$comp/mak"
+        
+        # Set Compiler
+        if [ $comp == arm ]
+        then
+            Compiler=onecat12
+        else
+            Compiler=gcc_arm
+        fi
+        
+        # Update Makefile name
+        wmtxtpp {MAKNAME} ${MakName} {COMPILER} $Compiler "$comp/mak/gen.mak"
+        wmtxtpp {MAKNAME} ${MakName} "$comp/mak/options.mak"
+        wmtxtpp {MAKNAME} ${MakName} "$comp/mak/customer.mak"
+        
+        # Check for library
+        if [ "$(wmdisp ${MakName}.mak PROCESS)" == lib ]
+        then
+            # Library
+            cp $WMATHOME/TgtGen/WmGen/template/library.mak "$comp/mak/${comp}_${MakName}.mak"
+            wmtxtpp {MAKNAME} ${MakName} "$comp/mak/${comp}_${MakName}.mak"
+        else
+            # Binary
+            cp $WMATHOME/TgtGen/WmGen/template/appli.mak "$comp/mak/${comp}_${MakName}_16.mak"
+            cp "$comp/mak/${comp}_${MakName}_16.mak" "$comp/mak/${comp}_${MakName}_32.mak"
+            cp "$comp/mak/${comp}_${MakName}_16.mak" "$comp/mak/${comp}_${MakName}_32W.mak"
+            wmtxtpp {MAKNAME} ${MakName} {MEM} 16  "$comp/mak/${comp}_${MakName}_16.mak"
+            wmtxtpp {MAKNAME} ${MakName} {MEM} 32  "$comp/mak/${comp}_${MakName}_32.mak"
+            wmtxtpp {MAKNAME} ${MakName} {MEM} 32W "$comp/mak/${comp}_${MakName}_32W.mak"
+        fi
+    fi
+done

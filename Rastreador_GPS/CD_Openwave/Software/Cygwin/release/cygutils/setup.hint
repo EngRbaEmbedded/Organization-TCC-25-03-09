@@ -1,0 +1,7 @@
+category: Utils
+requires: cygwin libpopt0 libintl2 libiconv2
+sdesc: "A collection of simple utilities"
+ldesc: "This package contains a collection of simple (single source
+file) utilities, including: ascii, banner, dump (no, not the ext2 
+backup utility; it's a hexdumper), DOS/UNIX line ending converters,
+Windows clipboard manipulation programs, and many more..."

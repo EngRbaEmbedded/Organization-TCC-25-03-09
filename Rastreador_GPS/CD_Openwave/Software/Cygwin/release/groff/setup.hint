@@ -1,0 +1,3 @@
+sdesc: "GNU troff text-formatting system"
+category: Text
+requires: cygwin

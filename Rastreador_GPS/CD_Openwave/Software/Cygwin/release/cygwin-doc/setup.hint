@@ -1,0 +1,7 @@
+sdesc: "Cygwin-specific documentation, including man pages and User's Guide"
+ldesc: "The man pages for Cygwin, including the intro pages,
+cygwin utilities, and api reference. Also the Cygwin FAQ and
+User's Guide in HTML and text formats.
+"
+category: Doc
+requires: cygwin fileutils man texinfo cygutils

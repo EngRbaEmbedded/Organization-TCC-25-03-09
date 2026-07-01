@@ -1,0 +1,52 @@
+Usage: wmnew [OPTION]...
+Creates a project file for an Open-AT application or library, according to following options
+
+  -h                Displays this help.
+  -s                Synchronize also workspaces after the .scs file creation.
+  -v                Verbose mode : displays information on workspace generation.
+  -c                Cleans all synchronized workspaces files first.
+  -i                Ignores the current directory wmnew.opt configuration file.
+  -ns               Does not save the required options in a wmnew.opt configuration file.
+
+  -n                New application : copy application skeleton files in 'src' and 'inc' sub-directories.
+
+  -basic            Builds a project file for application/library using Open-AT basic API
+  -adl              Builds a project file for application/library using Open-AT ADL API (default)
+
+  -app              Builds a project file for an application (default)
+  -lib              Builds a project file for a library
+
+  -flag FLAG        Adds FLAG compilation flag
+
+  -gssf FACTOR      Uses FACTOR as GCC compiler Stack Size factor
+
+  -product PRODUCT  Defines the used firmware on the target as the PRODUCT one.
+                    Requires a "$WMATHOME/Wavecom Code Software" sub-directory.
+
+  -olditf           Uses old V2.* interface for the basic interface application task declaration
+
+  -src SRCPATH      Adds SRCPATH directory to source paths list
+  -inc INCPATH      Adds INCPATH directory to header paths list
+  -path FULLPATH    Adds FULLPATH /src, /inc & /itf sub-directories to source & header paths list
+
+  -extobj OBJPATH   Adds OBJPATH directory to absolute object paths list
+  -rootobj OBJPATH  Adds OBJPATH directory to root object paths list
+
+  -extlib LIBPATH   Adds LIBPATH directory to absolute library paths list
+  -rootlib LIBPATH  Adds LIBPATH directory to root library paths list
+
+  -objname OBJNAME  Adds OBJNAME template to real object names filter list
+  -objpref OBJNAME  Adds OBJNAME template to prefixed object names filter list
+
+  -libname LIBNAME  Adds LIBNAME template to real library names filter list
+  -libpref LIBNAME  Adds LIBNAME template to prefixed library names filter list
+
+  -name NAME        Uses NAME as project name, instead of "appli" or "library"
+
+  -sample SAMPLE    Creates a copy of the SAMPLE project
+
+  -samplelib SMPLIB Adds dependencies to SMPLIB sample library in project
+
+  -otherlib OLIB    Adds OLIB to Addons Libraries list
+
+Note that without any option, wmnew builds a project for an application using the ADL API.

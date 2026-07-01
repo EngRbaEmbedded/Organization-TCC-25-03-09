@@ -1,0 +1,3 @@
+sdesc: "GNU awk, a pattern scanning and processing language"
+category: Interpreters Base
+requires: ash cygwin libiconv2 libintl2

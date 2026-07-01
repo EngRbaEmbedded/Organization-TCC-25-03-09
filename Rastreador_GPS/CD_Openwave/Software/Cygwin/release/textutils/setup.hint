@@ -1,0 +1,3 @@
+sdesc: "The GNU text file processing utilities"
+category: base
+requires: ash cygwin libintl1

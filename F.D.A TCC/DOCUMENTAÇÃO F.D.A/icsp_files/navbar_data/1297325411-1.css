@@ -1,0 +1,38 @@
+/* Copyright 2008 Google, Inc. All rights reserved. */
+
+body {
+  color:#fff;
+}
+
+a, .btn div {
+  color:#9cf;
+}
+
+a:hover {
+  color:#fff;
+}
+
+#navbar-logo {
+  background-image:url("../../img/navbar/1/logobar.png");
+}
+
+#b-navbar {
+  background-color:#036;
+  border-bottom:1px solid #024;
+}
+
+#b-search {
+  background:#147 url("../../img/navbar/1/corner.gif") no-repeat left bottom;
+}
+  
+#b-query {
+  border:1px solid #47a;
+}
+  
+.btn, .btn div { 
+  border-color: #47a;
+}
+
+.btn div:hover { 
+  background-color: #47a;
+}

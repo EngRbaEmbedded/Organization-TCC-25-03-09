@@ -1,0 +1,83 @@
+[Startup]
+Perform Get Infos=0
+Send Flow Enable=0
+Flow Description=Flow ID
+Flow Data Structure=
+Flow ID=0x00000000
+
+[Path]
+Archive Full Path Name=.\TMT_PATH_WKSFILE
+Diagnose Tips Full Path Name=
+Diagnose Tips Zipped=1
+Diagnose Tips Archive Name=DiagnoseTips.ini
+Watches Tips Full Path Name=
+Watches Tips Zipped=1
+Watches Tips Archive Name=MokaWatches.ini
+Remote Defs Full Path Name=
+Remote Defs Zipped=1
+Remote Defs Archive Name=RemoteDefs.ini
+Remote Traces Full Path Name=
+Remote Traces Zipped=1
+Remote Traces Archive Name=WKS_REMTRACE_FILE
+Symbols Full Path Name=
+Symbols Zipped=1
+Symbols Archive Name=s
+E2p Full Path Name=
+E2p Zipped=1
+E2p Archive Name=e2p.h
+E2p CSN1 Decoding Full Path Name=
+E2p CSN1 Decoding Zipped=1
+E2p CSN1 Decoding Archive Name=e2p_csn.cso
+Registers Full Path Name=
+Registers Zipped=0
+Registers Archive Name=
+Features Full Path Name=
+Features Zipped=1
+Features Archive Name=wm_ftr.ho
+Backtraces Full Path Name=
+Backtraces Zipped=1
+Backtraces Archive Name=backtraces.axf
+Csn1 Files Directory=
+
+[Tools]
+Shortcut Number=3
+Description #0=Terminal Emulator
+Path #0=C:\Program Files\Wavecom\Totem\Inca.exe
+Description #1=Ceti
+Path #1=C:\Program Files\Wavecom\Ceti\Ceti.exe
+Description #2=DWLWin
+Path #2=C:\Program Files\Wavecom\DWLWin\DwlWin.exe
+
+[Miscellaneous]
+Serial Rate Number=2
+Serial Rate #0=9600
+Serial Rate #1=115200
+Watch Data Color=0x0000FFFF
+Watch Label Color=0x0000D000
+Watch Background Color=0x00000000
+
+[Menu]
+Overwrite Target Buffer=0
+Normal Watch Dump Type=1
+Interlayer MSG Decode=0
+Eeprom Visu Little Endian=0
+
+[Client Windows]
+Number=1
+
+[Client Window #0]
+Client ID=TRACE
+Visu Type=0
+File Prefix=Trace
+File Extension=txt
+File Path=
+Dump=0
+Time Marker=0
+HorizontalCX=1028
+HorizontalCY=248
+VerticalCX=400
+VerticalCY=200
+FloatingCX=400
+FloatingCY=200
+Font=10000000070000000000000000000000BC020000000000000102022253797374656D0000000068090000C0F26B00EC1A405F31000000000000000700
+

@@ -1,0 +1,5 @@
+@ pcre-devel
+sdesc: "All you need to develop with Perl-Compatible Regular Expressions"
+requires: cygwin pcre-doc libpcre0
+external-source: pcre
+category: Devel

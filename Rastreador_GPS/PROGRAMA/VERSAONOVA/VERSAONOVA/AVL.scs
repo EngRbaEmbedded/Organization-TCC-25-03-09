@@ -1,0 +1,92 @@
+<ProjectFile>
+
+<Name>AVL</Name>
+<Project
+Type="bin"
+API="ADL"
+OldTaskInterface="OFF"
+GccStackSizeFactor=""
+ProductType=""
+/>
+
+<Flags>
+<Flag>__OAT_API_VERSION__=302</Flag>
+</Flags>
+
+<IncludePath>
+<IncPath ref="0">./inc</IncPath>
+<IncPath ref="1">./itf</IncPath>
+<IncPath ref="2">C:OpenATToolsGCCarm-elflib</IncPath>
+</IncludePath>
+
+<SourcePath>
+<SrcPath ref="0">./src</SrcPath>
+</SourcePath>
+
+<ObjectPath>
+</ObjectPath>
+
+<LibraryPath>
+</LibraryPath>
+
+<Sources>
+<SrcFile ref="0">appli.c</SrcFile>
+</Sources>
+
+<Headers>
+<IncFile ref="0">ipconnect.h</IncFile>
+<IncFile ref="0">gps.h</IncFile>
+<IncFile ref="0">ed_udpsocket.h</IncFile>
+<IncFile ref="0">ed_socket.h</IncFile>
+<IncFile ref="0">ed_smtp.h</IncFile>
+<IncFile ref="0">ed_ppp.h</IncFile>
+<IncFile ref="0">ed_pop3.h</IncFile>
+<IncFile ref="0">ed_ping.h</IncFile>
+<IncFile ref="0">ed_msgcodes.h</IncFile>
+<IncFile ref="0">ed_gprs_antigo.h</IncFile>
+<IncFile ref="0">ed_gprs.h</IncFile>
+<IncFile ref="0">ed_ftp.h</IncFile>
+<IncFile ref="0">ed_dns.h</IncFile>
+<IncFile ref="0">ed_dialup.h</IncFile>
+<IncFile ref="0">ed_common.h</IncFile>
+<IncFile ref="0">ed_answer.h</IncFile>
+</Headers>
+
+<Objects>
+</Objects>
+
+<Libraries>
+</Libraries>
+
+<Addons>
+<UseAddon>TCPIP/v3.02</UseAddon>
+</Addons>
+
+<Interface>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_AppliInit.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_CmdHandler.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_CmdStackHandler.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_RspHandler.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_TimerHandler.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_UnSoHandler.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_ad.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_at.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_bus.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_call.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_error.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_fcm.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_flash.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_global.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_gpio.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_gprs.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_gps.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_memory.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_safe.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_sim.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_sms.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_str.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_traces.h</ItfFile>
+<ItfFile>$(WMATHOME)/TgtGen/Adl/Headers/adl_wap.h</ItfFile>
+</Interface>
+
+</ProjectFile>

@@ -1,0 +1,15 @@
+------------------------------------------------------------
+Single Pin Net Report for F.D.A+GPS.PrjPCB
+-- 4/8/2009
+-- 07:08:16
+------------------------------------------------------------
+
+Net NetU1_8 has only one pin (Pin U1-8)
+Net NetU1_9 has only one pin (Pin U1-9)
+Net NetU1_14 has only one pin (Pin U1-14)
+Net NetU1_15 has only one pin (Pin U1-15)
+Net GSM-TXD1 has only one pin (Pin R4-1)
+Net GSM-RXD1 has only one pin (Pin R2-1)
+Net GSM-RTS1 has only one pin (Pin R5-1)
+Net GSM-CTS1 has only one pin (Pin R3-1)
+Net VCC has only one pin (Pin SC-8)

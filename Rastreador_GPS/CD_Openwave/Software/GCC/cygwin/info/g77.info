@@ -1,0 +1,765 @@
+This is g77.info, produced by makeinfo version 4.0b from g77.texi.
+
+INFO-DIR-SECTION Programming
+START-INFO-DIR-ENTRY
+* g77: (g77).                  The GNU Fortran compiler.
+END-INFO-DIR-ENTRY
+   This file documents the use and the internals of the GNU Fortran
+(`g77') compiler.  It corresponds to the GCC-3.0 version of `g77'.
+
+   Published by the Free Software Foundation 59 Temple Place - Suite 330
+Boston, MA 02111-1307 USA
+
+   Copyright (C) 1995,1996,1997,1998,1999,2000,2001 Free Software
+Foundation, Inc.
+
+   Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.1 or
+any later version published by the Free Software Foundation; with the
+Invariant Sections being "GNU General Public License" and "Funding Free
+Software", the Front-Cover texts being (a) (see below), and with the
+Back-Cover Texts being (b) (see below).  A copy of the license is
+included in the section entitled "GNU Free Documentation License".
+
+   (a) The FSF's Front-Cover Text is:
+
+   A GNU Manual
+
+   (b) The FSF's Back-Cover Text is:
+
+   You have freedom to copy and modify this GNU Manual, like GNU
+software.  Copies published by the Free Software Foundation raise
+funds for GNU development.
+
+   Contributed by James Craig Burley (<craig@jcb-sc.com>).  Inspired by
+a first pass at translating `g77-0.5.16/f/DOC' that was contributed to
+Craig by David Ronis (<ronis@onsager.chem.mcgill.ca>).
+
+
+Indirect:
+g77.info-1: 1454
+g77.info-2: 49483
+g77.info-3: 98704
+g77.info-4: 126909
+g77.info-5: 175900
+g77.info-6: 225607
+g77.info-7: 275258
+g77.info-8: 325161
+g77.info-9: 375069
+g77.info-10: 424676
+g77.info-11: 472661
+g77.info-12: 522309
+g77.info-13: 571607
+g77.info-14: 616494
+g77.info-15: 665587
+g77.info-16: 715150
+g77.info-17: 763612
+g77.info-18: 812673
+g77.info-19: 862451
+g77.info-20: 907304
+
+Tag Table:
+(Indirect)
+Node: Top1454
+Node: Copying3480
+Node: GNU Free Documentation License22683
+Node: Contributors42567
+Node: Funding45807
+Node: Funding GNU Fortran48319
+Node: Getting Started49483
+Node: What is GNU Fortran?51829
+Node: G77 and GCC61717
+Node: Invoking G7762915
+Node: Option Summary64865
+Node: Overall Options69614
+Node: Shorthand Options76262
+Node: Fortran Dialect Options78560
+Node: Warning Options89818
+Node: Debugging Options98704
+Node: Optimize Options99955
+Ref: Optimize Options-Footnote-1105202
+Node: Preprocessor Options105895
+Node: Directory Options107076
+Node: Code Gen Options108388
+Node: Environment Variables126451
+Node: News126909
+Node: Changes175900
+Node: Language198322
+Node: Direction of Language Development200525
+Node: Standard Support206764
+Node: No Passing External Assumed-length207485
+Node: No Passing Dummy Assumed-length207962
+Node: No Pathological Implied-DO208477
+Node: No Useless Implied-DO209164
+Node: Conformance209895
+Node: Notation Used211918
+Node: Terms and Concepts216124
+Node: Syntactic Items216636
+Node: Statements Comments Lines217318
+Node: Scope of Names and Labels219183
+Node: Characters Lines Sequence219613
+Node: Character Set220219
+Node: Lines221220
+Node: Continuation Line223696
+Node: Statements224651
+Node: Statement Labels225607
+Node: Order226299
+Node: INCLUDE227184
+Node: Cpp-style directives229956
+Node: Data Types and Constants230411
+Node: Types233932
+Node: Double Notation235021
+Node: Star Notation236093
+Node: Kind Notation239038
+Node: Constants247458
+Node: Integer Type248974
+Node: Character Type249572
+Node: Expressions250336
+Node: %LOC()250752
+Node: Specification Statements253482
+Node: NAMELIST253939
+Node: DOUBLE COMPLEX254690
+Node: Control Statements254944
+Node: DO WHILE255436
+Node: END DO255741
+Node: Construct Names256748
+Node: CYCLE and EXIT257488
+Node: Functions and Subroutines260252
+Node: %VAL()260898
+Node: %REF()262262
+Node: %DESCR()264090
+Node: Generics and Specifics266223
+Node: REAL() and AIMAG() of Complex273425
+Node: CMPLX() of DOUBLE PRECISION275258
+Node: MIL-STD 1753276984
+Node: f77/f2c Intrinsics277326
+Node: Table of Intrinsic Functions277896
+Node: Abort Intrinsic294608
+Node: Abs Intrinsic294872
+Node: Access Intrinsic295740
+Node: AChar Intrinsic296576
+Node: ACos Intrinsic297098
+Node: AdjustL Intrinsic297559
+Node: AdjustR Intrinsic297884
+Node: AImag Intrinsic298210
+Node: AInt Intrinsic299015
+Node: Alarm Intrinsic299643
+Node: All Intrinsic300475
+Node: Allocated Intrinsic300787
+Node: ALog Intrinsic301116
+Node: ALog10 Intrinsic301506
+Node: AMax0 Intrinsic301904
+Node: AMax1 Intrinsic302389
+Node: AMin0 Intrinsic302842
+Node: AMin1 Intrinsic303326
+Node: AMod Intrinsic303778
+Node: And Intrinsic304204
+Node: ANInt Intrinsic304710
+Node: Any Intrinsic305474
+Node: ASin Intrinsic305781
+Node: Associated Intrinsic306239
+Node: ATan Intrinsic306573
+Node: ATan2 Intrinsic307039
+Node: BesJ0 Intrinsic307590
+Node: BesJ1 Intrinsic308051
+Node: BesJN Intrinsic308512
+Node: BesY0 Intrinsic309011
+Node: BesY1 Intrinsic309473
+Node: BesYN Intrinsic309935
+Node: Bit_Size Intrinsic310438
+Node: BTest Intrinsic311097
+Node: CAbs Intrinsic311817
+Node: CCos Intrinsic312204
+Node: Ceiling Intrinsic312596
+Node: CExp Intrinsic312918
+Node: Char Intrinsic313310
+Node: ChDir Intrinsic (subroutine)314564
+Node: ChMod Intrinsic (subroutine)315568
+Node: CLog Intrinsic316839
+Node: Cmplx Intrinsic317243
+Node: Complex Intrinsic318044
+Node: Conjg Intrinsic319490
+Node: Cos Intrinsic319914
+Node: CosH Intrinsic320377
+Node: Count Intrinsic320752
+Node: CPU_Time Intrinsic321070
+Node: CShift Intrinsic321861
+Node: CSin Intrinsic322183
+Node: CSqRt Intrinsic322575
+Node: CTime Intrinsic (subroutine)322985
+Node: CTime Intrinsic (function)323740
+Node: DAbs Intrinsic324374
+Node: DACos Intrinsic324770
+Node: DASin Intrinsic325161
+Node: DATan Intrinsic325553
+Node: DATan2 Intrinsic325946
+Node: Date_and_Time Intrinsic326401
+Node: DbesJ0 Intrinsic327765
+Node: DbesJ1 Intrinsic328158
+Node: DbesJN Intrinsic328544
+Node: DbesY0 Intrinsic328968
+Node: DbesY1 Intrinsic329354
+Node: DbesYN Intrinsic329740
+Node: Dble Intrinsic330162
+Node: DCos Intrinsic330868
+Node: DCosH Intrinsic331252
+Node: DDiM Intrinsic331642
+Node: DErF Intrinsic332074
+Node: DErFC Intrinsic332443
+Node: DExp Intrinsic332818
+Node: Digits Intrinsic333204
+Node: DiM Intrinsic333521
+Node: DInt Intrinsic334020
+Node: DLog Intrinsic334404
+Node: DLog10 Intrinsic334789
+Node: DMax1 Intrinsic335187
+Node: DMin1 Intrinsic335641
+Node: DMod Intrinsic336093
+Node: DNInt Intrinsic336521
+Node: Dot_Product Intrinsic336920
+Node: DProd Intrinsic337260
+Node: DSign Intrinsic337642
+Node: DSin Intrinsic338081
+Node: DSinH Intrinsic338466
+Node: DSqRt Intrinsic338857
+Node: DTan Intrinsic339248
+Node: DTanH Intrinsic339633
+Node: DTime Intrinsic (subroutine)340037
+Node: EOShift Intrinsic341308
+Node: Epsilon Intrinsic341647
+Node: ErF Intrinsic341971
+Node: ErFC Intrinsic342377
+Node: ETime Intrinsic (subroutine)342937
+Node: ETime Intrinsic (function)344100
+Node: Exit Intrinsic345140
+Node: Exp Intrinsic345617
+Node: Exponent Intrinsic346079
+Node: FDate Intrinsic (subroutine)346418
+Node: FDate Intrinsic (function)347328
+Node: FGet Intrinsic (subroutine)348100
+Node: FGetC Intrinsic (subroutine)348937
+Node: Float Intrinsic349814
+Node: Floor Intrinsic350214
+Node: Flush Intrinsic350530
+Node: FNum Intrinsic351109
+Node: FPut Intrinsic (subroutine)351557
+Node: FPutC Intrinsic (subroutine)352354
+Node: Fraction Intrinsic353201
+Node: FSeek Intrinsic353542
+Node: FStat Intrinsic (subroutine)354267
+Node: FStat Intrinsic (function)355792
+Node: FTell Intrinsic (subroutine)357082
+Node: FTell Intrinsic (function)357755
+Node: GError Intrinsic358272
+Node: GetArg Intrinsic358646
+Node: GetCWD Intrinsic (subroutine)359282
+Node: GetCWD Intrinsic (function)360138
+Node: GetEnv Intrinsic360758
+Node: GetGId Intrinsic361345
+Node: GetLog Intrinsic361651
+Node: GetPId Intrinsic362189
+Node: GetUId Intrinsic362497
+Node: GMTime Intrinsic362802
+Node: HostNm Intrinsic (subroutine)363810
+Node: HostNm Intrinsic (function)364900
+Node: Huge Intrinsic365743
+Node: IAbs Intrinsic366066
+Node: IAChar Intrinsic366457
+Node: IAnd Intrinsic366997
+Node: IArgC Intrinsic367485
+Node: IBClr Intrinsic367861
+Node: IBits Intrinsic368372
+Node: IBSet Intrinsic369086
+Node: IChar Intrinsic369588
+Node: IDate Intrinsic (UNIX)370807
+Node: IDiM Intrinsic371610
+Node: IDInt Intrinsic372059
+Node: IDNInt Intrinsic372452
+Node: IEOr Intrinsic372851
+Node: IErrNo Intrinsic373349
+Node: IFix Intrinsic373676
+Node: Imag Intrinsic374064
+Node: ImagPart Intrinsic375069
+Node: Index Intrinsic376095
+Node: Int Intrinsic376648
+Node: Int2 Intrinsic377363
+Node: Int8 Intrinsic378073
+Node: IOr Intrinsic378783
+Node: IRand Intrinsic379263
+Node: IsaTty Intrinsic380183
+Node: IShft Intrinsic380607
+Node: IShftC Intrinsic381437
+Node: ISign Intrinsic382366
+Node: ITime Intrinsic382816
+Node: Kill Intrinsic (subroutine)383218
+Node: Kind Intrinsic384055
+Node: LBound Intrinsic384380
+Node: Len Intrinsic384697
+Node: Len_Trim Intrinsic385333
+Node: LGe Intrinsic385745
+Node: LGt Intrinsic387158
+Node: Link Intrinsic (subroutine)388063
+Node: LLe Intrinsic389028
+Node: LLt Intrinsic389933
+Node: LnBlnk Intrinsic390827
+Node: Loc Intrinsic391230
+Node: Log Intrinsic391661
+Node: Log10 Intrinsic392252
+Node: Logical Intrinsic392794
+Node: Long Intrinsic393117
+Node: LShift Intrinsic393641
+Node: LStat Intrinsic (subroutine)394677
+Node: LStat Intrinsic (function)396489
+Node: LTime Intrinsic398052
+Node: MatMul Intrinsic399056
+Node: Max Intrinsic399374
+Node: Max0 Intrinsic399925
+Node: Max1 Intrinsic400376
+Node: MaxExponent Intrinsic400860
+Node: MaxLoc Intrinsic401200
+Node: MaxVal Intrinsic401527
+Node: MClock Intrinsic401849
+Node: MClock8 Intrinsic402747
+Node: Merge Intrinsic403935
+Node: Min Intrinsic404251
+Node: Min0 Intrinsic404802
+Node: Min1 Intrinsic405253
+Node: MinExponent Intrinsic405737
+Node: MinLoc Intrinsic406077
+Node: MinVal Intrinsic406404
+Node: Mod Intrinsic406723
+Node: Modulo Intrinsic407246
+Node: MvBits Intrinsic407565
+Node: Nearest Intrinsic408431
+Node: NInt Intrinsic408755
+Node: Not Intrinsic409593
+Node: Or Intrinsic409988
+Node: Pack Intrinsic410486
+Node: PError Intrinsic410796
+Node: Precision Intrinsic411250
+Node: Present Intrinsic411585
+Node: Product Intrinsic411915
+Node: Radix Intrinsic412241
+Node: Rand Intrinsic412558
+Node: Random_Number Intrinsic413445
+Node: Random_Seed Intrinsic413798
+Node: Range Intrinsic414146
+Node: Real Intrinsic414467
+Node: RealPart Intrinsic415473
+Node: Rename Intrinsic (subroutine)416506
+Node: Repeat Intrinsic417478
+Node: Reshape Intrinsic417814
+Node: RRSpacing Intrinsic418143
+Node: RShift Intrinsic418478
+Node: Scale Intrinsic419476
+Node: Scan Intrinsic419792
+Node: Second Intrinsic (function)420116
+Node: Second Intrinsic (subroutine)420947
+Node: Selected_Int_Kind Intrinsic421922
+Node: Selected_Real_Kind Intrinsic422313
+Node: Set_Exponent Intrinsic422700
+Node: Shape Intrinsic423057
+Node: Short Intrinsic423380
+Node: Sign Intrinsic424076
+Node: Signal Intrinsic (subroutine)424676
+Node: Sin Intrinsic426890
+Node: SinH Intrinsic427365
+Node: Sleep Intrinsic427738
+Node: Sngl Intrinsic428080
+Node: Spacing Intrinsic428469
+Node: Spread Intrinsic428793
+Node: SqRt Intrinsic429114
+Node: SRand Intrinsic429718
+Node: Stat Intrinsic (subroutine)430095
+Node: Stat Intrinsic (function)431710
+Node: Sum Intrinsic433074
+Node: SymLnk Intrinsic (subroutine)433406
+Node: System Intrinsic (subroutine)434438
+Node: System_Clock Intrinsic435377
+Node: Tan Intrinsic436501
+Node: TanH Intrinsic436961
+Node: Time Intrinsic (UNIX)437343
+Node: Time8 Intrinsic438328
+Node: Tiny Intrinsic439507
+Node: Transfer Intrinsic439822
+Node: Transpose Intrinsic440153
+Node: Trim Intrinsic440487
+Node: TtyNam Intrinsic (subroutine)440817
+Node: TtyNam Intrinsic (function)441519
+Node: UBound Intrinsic442088
+Node: UMask Intrinsic (subroutine)442433
+Node: Unlink Intrinsic (subroutine)443130
+Node: Unpack Intrinsic444028
+Node: Verify Intrinsic444363
+Node: XOr Intrinsic444682
+Node: ZAbs Intrinsic445198
+Node: ZCos Intrinsic445567
+Node: ZExp Intrinsic445940
+Node: ZLog Intrinsic446313
+Node: ZSin Intrinsic446686
+Node: ZSqRt Intrinsic447060
+Node: Scope and Classes of Names447417
+Node: Underscores in Symbol Names447899
+Node: I/O448146
+Node: Fortran 90 Features448919
+Node: Other Dialects451721
+Node: Source Form452880
+Node: Carriage Returns454231
+Node: Tabs454560
+Node: Short Lines456269
+Node: Long Lines457243
+Node: Ampersands457854
+Node: Trailing Comment458108
+Node: Debug Line458884
+Node: Dollar Signs459553
+Node: Case Sensitivity459839
+Node: VXT Fortran468455
+Node: Double Quote Meaning469638
+Node: Exclamation Point470566
+Node: Fortran 90471609
+Node: Pedantic Compilation472661
+Node: Distensions476625
+Node: Ugly Implicit Argument Conversion477589
+Node: Ugly Assumed-Size Arrays478203
+Node: Ugly Complex Part Extraction479924
+Node: Ugly Null Arguments481546
+Node: Ugly Conversion of Initializers483149
+Node: Ugly Integer Conversions484914
+Node: Ugly Assigned Labels486022
+Node: Compiler487953
+Node: Compiler Limits488591
+Node: Run-time Environment Limits489482
+Node: Timer Wraparounds491424
+Node: Year 2000 (Y2K) Problems492703
+Node: Array Size497209
+Node: Character-variable Length498394
+Node: Year 10000 (Y10K) Problems498903
+Node: Compiler Types499449
+Node: Compiler Constants504160
+Node: Compiler Intrinsics505019
+Node: Intrinsic Groups505946
+Node: Other Intrinsics509387
+Node: ACosD Intrinsic516985
+Node: AIMax0 Intrinsic517266
+Node: AIMin0 Intrinsic517575
+Node: AJMax0 Intrinsic517885
+Node: AJMin0 Intrinsic518195
+Node: ASinD Intrinsic518504
+Node: ATan2D Intrinsic518810
+Node: ATanD Intrinsic519118
+Node: BITest Intrinsic519424
+Node: BJTest Intrinsic519733
+Node: CDAbs Intrinsic520042
+Node: CDCos Intrinsic520415
+Node: CDExp Intrinsic520790
+Node: CDLog Intrinsic521165
+Node: CDSin Intrinsic521540
+Node: CDSqRt Intrinsic521916
+Node: ChDir Intrinsic (function)522309
+Node: ChMod Intrinsic (function)523138
+Node: CosD Intrinsic524252
+Node: DACosD Intrinsic524564
+Node: DASinD Intrinsic524872
+Node: DATan2D Intrinsic525183
+Node: DATanD Intrinsic525497
+Node: Date Intrinsic525806
+Node: DbleQ Intrinsic526525
+Node: DCmplx Intrinsic526829
+Node: DConjg Intrinsic528460
+Node: DCosD Intrinsic528845
+Node: DFloat Intrinsic529151
+Node: DFlotI Intrinsic529523
+Node: DFlotJ Intrinsic529833
+Node: DImag Intrinsic530142
+Node: DReal Intrinsic530519
+Node: DSinD Intrinsic531666
+Node: DTanD Intrinsic531970
+Node: DTime Intrinsic (function)532285
+Node: FGet Intrinsic (function)533515
+Node: FGetC Intrinsic (function)534288
+Node: FloatI Intrinsic535104
+Node: FloatJ Intrinsic535424
+Node: FPut Intrinsic (function)535743
+Node: FPutC Intrinsic (function)536479
+Node: IDate Intrinsic (VXT)537272
+Node: IIAbs Intrinsic538316
+Node: IIAnd Intrinsic538626
+Node: IIBClr Intrinsic538931
+Node: IIBits Intrinsic539240
+Node: IIBSet Intrinsic539550
+Node: IIDiM Intrinsic539859
+Node: IIDInt Intrinsic540165
+Node: IIDNnt Intrinsic540474
+Node: IIEOr Intrinsic540783
+Node: IIFix Intrinsic541088
+Node: IInt Intrinsic541391
+Node: IIOr Intrinsic541690
+Node: IIQint Intrinsic541990
+Node: IIQNnt Intrinsic542298
+Node: IIShftC Intrinsic542609
+Node: IISign Intrinsic542923
+Node: IMax0 Intrinsic543233
+Node: IMax1 Intrinsic543538
+Node: IMin0 Intrinsic543842
+Node: IMin1 Intrinsic544146
+Node: IMod Intrinsic544449
+Node: INInt Intrinsic544749
+Node: INot Intrinsic545051
+Node: IZExt Intrinsic545351
+Node: JIAbs Intrinsic545654
+Node: JIAnd Intrinsic545958
+Node: JIBClr Intrinsic546263
+Node: JIBits Intrinsic546572
+Node: JIBSet Intrinsic546882
+Node: JIDiM Intrinsic547191
+Node: JIDInt Intrinsic547497
+Node: JIDNnt Intrinsic547806
+Node: JIEOr Intrinsic548115
+Node: JIFix Intrinsic548420
+Node: JInt Intrinsic548723
+Node: JIOr Intrinsic549022
+Node: JIQint Intrinsic549322
+Node: JIQNnt Intrinsic549630
+Node: JIShft Intrinsic549940
+Node: JIShftC Intrinsic550251
+Node: JISign Intrinsic550565
+Node: JMax0 Intrinsic550875
+Node: JMax1 Intrinsic551180
+Node: JMin0 Intrinsic551484
+Node: JMin1 Intrinsic551788
+Node: JMod Intrinsic552091
+Node: JNInt Intrinsic552391
+Node: JNot Intrinsic552693
+Node: JZExt Intrinsic552993
+Node: Kill Intrinsic (function)553306
+Node: Link Intrinsic (function)553988
+Node: QAbs Intrinsic554800
+Node: QACos Intrinsic555110
+Node: QACosD Intrinsic555414
+Node: QASin Intrinsic555722
+Node: QASinD Intrinsic556028
+Node: QATan Intrinsic556336
+Node: QATan2 Intrinsic556642
+Node: QATan2D Intrinsic556952
+Node: QATanD Intrinsic557266
+Node: QCos Intrinsic557575
+Node: QCosD Intrinsic557876
+Node: QCosH Intrinsic558179
+Node: QDiM Intrinsic558482
+Node: QExp Intrinsic558781
+Node: QExt Intrinsic559079
+Node: QExtD Intrinsic559378
+Node: QFloat Intrinsic559682
+Node: QInt Intrinsic559989
+Node: QLog Intrinsic560289
+Node: QLog10 Intrinsic560589
+Node: QMax1 Intrinsic560896
+Node: QMin1 Intrinsic561201
+Node: QMod Intrinsic561504
+Node: QNInt Intrinsic561804
+Node: QSin Intrinsic562106
+Node: QSinD Intrinsic562406
+Node: QSinH Intrinsic562709
+Node: QSqRt Intrinsic563013
+Node: QTan Intrinsic563316
+Node: QTanD Intrinsic563616
+Node: QTanH Intrinsic563919
+Node: Rename Intrinsic (function)564235
+Node: Secnds Intrinsic565040
+Node: Signal Intrinsic (function)565639
+Node: SinD Intrinsic568468
+Node: SnglQ Intrinsic568780
+Node: SymLnk Intrinsic (function)569095
+Node: System Intrinsic (function)569963
+Node: TanD Intrinsic571290
+Node: Time Intrinsic (VXT)571607
+Node: UMask Intrinsic (function)572361
+Node: Unlink Intrinsic (function)572969
+Node: ZExt Intrinsic573698
+Node: Other Compilers573986
+Node: Dropping f2c Compatibility576506
+Node: Compilers Other Than f2c579578
+Node: Other Languages581376
+Node: Interoperating with C and C++581628
+Node: C Interfacing Tools582661
+Node: C Access to Type Information583589
+Node: f2c Skeletons and Prototypes584276
+Ref: f2c Skeletons and Prototypes-Footnote-1585723
+Node: C++ Considerations585977
+Node: Startup Code586632
+Node: Installation591421
+Node: Debugging and Interfacing591676
+Node: Main Program Unit594360
+Node: Procedures596854
+Node: Functions599512
+Node: Names601130
+Node: Common Blocks604273
+Node: Local Equivalence Areas606494
+Node: Complex Variables609181
+Node: Arrays610301
+Node: Adjustable Arrays613635
+Node: Alternate Entry Points616494
+Node: Alternate Returns623196
+Node: Assigned Statement Labels624097
+Node: Run-time Library Errors625942
+Node: Collected Fortran Wisdom627894
+Node: Advantages Over f2c629330
+Node: Language Extensions630311
+Node: Diagnostic Abilities631485
+Node: Compiler Options631876
+Node: Compiler Speed632924
+Node: Program Speed633634
+Node: Ease of Debugging635219
+Node: Character and Hollerith Constants637649
+Node: Block Data and Libraries638621
+Node: Loops641950
+Node: Working Programs647176
+Node: Not My Type647920
+Node: Variables Assumed To Be Zero649851
+Node: Variables Assumed To Be Saved650905
+Node: Unwanted Variables652275
+Node: Unused Arguments653155
+Node: Surprising Interpretations of Code653618
+Node: Aliasing Assumed To Work654465
+Node: Output Assumed To Flush660662
+Node: Large File Unit Numbers663435
+Node: Floating-point precision665587
+Node: Inconsistent Calling Sequences666848
+Node: Overly Convenient Options667828
+Node: Faster Programs671134
+Node: Aligned Data671580
+Node: Prefer Automatic Uninitialized Variables676457
+Node: Avoid f2c Compatibility677823
+Node: Use Submodel Options678291
+Node: Trouble679295
+Node: But-bugs680760
+Node: Signal 11 and Friends682533
+Node: Cannot Link Fortran Programs684613
+Node: Large Common Blocks685896
+Node: Debugger Problems686322
+Node: NeXTStep Problems687037
+Node: Stack Overflow688863
+Node: Nothing Happens691752
+Node: Strange Behavior at Run Time693366
+Node: Floating-point Errors695855
+Node: Known Bugs702149
+Node: Missing Features710353
+Node: Better Source Model712280
+Node: Fortran 90 Support714049
+Node: Intrinsics in PARAMETER Statements715150
+Node: Arbitrary Concatenation716030
+Node: SELECT CASE on CHARACTER Type716433
+Node: RECURSIVE Keyword716720
+Node: Increasing Precision/Range717147
+Node: Popular Non-standard Types718685
+Node: Full Support for Compiler Types719102
+Node: Array Bounds Expressions719774
+Node: POINTER Statements720221
+Node: Sensible Non-standard Constructs721104
+Node: READONLY Keyword723430
+Node: FLUSH Statement724340
+Node: Expressions in FORMAT Statements724710
+Node: Explicit Assembler Code725885
+Node: Q Edit Descriptor726174
+Node: Old-style PARAMETER Statements726678
+Node: TYPE and ACCEPT I/O Statements727412
+Node: STRUCTURE UNION RECORD MAP727978
+Node: OPEN CLOSE and INQUIRE Keywords728464
+Node: ENCODE and DECODE729444
+Node: AUTOMATIC Statement730539
+Node: Suppressing Space Padding731786
+Node: Fortran Preprocessor733013
+Node: Bit Operations on Floating-point Data733586
+Node: Really Ugly Character Assignments734119
+Node: POSIX Standard734494
+Node: Floating-point Exception Handling734734
+Node: Nonportable Conversions736138
+Node: Large Automatic Arrays736681
+Node: Support for Threads737088
+Node: Enabling Debug Lines737513
+Node: Better Warnings737890
+Node: Gracefully Handle Sensible Bad Code739594
+Node: Non-standard Conversions740338
+Node: Non-standard Intrinsics740681
+Node: Modifying DO Variable741097
+Node: Better Pedantic Compilation741773
+Node: Warn About Implicit Conversions742401
+Node: Invalid Use of Hollerith Constant742988
+Node: Dummy Array Without Dimensioning Dummy743531
+Node: Invalid FORMAT Specifiers744444
+Node: Ambiguous Dialects744845
+Node: Unused Labels745256
+Node: Informational Messages745478
+Node: Uninitialized Variables at Run Time745881
+Node: Portable Unformatted Files746487
+Ref: Portable Unformatted Files-Footnote-1749443
+Node: Better List-directed I/O749471
+Node: Default to Console I/O750376
+Node: Labels Visible to Debugger751024
+Node: Disappointments751425
+Node: Mangling of Names752063
+Node: Multiple Definitions of External Names752913
+Node: Limitation on Implicit Declarations754276
+Node: Non-bugs754560
+Node: Backslash in Constants755685
+Node: Initializing Before Specifying760574
+Node: Context-Sensitive Intrinsicness761716
+Node: Context-Sensitive Constants763612
+Node: Equivalence Versus Equality766568
+Node: Order of Side Effects769611
+Node: Warnings and Errors771339
+Node: Open Questions773023
+Node: Bugs773492
+Node: Bug Criteria774931
+Node: Bug Lists781164
+Node: Bug Reporting781953
+Node: Service795569
+Node: Adding Options796035
+Node: Projects800628
+Node: Efficiency801563
+Node: Better Optimization804460
+Node: Simplify Porting807830
+Node: More Extensions809585
+Node: Machine Model812673
+Node: Internals Documentation813959
+Node: Internals Improvements814348
+Node: Better Diagnostics817892
+Node: Front End818809
+Node: Overview of Sources819745
+Node: Overview of Translation Process827134
+Node: g77stripcard831412
+Node: lex.c833889
+Node: sta.c843665
+Node: sti.c843776
+Node: stq.c843887
+Node: stb.c843998
+Node: expr.c844110
+Node: stc.c844224
+Node: std.c844336
+Node: ste.c844447
+Node: Gotchas (Transforming)844575
+Node: TBD (Transforming)852694
+Node: Philosophy of Code Generation855390
+Node: Two-pass Design861294
+Node: Two-pass Code862451
+Node: Why Two Passes863184
+Node: Challenges Posed869252
+Node: Transforming Statements871736
+Node: Statements Needing Temporaries872586
+Node: Transforming DO WHILE875350
+Node: Transforming Iterative DO876533
+Node: Transforming Block IF877362
+Node: Transforming SELECT CASE878727
+Node: Transforming Expressions881949
+Node: Internal Naming Conventions883938
+Node: Diagnostics886938
+Node: CMPAMBIG888328
+Node: EXPIMP894745
+Node: INTGLOB895981
+Node: LEX898225
+Node: GLOBALS903666
+Node: LINKFAIL906330
+Node: Y2KBAD906954
+Node: Index907304
+
+End Tag Table

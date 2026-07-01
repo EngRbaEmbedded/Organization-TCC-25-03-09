@@ -1,0 +1,3 @@
+sdesc: "Mingw32 support headers and libraries for GCC Java"
+category: Devel
+requires: gcc gcc-java

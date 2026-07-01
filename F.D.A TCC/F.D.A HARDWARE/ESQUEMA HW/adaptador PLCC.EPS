@@ -1,0 +1,608 @@
+%!PS-Adobe-2.0 EPSF-1.2
+%%Title: D:\ENG. 4ºANO\PROJETO DE ESTAGIO PIC START\ETANOMTERO UPDATE HARDWARE\ESQUEMA HW\adaptador PLCC.LYT
+%%Creator: LX_PSDVC
+%%CreationDate: Tue May 27 23:27:17 2008
+%%BoundingBox: (atend)
+%%EndComments
+
+/docstate save def
+% Global scaling/translation
+0.072 0.072 scale
+1 setlinecap
+
+% Purpose: draw simple line
+% Usage:   x1 y1 x2 y2 t line
+/line
+ { setlinewidth
+   4 2 roll
+   moveto
+   lineto
+   stroke
+ } bind def
+
+% Purpose: draw elliptical quadrant arc
+% Usage:   cx cy xs ys xe ye a b q t
+%    where cx,cy are centre of ellipse
+%          a,b are ellipse diameter
+%          xs,ys, xe,ye are start, end coords
+%          q is quadrant number.
+%          t is line width
+/quadrant
+ { gsave
+   setlinewidth
+   /q exch def
+   /b exch def
+   /a exch def
+   /ye exch currentlinewidth add def
+   /xe exch currentlinewidth sub def
+   /ys exch currentlinewidth sub def
+   /xs exch currentlinewidth add def
+   /cy exch def
+   /cx exch def
+   /ysf b a div def
+   cx cy translate
+   q 1 eq { /xs xs neg def /xe xe neg def } if
+   q 2 eq { /xs xs neg def
+            /ys ys neg def
+            /xe xe neg def
+            /ye ye neg def
+          } if
+   q 3 eq { /ys ys neg def /ye ye neg def } if
+   newpath
+   xe ys moveto
+   xs ys lineto
+   xs ye lineto
+   xe ye lineto
+   closepath
+   clip
+   newpath
+   1 ysf scale
+   q 90 mul rotate
+   a 0 moveto 0 0 a 0 90 arc
+   stroke
+   grestore
+ } bind def
+
+% Purpose: draw bezier arc
+% Usage:   x1 y1 ... x4, y4 t
+%          xn yn are bezier points
+%          t is line width
+/bezier
+ { setlinewidth
+   moveto
+   curveto
+   stroke
+ } bind def
+
+% Purpose: draw filled rectangle
+% Usage:   x1 y1 x2 y2 fillbox
+/fillbox
+ { /y2 exch def
+   /x2 exch def
+   /y1 exch def
+   /x1 exch def
+   x1 y1 moveto
+   x2 y1 lineto
+   x2 y2 lineto
+   x1 y2 lineto
+   closepath
+   fill
+ } bind def
+
+% Purpose: draw elliptical blob in colour c (0 black, 1 white)
+% Usage:   x y a b c ellipse
+/eblob
+ { /c exch def
+   /b exch 2 div def
+   /a exch 2 div def
+   /y exch def
+   /x exch def
+   gsave
+   1 c sub setgray
+   x y translate
+   1 b a div scale
+   0 0 a 0 360 arc
+   fill
+   grestore
+ } bind def
+
+% Purpose: draw rectangular blob in colour c (0 black, 1 white)
+% Usage:   x y a b c rectangle
+/rblob
+ { /c exch def
+   /b exch 2 div def
+   /a exch 2 div def
+   /y exch def
+   /x exch def
+   gsave
+   1 c sub setgray
+   x a sub y b sub moveto
+   x a add y b sub lineto
+   x a add y b add lineto
+   x a sub y b add lineto
+   closepath
+   fill
+   grestore
+ } bind def
+
+% Purpose: draw polygonal blob in colour c (0 black, 1 white)
+% Usage:   xn yn ... x1 y1 np c pblob
+/pblob
+ { /c exch def
+   /np exch def
+   1 c sub setgray
+   moveto
+   np 1 sub
+   {lineto} repeat
+   closepath
+   fill
+ } bind def
+
+% Purpose: draw track segment of specified thickness
+% Usage:   x1 y1 x2 y2 t thickline
+/track
+ { gsave
+   0 setlinecap
+   setlinewidth
+   4 2 roll
+   moveto
+   lineto
+   stroke
+   grestore
+ } bind def
+%%EndProlog
+
+300 dup translate
+0 0 moveto 1877 0 lineto 1877 2172 lineto 0 2172 lineto clip newpath
+1168 1731 1168 1521 12 track
+1058 432 1058 812 12 track
+1058 812 12 12 1 eblob
+1058 812 1068 822 12 track
+1068 822 12 12 1 eblob
+1068 822 1188 822 12 track
+1188 822 12 12 1 eblob
+1188 822 1198 832 12 track
+1198 832 12 12 1 eblob
+1198 832 1198 882 12 track
+1198 882 12 12 1 eblob
+1198 882 1208 892 12 track
+1208 892 12 12 1 eblob
+1208 892 1598 892 12 track
+1578 1831 1578 1381 12 track
+1038 1331 1378 1331 12 track
+1378 1331 12 12 1 eblob
+1378 1331 1388 1321 12 track
+1388 1321 12 12 1 eblob
+1388 1321 1388 1241 12 track
+1038 1062 1698 1062 12 track
+629 1241 629 1261 12 track
+629 1261 12 12 1 eblob
+629 1261 639 1271 12 track
+639 1271 12 12 1 eblob
+639 1271 709 1271 12 track
+709 1271 12 12 1 eblob
+709 1271 719 1281 12 track
+719 1281 12 12 1 eblob
+719 1281 849 1281 12 track
+849 1281 12 12 1 eblob
+849 1281 859 1271 12 track
+859 1271 12 12 1 eblob
+859 1271 859 1231 12 track
+729 932 629 932 12 track
+629 932 12 12 1 eblob
+629 932 619 922 12 track
+619 922 12 12 1 eblob
+619 922 619 192 12 track
+1068 182 1818 182 12 track
+1818 182 12 12 1 eblob
+1818 182 1828 192 12 track
+1828 192 12 12 1 eblob
+1828 192 1828 832 12 track
+129 532 559 532 12 track
+559 532 12 12 1 eblob
+559 532 569 542 12 track
+569 542 12 12 1 eblob
+569 542 569 782 12 track
+669 812 669 802 12 track
+669 802 12 12 1 eblob
+669 802 679 792 12 track
+679 792 12 12 1 eblob
+679 792 709 792 12 track
+709 792 12 12 1 eblob
+709 792 719 782 12 track
+719 782 12 12 1 eblob
+719 782 769 782 12 track
+769 782 12 12 1 eblob
+769 782 779 772 12 track
+779 772 12 12 1 eblob
+779 772 779 742 12 track
+779 742 12 12 1 eblob
+779 742 789 732 12 track
+789 732 12 12 1 eblob
+789 732 958 732 12 track
+729 832 789 832 12 track
+789 832 12 12 1 eblob
+789 832 799 842 12 track
+799 842 12 12 1 eblob
+799 842 799 982 12 track
+799 982 12 12 1 eblob
+799 982 809 992 12 track
+809 992 12 12 1 eblob
+809 992 1698 992 12 track
+729 1431 978 1431 12 track
+978 1431 12 12 1 eblob
+978 1431 988 1421 12 track
+988 1421 12 12 1 eblob
+988 1421 988 1291 12 track
+988 1291 12 12 1 eblob
+988 1291 998 1281 12 track
+998 1281 12 12 1 eblob
+998 1281 1338 1281 12 track
+729 1531 1108 1531 12 track
+1108 1531 12 12 1 eblob
+1108 1531 1118 1541 12 track
+1118 1541 12 12 1 eblob
+1118 1541 1118 1571 12 track
+1698 1571 1698 1341 12 track
+729 332 899 332 12 track
+899 332 12 12 1 eblob
+899 332 909 342 12 track
+909 342 12 12 1 eblob
+909 342 909 672 12 track
+909 672 12 12 1 eblob
+909 672 919 682 12 track
+919 682 12 12 1 eblob
+919 682 1018 682 12 track
+1018 682 12 12 1 eblob
+1018 682 1028 692 12 track
+1028 692 12 12 1 eblob
+1028 692 1028 932 12 track
+1028 932 12 12 1 eblob
+1028 932 1038 942 12 track
+1038 942 12 12 1 eblob
+1038 942 1548 942 12 track
+1528 1931 1528 1341 12 track
+729 732 729 692 12 track
+729 692 12 12 1 eblob
+729 692 739 682 12 track
+739 682 12 12 1 eblob
+739 682 849 682 12 track
+849 682 12 12 1 eblob
+849 682 859 672 12 track
+859 672 12 12 1 eblob
+859 672 859 482 12 track
+1148 482 1148 782 12 track
+1148 782 12 12 1 eblob
+1148 782 1158 792 12 track
+1158 792 12 12 1 eblob
+1158 792 1688 792 12 track
+1688 792 12 12 1 eblob
+1688 792 1698 802 12 track
+1698 802 12 12 1 eblob
+1698 802 1698 932 12 track
+129 1731 639 1731 12 track
+639 1731 12 12 1 eblob
+639 1731 649 1721 12 track
+649 1721 12 12 1 eblob
+649 1721 649 1391 12 track
+649 1391 12 12 1 eblob
+649 1391 659 1381 12 track
+659 1381 12 12 1 eblob
+659 1381 948 1381 12 track
+948 1381 12 12 1 eblob
+948 1381 958 1371 12 track
+958 1371 12 12 1 eblob
+958 1371 958 1241 12 track
+958 1241 12 12 1 eblob
+958 1241 968 1231 12 track
+968 1231 12 12 1 eblob
+968 1231 1228 1231 12 track
+1378 232 1378 502 12 track
+1378 502 12 12 1 eblob
+1378 502 1388 512 12 track
+1388 512 12 12 1 eblob
+1388 512 1568 512 12 track
+1568 512 12 12 1 eblob
+1568 512 1578 522 12 track
+1578 522 12 12 1 eblob
+1578 522 1578 692 12 track
+1248 532 1368 532 12 track
+1368 532 12 12 1 eblob
+1368 532 1378 542 12 track
+1378 542 12 12 1 eblob
+1378 542 1378 582 12 track
+1378 582 12 12 1 eblob
+1378 582 1388 592 12 track
+1388 592 12 12 1 eblob
+1388 592 1518 592 12 track
+1518 592 12 12 1 eblob
+1518 592 1528 602 12 track
+1528 602 12 12 1 eblob
+1528 602 1528 742 12 track
+129 232 559 232 12 track
+559 232 12 12 1 eblob
+559 232 569 222 12 track
+569 222 12 12 1 eblob
+569 222 569 152 12 track
+569 152 12 12 1 eblob
+569 152 579 142 12 track
+579 142 12 12 1 eblob
+579 142 679 142 12 track
+679 142 12 12 1 eblob
+679 142 689 152 12 track
+689 152 12 12 1 eblob
+689 152 689 172 12 track
+689 172 12 12 1 eblob
+689 172 699 182 12 track
+699 182 12 12 1 eblob
+699 182 1008 182 12 track
+1008 182 12 12 1 eblob
+1008 182 1018 192 12 track
+1018 192 12 12 1 eblob
+1018 192 1018 372 12 track
+1018 372 12 12 1 eblob
+1018 372 1028 382 12 track
+1028 382 12 12 1 eblob
+1028 382 1328 382 12 track
+129 1931 669 1931 12 track
+669 1931 12 12 1 eblob
+669 1931 679 1921 12 track
+679 1921 12 12 1 eblob
+679 1921 679 1891 12 track
+679 1891 12 12 1 eblob
+679 1891 689 1881 12 track
+689 1881 12 12 1 eblob
+689 1881 1368 1881 12 track
+1368 1881 12 12 1 eblob
+1368 1881 1378 1871 12 track
+1378 1871 12 12 1 eblob
+1378 1871 1378 1381 12 track
+129 1831 669 1831 12 track
+669 1831 12 12 1 eblob
+669 1831 679 1821 12 track
+679 1821 12 12 1 eblob
+679 1821 679 1491 12 track
+679 1491 12 12 1 eblob
+679 1491 689 1481 12 track
+689 1481 12 12 1 eblob
+689 1481 1148 1481 12 track
+1148 1481 12 12 1 eblob
+1148 1481 1158 1471 12 track
+1158 1471 12 12 1 eblob
+1158 1471 1158 1391 12 track
+1158 1391 12 12 1 eblob
+1158 1391 1168 1381 12 track
+1168 1381 12 12 1 eblob
+1168 1381 1278 1381 12 track
+129 2031 669 2031 12 track
+669 2031 12 12 1 eblob
+669 2031 679 2021 12 track
+679 2021 12 12 1 eblob
+679 2021 679 1991 12 track
+679 1991 12 12 1 eblob
+679 1991 689 1981 12 track
+689 1981 12 12 1 eblob
+689 1981 1418 1981 12 track
+1418 1981 12 12 1 eblob
+1418 1981 1428 1971 12 track
+1428 1971 12 12 1 eblob
+1428 1971 1428 1341 12 track
+1208 632 1468 632 12 track
+1468 632 12 12 1 eblob
+1468 632 1478 642 12 track
+988 1131 988 1171 12 track
+988 1171 12 12 1 eblob
+988 1171 998 1181 12 track
+998 1181 12 12 1 eblob
+998 1181 1818 1181 12 track
+1818 1181 12 12 1 eblob
+1818 1181 1828 1191 12 track
+1828 1191 12 12 1 eblob
+1828 1191 1828 1431 12 track
+729 2031 1468 2031 12 track
+1468 2031 12 12 1 eblob
+1468 2031 1478 2021 12 track
+1478 2021 12 12 1 eblob
+1478 2021 1478 1381 12 track
+779 1082 12 12 1 eblob
+779 1082 988 1082 12 track
+988 1082 12 12 1 eblob
+988 1082 998 1091 12 track
+998 1091 12 12 1 eblob
+998 1091 1008 1091 12 track
+1008 1091 12 12 1 eblob
+1008 1091 1028 1111 12 track
+1028 1111 12 12 1 eblob
+1028 1111 1208 1111 12 track
+779 1082 12 12 1 eblob
+779 1082 779 1221 12 track
+779 1221 12 12 1 eblob
+779 1221 769 1231 12 track
+769 1231 12 12 1 eblob
+769 1231 729 1231 12 track
+779 1082 12 12 1 eblob
+129 1032 669 1032 12 track
+669 1032 12 12 1 eblob
+669 1032 679 1042 12 track
+679 1042 12 12 1 eblob
+679 1042 679 1072 12 track
+679 1072 12 12 1 eblob
+679 1072 689 1082 12 track
+689 1082 12 12 1 eblob
+689 1082 779 1082 12 track
+1168 1731 50 50 1 eblob
+1168 1731 20 20 0 eblob
+1168 1521 50 50 1 eblob
+1168 1521 20 20 0 eblob
+1058 432 50 50 1 eblob
+1058 432 20 20 0 eblob
+1598 892 50 50 1 eblob
+1598 892 20 20 0 eblob
+1578 1831 50 50 1 eblob
+1578 1831 20 20 0 eblob
+1578 1381 50 50 1 eblob
+1578 1381 20 20 0 eblob
+1038 1331 50 50 1 eblob
+1038 1331 20 20 0 eblob
+1388 1241 50 50 1 eblob
+1388 1241 20 20 0 eblob
+1038 1062 50 50 1 eblob
+1038 1062 20 20 0 eblob
+1698 1062 50 50 1 eblob
+1698 1062 20 20 0 eblob
+629 1241 50 50 1 eblob
+629 1241 20 20 0 eblob
+859 1231 50 50 1 eblob
+859 1231 20 20 0 eblob
+619 192 50 50 1 eblob
+619 192 20 20 0 eblob
+1068 182 50 50 1 eblob
+1068 182 20 20 0 eblob
+1828 832 50 50 1 eblob
+1828 832 20 20 0 eblob
+569 782 50 50 1 eblob
+569 782 20 20 0 eblob
+669 812 50 50 1 eblob
+669 812 20 20 0 eblob
+958 732 50 50 1 eblob
+958 732 20 20 0 eblob
+1698 992 50 50 1 eblob
+1698 992 20 20 0 eblob
+1338 1281 50 50 1 eblob
+1338 1281 20 20 0 eblob
+1118 1571 50 50 1 eblob
+1118 1571 20 20 0 eblob
+1698 1571 50 50 1 eblob
+1698 1571 20 20 0 eblob
+1698 1341 50 50 1 eblob
+1698 1341 20 20 0 eblob
+1548 942 50 50 1 eblob
+1548 942 20 20 0 eblob
+1528 1931 50 50 1 eblob
+1528 1931 20 20 0 eblob
+1528 1341 50 50 1 eblob
+1528 1341 20 20 0 eblob
+859 482 50 50 1 eblob
+859 482 20 20 0 eblob
+1148 482 50 50 1 eblob
+1148 482 20 20 0 eblob
+1698 932 50 50 1 eblob
+1698 932 20 20 0 eblob
+1228 1231 50 50 1 eblob
+1228 1231 20 20 0 eblob
+1378 232 50 50 1 eblob
+1378 232 20 20 0 eblob
+1578 692 50 50 1 eblob
+1578 692 20 20 0 eblob
+1248 532 50 50 1 eblob
+1248 532 20 20 0 eblob
+1528 742 50 50 1 eblob
+1528 742 20 20 0 eblob
+1328 382 50 50 1 eblob
+1328 382 20 20 0 eblob
+1378 1381 50 50 1 eblob
+1378 1381 20 20 0 eblob
+1278 1381 50 50 1 eblob
+1278 1381 20 20 0 eblob
+1428 1341 50 50 1 eblob
+1428 1341 20 20 0 eblob
+1208 632 50 50 1 eblob
+1208 632 20 20 0 eblob
+1478 642 50 50 1 eblob
+1478 642 20 20 0 eblob
+988 1131 50 50 1 eblob
+988 1131 20 20 0 eblob
+1828 1431 50 50 1 eblob
+1828 1431 20 20 0 eblob
+1478 1381 50 50 1 eblob
+1478 1381 20 20 0 eblob
+1208 1111 50 50 1 eblob
+1208 1111 20 20 0 eblob
+104 2056 104 2006 154 2006 154 2056 4 1 pblob
+129 2031 30 30 0 eblob
+129 1931 50 50 1 eblob
+129 1931 30 30 0 eblob
+129 1831 50 50 1 eblob
+129 1831 30 30 0 eblob
+129 1731 50 50 1 eblob
+129 1731 30 30 0 eblob
+129 1631 50 50 1 eblob
+129 1631 30 30 0 eblob
+129 1531 50 50 1 eblob
+129 1531 30 30 0 eblob
+129 1431 50 50 1 eblob
+129 1431 30 30 0 eblob
+129 1331 50 50 1 eblob
+129 1331 30 30 0 eblob
+129 1231 50 50 1 eblob
+129 1231 30 30 0 eblob
+129 1131 50 50 1 eblob
+129 1131 30 30 0 eblob
+129 1032 50 50 1 eblob
+129 1032 30 30 0 eblob
+129 932 50 50 1 eblob
+129 932 30 30 0 eblob
+129 832 50 50 1 eblob
+129 832 30 30 0 eblob
+129 732 50 50 1 eblob
+129 732 30 30 0 eblob
+129 632 50 50 1 eblob
+129 632 30 30 0 eblob
+129 532 50 50 1 eblob
+129 532 30 30 0 eblob
+129 432 50 50 1 eblob
+129 432 30 30 0 eblob
+129 332 50 50 1 eblob
+129 332 30 30 0 eblob
+129 232 50 50 1 eblob
+129 232 30 30 0 eblob
+129 132 50 50 1 eblob
+129 132 30 30 0 eblob
+729 132 50 50 1 eblob
+729 132 30 30 0 eblob
+729 232 50 50 1 eblob
+729 232 30 30 0 eblob
+729 332 50 50 1 eblob
+729 332 30 30 0 eblob
+729 432 50 50 1 eblob
+729 432 30 30 0 eblob
+729 532 50 50 1 eblob
+729 532 30 30 0 eblob
+729 632 50 50 1 eblob
+729 632 30 30 0 eblob
+729 732 50 50 1 eblob
+729 732 30 30 0 eblob
+729 832 50 50 1 eblob
+729 832 30 30 0 eblob
+729 932 50 50 1 eblob
+729 932 30 30 0 eblob
+729 1032 50 50 1 eblob
+729 1032 30 30 0 eblob
+729 1131 50 50 1 eblob
+729 1131 30 30 0 eblob
+729 1231 50 50 1 eblob
+729 1231 30 30 0 eblob
+729 1331 50 50 1 eblob
+729 1331 30 30 0 eblob
+729 1431 50 50 1 eblob
+729 1431 30 30 0 eblob
+729 1531 50 50 1 eblob
+729 1531 30 30 0 eblob
+729 1631 50 50 1 eblob
+729 1631 30 30 0 eblob
+729 1731 50 50 1 eblob
+729 1731 30 30 0 eblob
+729 1831 50 50 1 eblob
+729 1831 30 30 0 eblob
+729 1931 50 50 1 eblob
+729 1931 30 30 0 eblob
+729 2031 50 50 1 eblob
+729 2031 30 30 0 eblob
+4 4 1874 4 8 line
+1874 4 1874 2168 8 line
+1874 2168 4 2168 8 line
+4 2168 4 4 8 line
+docstate restore
+
+%%Trailer
+%%BoundingBox: 0 0 178 199

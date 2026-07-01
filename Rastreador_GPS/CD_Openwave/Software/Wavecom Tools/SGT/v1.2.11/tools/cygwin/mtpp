@@ -1,0 +1,25 @@
+#!/bin/sh
+#########################################################################
+echo " mtpp v101"	
+echo " ------------------------------------------------------------------"
+echo " SYNOPSYS"
+echo "		mtpp [filename] [path]"
+echo ""
+echo " v1.00 : - initial version"
+
+if [ $# -eq 0 ]; then
+
+#########################################################################
+ list=`find *.* -type f`
+ for i in $list
+ do
+  filetype=`file $i | grep text`
+  echo "converting $i to wmtpp.exe format"
+#   rm -f $i.baktpp
+#   wmtpp.exe $i > $i.baktpp && cp -p $i.baktpp $i
+   ./wmtpp.exe $i
+#   rm -f $i.baktpp	
+ done 
+#########################################################################
+
+fi

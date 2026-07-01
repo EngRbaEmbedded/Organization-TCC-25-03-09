@@ -1,0 +1,7 @@
+sdesc: "a primitive pager"
+ldesc: "Classic version of the basic pager, from the util-linux sources.
+This package is mainly for compatibility with older scripts (and users :).
+The 'less' package contains a much more full-featured pager, including the
+ability to move backward in a file."
+category: Text
+requires: ash cygwin libintl1 libpcre0 termcap

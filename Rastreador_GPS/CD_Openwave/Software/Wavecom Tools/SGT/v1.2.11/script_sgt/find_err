@@ -1,0 +1,589 @@
+#!/bin/sh
+
+#-------------------------------------#
+#  SGT (Software Generation Toolkit)  #
+#-------------------------------------#
+#                                     #
+#      Check Errors of SGT            #
+#                                     #
+#  GDE 17/03/2004 v2.3                #
+#       Fix OS detection              #
+#                                     #
+#  GDE 17/12/2003 v2.2                #
+#       Add warning analyzing         #
+#       via -w option.                #
+#       Display last SGT release      #
+#                                     #
+#  GDE 03/07/2003 v2.1                #
+#       check \MAK subdirectory       #
+#       Add messages for ASM          #
+#       compiler and GENE2P           #
+#                                     #
+#  GDE 16/04/2003 v2.0                #
+#       Support RTE and Delivery      #
+#       proccess                      #
+#                                     #
+#  GDE 28/02/2003 v1.6                #
+#       Add messages for CSN and      #
+#       Licence compiler              #
+#                                     #
+#  GDE 13/01/2003 v1.5                #
+#       Add messages for CSN compiler #
+#                                     #
+#  GDE 18/12/2002 v1.4                #
+#       Update display and            #
+#       add some errors messages      #
+#                                     #
+#  GDE 10/12/2002 v1.3                #
+#       add linker errors             #
+#                                     #
+#  GDE 11/09/2002 v1.2                #
+#       update for SGT 1.1.4          #
+#                                     #
+#  POU 06/09/2002 v1.1                #
+#       add some fields to            #
+#       search in log file            #
+#                                     #
+#  POU 03/09/2002 v1.0                #
+#       creation                      #
+#                                     #
+#-------------------------------------#
+# $1: specific option                 #
+#-------------------------------------#
+
+
+
+#-------------------------------------#
+# Script informations
+#-------------------------------------#
+export SCRIPT_SGT_VER=2.3
+export SCRIPT_SGT_DATE=17/03/2004
+export SCRIPT_SGT_USER=GDE
+export SCRIPT_SGT_NAME=find_err
+export SCRIPT_SGT_USAGE="Find errors occurred when using SGT"
+#-------------------------------------#
+
+
+
+#---------------------
+# Check the validity of current directory
+#---------------------
+if [ ! -d mak ]
+then
+	export MSG_ERROR_SCRIPT=0
+	export CMD_SCRIPT=Error
+fi
+#---------------------
+
+
+
+#-------------------------------------#
+# Parameters section
+#-------------------------------------#
+
+#-------------------------------------#
+# Default parameters
+#-------------------------------------#
+export SGT_WARNING=off
+
+#---------------------
+# Parameter 3 -> Log path
+#---------------------
+if [ ! -z $3 ] && [ -z $CMD_SCRIPT ]
+then
+	if [ $3 = -w ]
+	then
+		export SGT_WARNING=on
+	else
+		if [ -d $3 ]
+		then
+			export LOG_PATH=$3
+		else
+			# The log path doesn't exist
+			export MSG_ERROR_SCRIPT=1
+			export CMD_SCRIPT=Error
+		fi
+	fi
+fi
+
+
+#---------------------
+# Parameter 2 -> Log path
+#---------------------
+if [ ! -z $2 ] && [ -z $CMD_SCRIPT ]
+then
+	if [ $2 = -w ]
+	then
+		export SGT_WARNING=on
+	else
+		if [ -d $2 ]
+		then
+			export LOG_PATH=$2
+		else
+			# The log path doesn't exist
+			export MSG_ERROR_SCRIPT=1
+			export CMD_SCRIPT=Error
+		fi
+	fi
+fi
+
+
+#---------------------
+# Parameter 1 -> target file / specific option
+#---------------------
+if [ ! -z $1 ] && [ -z $CMD_SCRIPT ]
+then
+	if [ $1 = -v ]
+	then
+		export CMD_SCRIPT=Version
+	else
+		if [ $1 = -h ]
+		then
+			export CMD_SCRIPT=Help
+		else
+			if [ $1 = --help ]
+			then
+				export CMD_SCRIPT=Help
+			else
+				if [ $1 = -hm ]
+				then
+					export CMD_SCRIPT=More
+				else
+					if [ $1 = -u ]
+					then
+						export CMD_SCRIPT=Usage
+					else
+						if [ $1 = -del ]
+						then
+							export FIND_OPTION=Delivery
+						else
+							if [ $1 = -rte ]
+							then
+								export FIND_OPTION=Remote
+							else
+								if [ $1 = -sgt ]
+								then
+									export FIND_OPTION=Normal
+								fi
+							fi
+						fi
+					fi
+				fi
+			fi
+		fi
+	fi
+fi
+
+
+#-------------------------------------#
+# if no option is defined, display help
+#-------------------------------------#
+if [ $# -eq 0 ] && [ -z $CMD_SCRIPT ]
+then
+	export CMD_SCRIPT=Help
+fi
+
+#-------------------------------------#
+# Process section
+#-------------------------------------#
+if [ -z $CMD_SCRIPT ] && [ ! -z $FIND_OPTION ]
+then
+	echo " "
+	echo "---------------------------------------"
+	echo "    $SCRIPT_SGT_USAGE"
+	echo " "
+
+	#---------------------
+	# Display SGT infos
+	#---------------------
+	if [ $TERM = cygwin ]
+	then
+		if [ -f /cygdrive/u/projet/tools/share/Tatoo/sgt/info.sh ]
+		then
+			/cygdrive/u/projet/tools/share/Tatoo/sgt/info.sh
+		fi
+	else
+		if [ -f /projet/tools/share/Tatoo/sgt/info.sh ]
+		then
+			/projet/tools/share/Tatoo/sgt/info.sh
+		fi
+	fi
+
+	#---------------------
+	# Analyze errors in Delivery process
+	#---------------------
+	if [ $FIND_OPTION = Delivery ]
+	then
+		if [ -z $LOG_PATH ]
+		then
+			export LOG_PATH=delivery
+		fi
+
+		#---------------------
+		# Analyze log files
+		#---------------------
+		list=`find $LOG_PATH -iname '*.log' -type f`
+		echo "Analyze errors in Delivery process (in Log files)"
+		echo " "
+		for i in $list
+		do
+			awk -v current_file=`basename $i` '
+			# Analyze COPY_CMD errors
+			$1 ~ /ERROR/ && $2 ~ /:/ {print current_file", " NR", "$0}
+			' $i
+		done 
+
+		echo ""
+		echo "---------------------------------------"
+		echo ""
+
+		#---------------------
+		# Analyze log files for WARNING
+		#---------------------
+		if [ $SGT_WARNING = on ]
+		then
+			list=`find $LOG_PATH -iname '*.log' -type f`
+			echo "Analyze warnings in Delivery process (in Log files)"
+			echo " "
+			for i in $list
+			do
+				awk -v current_file=`basename $i` '
+				# Analyze delivery warnings
+				$2 ~ /is/ && $3 ~ /not/ && $4 ~ /defined/ {print "     " current_file " : "NR" : "$0}
+				' $i
+			done
+
+			echo ""
+			echo "---------------------------------------"
+			echo ""
+
+		fi
+	fi
+
+
+	#---------------------
+	# Analyze errors in RTE process
+	#---------------------
+	if [ $FIND_OPTION = Remote ]
+	then
+		if [ -z $LOG_PATH ]
+		then
+			export LOG_PATH=rte
+		fi
+
+		#---------------------
+		# Analyze log files
+		#---------------------
+		list=`find $LOG_PATH -iname '*.log' -o -iname '*.plg' -type f`
+		echo "Analyze errors in RTE process (in Log and Plg files)"
+		echo " "
+		for i in $list
+		do
+			awk -v current_file=`basename $i` '
+				# Analyze Log errors\
+				$1 ~ /ERROR/ && $2 ~ /:/ {print current_file" : "$0}
+				# Analyze Visual C++ errors\
+				$2 ~ /:/ && $3 ~ /fatal/ && $4 ~ /error/ {print current_file" : "$0}
+				$2 ~ /:/ && $3 ~ /serious/ && $4 ~ /error/ {print current_file" : "$0}
+				$2 ~ /:/ && $3 ~ /error/ {print current_file" : "$0}
+			' $i
+		done
+
+		echo ""
+		echo "---------------------------------------"
+		echo ""
+
+		#---------------------
+		# Analyze log files for WARNING
+		#---------------------
+		if [ $SGT_WARNING = on ]
+		then
+			list=`find $LOG_PATH -iname '*.log' -o -iname '*.plg' -type f`
+			echo "Analyze warnings in RTE process (in Log and Plg files)"
+			echo " "
+			for i in $list
+			do
+				awk -v current_file=`basename $i` '
+				# Analyze armcc and WMTPP warnings
+				$3 ~ /warning/ {print "     " current_file " : "NR" : "$0}
+				' $i
+			done
+
+			echo ""
+			echo "---------------------------------------"
+			echo ""
+
+		fi
+
+		#---------------------
+		# List all libraries
+		#---------------------
+		list=`find $LOG_PATH -iname '*.lib' -type f`
+		echo "Libraries available in $LOG_PATH directory :"
+		echo ""
+		for i in $list
+		do
+			echo -n "`basename $i`, "
+		done
+
+		echo ""
+		echo "---------------------------------------"
+		echo ""
+
+	fi
+
+	#---------------------
+	# Analyze errors in RTE process
+	#---------------------
+	if [ $FIND_OPTION = Normal ]
+	then
+		if [ -z $LOG_PATH ]
+		then
+			export LOG_PATH=out
+		fi
+
+		#---------------------
+		# List all *.log files in curent
+		# directory except zip_status.log
+		#---------------------
+		if [ -f $LOG_PATH/zip_status.log ]
+		then
+			mv -f $LOG_PATH/zip_status.log $LOG_PATH/zip_status.xxx
+		fi
+
+		#---------------------
+		# Analyze log files
+		#---------------------
+		list=`find $LOG_PATH -iname '*.log' -type f`
+		echo "Analyze errors in Log files"
+		echo " "
+		for i in $list
+		do
+			# Search the "Generation done" string in current file
+			filetype=`grep "Generation done" $i`
+			if [ -z "$filetype" ]; then
+				echo " "
+				echo "WARNING  :  `basename $i` is incomplete. Check manually if any errors exist"
+			fi
+			awk -v current_file=`basename $i` '
+			# Analyze armasm errors
+			$6 ~ /Error:/ {print "     " current_file " : "NR" : "$0}
+			$2 ~ /(Error)/ && "0" < $1 && $1 < "999" {print "     " current_file " : "NR" : "$0}
+			$2 ~ /Error:/ {print "     " current_file " : "NR" : "$0}
+			# Analyze armcc errors
+			$1 ~ /Fatal/ && $2 ~ /error/ {print "     " current_file " : "NR" : "$0}
+			$4 ~ /Error:/ {print "     " current_file " : "NR" : "$0}
+			$4 ~ /Serious/ && $5 ~ /error:/ {print "     " current_file " : "NR" : "$0}
+			$1 ~ /compilation/ && $2 ~ /aborted/ {print "     " current_file " : "NR" : "$0} 
+			$5 ~ /error,/ && "0" < $4 && $4 < "999" {print "     " current_file " : "NR" : "$0}
+			$7 ~ /serious/ && $8 ~ /error/ && "0" < $6 && $6 < "999" {print "     " current_file " : "NR" : "$0}
+			# Analyze armlib errors
+			$1 ~ /AOF/ && $2 ~ /Librarian:/ {print "     " current_file " : "NR" : "$0}
+			$3 ~ /Fatal)/ {print "     " current_file " : "NR" : "$0}
+			# Analyze armlink errors
+			$3 ~ /Error)/ {print "     " current_file " : "NR" : "$0}
+			$1 ~ /Error:/ {print "     " current_file " : "NR" : "$0}
+			# Analyze CSN errors
+			$1 ~ /(Error)/ && $2 ~ /:/ && $3 ~ /Key/ && $3 ~ /error,/ {print "     " current_file " : "NR" : "$0}
+			$1 ~ /(Error)/ && $2 ~ /:/ && $3 ~ /Please,/ {print "     " current_file " : "NR" : "$0}
+			$1 ~ /(Error)/ && $2 ~ /:/ && $3 ~ /Sorry,/ {print "     " current_file " : "NR" : "$0}
+			$2 ~ /:/ && $3 ~ /syntax/ && $4 ~ /error/ {print "     " current_file " : "NR" : "$0}
+			# Analyze gene2p errors
+			$2 ~ /:/ && $3 ~ /parse/ && $4 ~ /error/   {print "     " current_file " : "NR" : "$0}
+			$2 ~ /process/ && $3 ~ /error/ {print "     " current_file " : "NR" : "$0}
+			$3 ~ /gene2p/ && $5 ~ /Error/ {print "     " current_file " : "NR" : "$0}
+			# Analyze Licence errors
+			$1 ~ /Serious/ && $2 ~ /error:/ {print "     " current_file " : "NR" : "$0}
+			$1 ~ /FLEXlm/ && $2 ~ /error:/ {print "     " current_file " : "NR" : "$0}
+			# Analyze Misc errors
+			$1 ~ /Error/ && $2 ~ /:/   {print "     " current_file " : "NR" : "$0}
+			' $i
+		done 
+
+		echo ""
+		echo "---------------------------------------"
+		echo ""
+
+		#---------------------
+		# Analyze tmp files
+		#---------------------
+		list=`find $LOG_PATH -iname '*.tmp' -type f`
+		echo "Analyze errors in tmp files if they exists."
+		echo " "
+		for i in $list
+		do
+			awk -v current_file=`basename $i` '
+			# Analyze armasm errors
+			$6 ~ /Error:/ {print "     " current_file " : "NR" : "$0}
+			$2 ~ /(Error)/ && "0" < $1 && $1 < "999" {print "     " current_file " : "NR" : "$0}
+			$2 ~ /Error:/ {print "     " current_file " : "NR" : "$0}
+			# Analyze armcc errors
+			$1 ~ /Fatal/ && $2 ~ /error/ {print "     " current_file " : "NR" : "$0}
+			$4 ~ /Error:/ {print "     " current_file " : "NR" : "$0}
+			$4 ~ /Serious/ && $5 ~ /error:/ {print "     " current_file " : "NR" : "$0}
+			$1 ~ /compilation/ && $2 ~ /aborted/ {print "     " current_file " : "NR" : "$0} 
+			$5 ~ /error,/ && "0" < $4 && $4 < "999" {print "     " current_file " : "NR" : "$0}
+			$7 ~ /serious/ && $8 ~ /error/ && "0" < $6 && $6 < "999" {print "     " current_file " : "NR" : "$0}
+			# Analyze armlib errors
+			$1 ~ /AOF/ && $2 ~ /Librarian:/ {print "     " current_file " : "NR" : "$0}
+			$3 ~ /Fatal)/ {print "     " current_file " : "NR" : "$0}
+			# Analyze armlink errors
+			$3 ~ /Error)/ {print "     " current_file " : "NR" : "$0}
+			$1 ~ /Error:/ {print "     " current_file " : "NR" : "$0}
+			# Analyze CSN errors
+			$1 ~ /(Error)/ && $2 ~ /:/ && $3 ~ /Key/ && $3 ~ /error,/ {print "     " current_file " : "NR" : "$0}
+			$1 ~ /(Error)/ && $2 ~ /:/ && $3 ~ /Please,/ {print "     " current_file " : "NR" : "$0}
+			$1 ~ /(Error)/ && $2 ~ /:/ && $3 ~ /Sorry,/ {print "     " current_file " : "NR" : "$0}
+			$2 ~ /:/ && $3 ~ /syntax/ && $4 ~ /error/ {print "     " current_file " : "NR" : "$0}
+			# Analyze gene2p errors
+			$2 ~ /:/ && $3 ~ /parse/ && $4 ~ /error/   {print "     " current_file " : "NR" : "$0}
+			$2 ~ /process/ && $3 ~ /error/ {print "     " current_file " : "NR" : "$0}
+			$3 ~ /gene2p/ && $5 ~ /Error/ {print "     " current_file " : "NR" : "$0}
+			# Analyze Licence errors
+			$1 ~ /Serious/ && $2 ~ /error:/ {print "     " current_file " : "NR" : "$0}
+			$1 ~ /FLEXlm/ && $2 ~ /error:/ {print "     " current_file " : "NR" : "$0}
+			# Analyze Misc errors
+			$1 ~ /Error/ && $2 ~ /:/   {print "     " current_file " : "NR" : "$0}
+			' $i
+		done
+
+		echo ""
+		echo "---------------------------------------"
+		echo ""
+
+		#---------------------
+		# Analyze log files for WARNING
+		#---------------------
+		if [ $SGT_WARNING = on ]
+		then
+			list=`find $LOG_PATH -iname '*.log' -type f`
+			echo "Analyze warnings in log files if they exists."
+			echo " "
+			for i in $list
+			do
+				awk -v current_file=`basename $i` '
+				# Analyze armcc and WMTPP warnings
+				$4 ~ /Warning:/ {print "     " current_file " : "NR" : "$0}
+				' $i
+			done
+
+			echo ""
+			echo "---------------------------------------"
+			echo ""
+
+		fi
+	
+		#---------------------
+		# Restore zip_status.log if needed
+		#---------------------
+		if [ -f $LOG_PATH/zip_status.xxx ]
+		then
+			mv -f $LOG_PATH/zip_status.xxx $LOG_PATH/zip_status.log
+		fi
+
+		#---------------------
+		# List all libraries
+		#---------------------
+		list=`find $LOG_PATH -iname '*.lib' -type f`
+		echo "Libraries available in $LOG_PATH directory :"
+		echo ""
+		for i in $list
+		do
+			echo -n "`basename $i`, "
+		done
+
+		echo ""
+		echo "---------------------------------------"
+		echo ""
+	fi
+
+	echo ""
+	echo "---------------------------------------"
+	echo ""
+	echo "    End process."
+ 	echo " "
+	exit
+fi
+
+
+
+#-------------------------------------#
+# Help script section
+#-------------------------------------#
+if [ -z $CMD_SCRIPT ]
+then
+	export CMD_SCRIPT=Version
+fi
+
+
+#---------------------
+# Usage
+#---------------------
+if [ $CMD_SCRIPT = Usage ]
+then
+	echo "  $SCRIPT_SGT_NAME	$SCRIPT_SGT_USAGE"
+	exit
+fi
+
+#---------------------
+# Version
+#---------------------
+echo " "
+echo "-------------------------------------"
+echo " '$SCRIPT_SGT_NAME' (release "$SCRIPT_SGT_VER") for SGT "$SGT_VER". Last update by "$SCRIPT_SGT_USER" on "$SCRIPT_SGT_DATE
+echo "  $SCRIPT_SGT_USAGE"
+if [ $CMD_SCRIPT = Version ]
+then
+	exit
+fi
+
+#---------------------
+# Simple help
+#---------------------
+if [ $CMD_SCRIPT = Help ]
+then
+	echo "-------------------------------------"
+	echo " $SCRIPT_SGT_NAME [-OPTION LOG_PATH] [-ADDITIONAL_OPTIONS]"
+	echo " "
+	echo "  -sgt  Check errors in output directory ('out' by default)"
+	echo "  -del  Check errors in delivery directory ('delivery' by default)"
+	echo "  -rte  Check errors in rte directory ('rte' by default)"
+	echo " "
+	echo " ADDITIONAL_OPTIONS :"
+	echo "  -w    Display also the warning messages"
+	echo " "
+	echo "  -h | --help  Display this help "
+	echo "  -hm          Display more help about SGT" $SGT_VER
+	echo "  -v           Display the version of the current script"
+fi
+
+#---------------------
+# More help
+#---------------------
+if [ $CMD_SCRIPT = More ]
+then
+	make -f ../mak/gen.mak help USE_TARGET_FILE=OFF
+fi
+
+
+
+#-------------------------------------#
+# Error messages section
+#-------------------------------------#
+if [ $CMD_SCRIPT = Error ]
+then
+	if [ $MSG_ERROR_SCRIPT = 0 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : The root path is not a valid SGT directory. Please check for the \MAK sub-directory"
+	fi
+	if [ $MSG_ERROR_SCRIPT = 1 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : The log path doesn't exist"
+	fi
+	echo " "
+	echo " Check your command line or see help section -> $SCRIPT_SGT_NAME -h"
+fi

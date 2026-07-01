@@ -1,0 +1,198 @@
+<?xml version="1.0"?>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="../../../../WebResources/OpenAT.css"/>
+    <title>
+Wavecom Open AT 3.02 sample - Download Library</title>
+  </head>
+  <body><h1><a href="http://www.wavecom.com/home/index.php"><img border="0" width="250" height="23" src="../../../../WebResources/logo.gif"/></a><a href="../../../../readme.html" class="LinkH1">
+    Open AT 3.02
+</a>sample - Download Library</h1><ul><li><a href="&#10;    #Changes" class="&#10;    IndexTable&#10;    ">Changes</a></li><li><a href="&#10;    #Dependencies" class="&#10;    IndexTable&#10;    ">Dependencies</a></li><li><a href="&#10;    #Library Description" class="&#10;    IndexTable&#10;    ">Library Description</a></li><li><a href="&#10;    #Library API" class="&#10;    IndexTable&#10;    ">Library API</a></li></ul><a name="Changes"><h2>Changes</h2></a><ul><li>V2.00 : Initial revision</li><li>V2.10 : FTP support</li><li>V2.10b : XModem and FTP download enhancement</li><li>V3.00 : Multi-Uart support ; A&amp;D cells support</li><li>V3.01 : TCPIP Add-on v3.00 interface changes</li></ul><a name="Dependencies"><h2>Dependencies</h2></a>
+<p>
+This sample depends on the following libraries :
+<ul><li><a href="../IPConnect/ipconnect.html">IPConnect</a><br/>
+This IP Connect sample ADL Library provides TCPIP library configuration
+commands, and APIs to connect and process FTP tranfers. <br/>&nbsp;</li><li>TCPIP v3.02 Add-on<br/>&nbsp;</li></ul>
+</p>
+<a name="Library Description"><h2>Library Description</h2></a>
+
+<p>
+ This Download sample ADL Library allows applications to download or upload
+applications and data buffers via V24 or GSM Data flow, using the 1K XMODEM
+protocol, or to/from a FTP server.
+</p><p>
+ The library has to be subscribed, with an event callback, before starting any
+download or upload process.
+ In order to set up a download or upload session, the application must follow
+the steps bellow :
+</p><p>
+<ul><li>in case of GSM Data call, it must establish the data call ;<br/>&nbsp;</li><li>it must call either <a href="#dwl_Download">dwl_Download</a> or <a href="#dwl_Upload">dwl_Upload</a> API to start the process,
+   providing the requested modes and buffers ;<br/>&nbsp;</li><li>if the authentification option is requested, the remote part is prompted for
+   a defined password. This pass word can be modified by one another API ;<br/>&nbsp;</li><li>the down/uploader then waits for the remote part to start the up/download
+   process ;<br/>&nbsp;</li><li>at the end of process, the event callback is called with an OK or ERROR
+   message, according to the session result.<br/>&nbsp;</li></ul>
+</p>
+
+<a name="Library API"><h2>Library API</h2></a>
+<p>
+ All constants and APIs are defined by the <span class="code">download.h</span> header file, which must
+be included by any application to allows it to use the Download Library.
+</p><p>
+ The library will need the global variable bellow on link operation, to define
+the trace level on which will be displayed the download traces :
+ </p><p>
+ <ul class="code">
+    <span class="keyw">extern</span> <span class="type">u8</span>  <span class="code">dwl_TraceLevel</span>;<br/>
+ </ul>
+ </p><p>
+ The download APIs are defined bellow :
+</p>
+<a name="dwl_Subscribe">
+        &nbsp;
+    </a><span class="cmdtitle">dwl_Subscribe</span><br/>
+    &nbsp;<span class="apidescr">This API has to be used to subscribe to the Download Library.</span><ul class="code"><span class="type">s16</span>&nbsp;
+                <span class="code">dwl_Subscribe</span>
+        (
+        <span class="type">dwl_Callback_f</span>&nbsp;
+            <span class="code">dwlCallback</span>,&nbsp;<span class="type">bool</span>&nbsp;
+            <span class="code">UseIPLibrary</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>dwlCallback</b></td><td width="600">event callback to be called at the end of the
+                        process (see bellow).</td></tr><tr><td width="100"><b>UseIPLibrary</b></td><td width="600">set to TRUE to start the IP library<br/>
+                         set to FALSE to use GSM Data download feature</td></tr></table></ul>
+<a name="dwl_Callback_f">
+        &nbsp;
+    </a><span class="cmdtitle">dwl_Callback_f</span><br/>
+    &nbsp;<span class="apidescr">This type is used to define down/upload callbacks.</span><ul class="code"><span class="keyw">typedef</span>&nbsp;
+                <span class="type">void</span>
+                ( * <span class="code">dwl_Callback_f</span> )
+            
+        (
+        <span class="type">u8</span>&nbsp;
+            <span class="code">Event</span>,&nbsp;<span class="type">s32</span>&nbsp;
+            <span class="code">Length</span>,&nbsp;<span class="type">u8</span>&nbsp;
+            <span class="code">Flow</span>,&nbsp;<span class="type">u8</span>&nbsp;
+            <span class="code">Type</span>,&nbsp;<span class="type">u8</span>&nbsp;
+            <span class="code">Mode</span>,&nbsp;<span class="type">u32</span>&nbsp;
+            <span class="code">Time</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>Event</b></td><td width="600">process result (<b>DWL_OK</b> or <b>DWL_ERROR</b>)</td></tr><tr><td width="100"><b>Length</b></td><td width="600">on <b>DWL_OK</b> : number of downloaded/uploaded bytes<br/>
+                                    on <b>DWL_ERROR</b> : error code</td></tr><tr><td width="100"><b>Flow</b></td><td width="600">used flow for the process</td></tr><tr><td width="100"><b>Type</b></td><td width="600">process type (ram or application)</td></tr><tr><td width="100"><b>Mode</b></td><td width="600">process mode (<b>DWL_MODE_DOWNLOAD</b> or <b>DWL_MODE_UPLOAD</b>)</td></tr><tr><td width="100"><b>Time</b></td><td width="600">on <b>DWL_OK</b> : down/upload time duration, in seconds<br/>
+                                  on <b>DWL_ERROR</b> : error type</td></tr></table></ul>
+<a name="dwl_Unsubscribe">
+        &nbsp;
+    </a><span class="cmdtitle">dwl_Unsubscribe</span><br/>
+    &nbsp;<span class="apidescr">This API has to be used to unsubscribe from the Download Library.</span><ul class="code"><span class="type">void</span>&nbsp;
+                <span class="code">dwl_Unsubscribe</span>
+        (
+        <span class="type">void</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/></ul>
+<a name="dwl_Download">
+        &nbsp;
+    </a><span class="cmdtitle">dwl_Download</span><br/>
+    &nbsp;<span class="apidescr">This API can be used to start a Download session.</span><ul class="code"><span class="type">s8</span>&nbsp;
+                <span class="code">dwl_Download</span>
+        (
+        <span class="type">u8</span>&nbsp;
+            <span class="code">DwlType</span>,&nbsp;<span class="type">u32</span>&nbsp;
+            <span class="code">Length</span>,&nbsp;<span class="type">u8 *</span>&nbsp;
+            <span class="code">pData</span>,&nbsp;<span class="type">u8</span>&nbsp;
+            <span class="code">FlowID</span>,&nbsp;<span class="type">ascii *</span>&nbsp;
+            <span class="code">FileName</span>,&nbsp;<span class="type">ascii *</span>&nbsp;
+            <span class="code">FilePath</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>DwlType</b></td><td width="600">Download type. It is a logical or between following values :&nbsp;<br/>
+                &nbsp;<br/>
+               Download destination :&nbsp;<br/>
+                
+                <b>DWL_TYPE_RAM</b> -&gt; copy downloaded data in the provided pData
+                                buffer.&nbsp;<br/>
+                <b>DWL_TYPE_APPLI</b> -&gt; copy downloaded data in an A&amp;D cell (ID provided in pData parameter).&nbsp;<br/>
+                                  &nbsp;<br/>
+               Authentification mode :&nbsp;<br/>
+                
+                <b>DWL_AUTH_TYPE_NORMAL</b> -&gt; the download session start immediatly.&nbsp;<br/>
+                <b>DWL_AUTH_TYPE_PASSWORD</b> -&gt; the remote part is prompted for a
+                                          password.&nbsp;<br/>
+                &nbsp;<br/>
+               Install mode (only used with <b>DWL_TYPE_APPLI</b> mode) :&nbsp;<br/>
+                
+                <b>DWL_APPLI_KEEP_MEM</b> -&gt; the application is downloaded and not
+                                      installed.&nbsp;<br/>
+                <b>DWL_APPLI_INSTALL</b> -&gt; the application is installed at the end of
+                                     the download process.&nbsp;<br/>
+                &nbsp;<br/>
+               Protocol :&nbsp;<br/>
+               
+                <b>DWL_PROTOCOL_XMODEM</b> -&gt; use the 1K XModem protocol on provided
+                                       FlowID.&nbsp;<br/>
+                <b>DWL_PROTOCOL_FTP</b> -&gt; use the FTP protocol, with <a href="&#10;../IPConnect/ipconnect.html&#10;">IPConnect</a>
+                                    library APIs (FlowID argument is not used).</td></tr><tr><td width="100"><b>Length</b></td><td width="600">buffer length in <b>DWL_TYPE_RAM</b> mode</td></tr><tr><td width="100"><b>pData</b></td><td width="600">RAM buffer in <b>DWL_TYPE_RAM</b> mode<br/>
+                                    A&amp;D cell ID in <b>DWL_TYPE_APPLI</b> mode</td></tr><tr><td width="100"><b>FlowID</b></td><td width="600">ADL flow ID to use for the download process</td></tr><tr><td width="100"><b>FileName</b></td><td width="600">with FTP protocol, file name on the server</td></tr><tr><td width="100"><b>FilePath</b></td><td width="600">with FTP protocol, file path on the server</td></tr></table></ul>
+<a name="dwl_Upload">
+        &nbsp;
+    </a><span class="cmdtitle">dwl_Upload</span><br/>
+    &nbsp;<span class="apidescr">This API can be used to start an Upload session.</span><ul class="code"><span class="type">s8</span>&nbsp;
+                <span class="code">dwl_Upload</span>
+        (
+        <span class="type">u8</span>&nbsp;
+            <span class="code">DwlType</span>,&nbsp;<span class="type">u32</span>&nbsp;
+            <span class="code">Length</span>,&nbsp;<span class="type">u8 *</span>&nbsp;
+            <span class="code">pData</span>,&nbsp;<span class="type">u8</span>&nbsp;
+            <span class="code">FlowID</span>,&nbsp;<span class="type">ascii *</span>&nbsp;
+            <span class="code">FileName</span>,&nbsp;<span class="type">ascii *</span>&nbsp;
+            <span class="code">FilePath</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>DwlType</b></td><td width="600">Upload type. It is a logical or between following values :&nbsp;<br/>
+                &nbsp;<br/>
+               Upload source :&nbsp;<br/>
+                
+                <b>DWL_TYPE_RAM</b> -&gt; upload data from the provided pData buffer.&nbsp;<br/>
+                <b>DWL_TYPE_APPLI</b> -&gt; upload data from an A&amp;D cell (ID provided in pData parameter).&nbsp;<br/>
+                                  &nbsp;<br/>
+               Authentification mode :&nbsp;<br/>
+                
+                <b>DWL_AUTH_TYPE_NORMAL</b> -&gt; the upload session start immediatly.&nbsp;<br/>
+                <b>DWL_AUTH_TYPE_PASSWORD</b> -&gt; the remote part is prompted for a
+                                          password.&nbsp;<br/>
+                &nbsp;<br/>
+               Protocol :&nbsp;<br/>
+               
+                <b>DWL_PROTOCOL_XMODEM</b> -&gt; use the 1K XModem protocol on provided
+                                       FlowID.&nbsp;<br/>
+                <b>DWL_PROTOCOL_FTP</b> -&gt; use the FTP protocol, with <a href="&#10;../IPConnect/ipconnect.html&#10;">IPConnect</a>
+                                    library APIs (FlowID argument is not used).</td></tr><tr><td width="100"><b>Length</b></td><td width="600">buffer length in <b>DWL_TYPE_RAM</b> mode</td></tr><tr><td width="100"><b>pData</b></td><td width="600">RAM buffer in <b>DWL_TYPE_RAM</b> mode<br/>
+                                    A&amp;D cell ID in <b>DWL_TYPE_APPLI</b> mode</td></tr><tr><td width="100"><b>FlowID</b></td><td width="600">ADL flow ID to use for the download process</td></tr><tr><td width="100"><b>FileName</b></td><td width="600">with FTP protocol, file name on the server</td></tr><tr><td width="100"><b>FilePath</b></td><td width="600">with FTP protocol, file path on the server</td></tr></table></ul>
+<a name="dwl_IsAnAppliDownloaded">
+        &nbsp;
+    </a><span class="cmdtitle">dwl_IsAnAppliDownloaded</span><br/>
+    &nbsp;<span class="apidescr">This API returns TRUE if an application is downloaded in the request A&amp;D cell.</span><ul class="code"><span class="type">bool</span>&nbsp;
+                <span class="code">dwl_IsAnAppliDownloaded</span>
+        (
+        <span class="type">u32</span>&nbsp;
+            <span class="code">CellID</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>CellID</b></td><td width="600">Cell ID to check.</td></tr></table></ul>
+<a name="dwl_ChangePassword">
+        &nbsp;
+    </a><span class="cmdtitle">dwl_ChangePassword</span><br/>
+    &nbsp;<span class="apidescr">This API allows to change the password for download and upload sessions.</span><ul class="code"><span class="type">bool</span>&nbsp;
+                <span class="code">dwl_ChangePassword</span>
+        (
+        <span class="type">ascii *</span>&nbsp;
+            <span class="code">OldPassword</span>,&nbsp;<span class="type">ascii *</span>&nbsp;
+            <span class="code">NewPassword</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>OldPassword</b></td><td width="600">Current password (default value is &quot;startdota&quot;)</td></tr><tr><td width="100"><b>NewPassword</b></td><td width="600">New password to be set (will be stored in non-volatile memory)</td></tr></table></ul>
+<br/><p class="update">
+Updated : Mon Jun 13 08:58:42 CEST 2005
+</p></body>
+</html>

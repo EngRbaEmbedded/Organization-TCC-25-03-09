@@ -1,0 +1,1238 @@
+From: <Saved by Microsoft Internet Explorer 5>
+Subject: Mercado de Rastreamento
+Date: Tue, 4 Apr 2006 12:11:25 -0300
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----=_NextPart_000_0000_01C657E0.E4E8F140"
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180
+
+This is a multi-part message in MIME format.
+
+------=_NextPart_000_0000_01C657E0.E4E8F140
+Content-Type: text/html;
+	charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
+Content-Location: http://www.guiadotrc.com.br/mercado/rastreamento.asp
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>Mercado de Rastreamento</TITLE>
+<META http-equiv=3DContent-Type content=3D"text/html; =
+charset=3Dwindows-1252">
+<META content=3D"Jo=E3o Batista Dominici" name=3Dauthor>
+<META content=3D"Homepage para a ind=FAstria de transporte." =
+name=3Ddescription>
+<META content=3DTransporte, name=3Dkeywords Viaduto? e Ponte Pavimento, =
+Frota,=20
+Pesquisa, Cabotagem, Hidrovia, Ferrovia, Transportadora, Carga, =
+Ve=EDculos,=20
+Log=EDstica, Tr=E2nsito, Rodovias, Infra-estrutura,>
+<STYLE type=3Dtext/css>A:link {
+	TEXT-DECORATION: none
+}
+A:visited {
+	TEXT-DECORATION: none
+}
+A:active {
+	TEXT-DECORATION: none
+}
+A:hover {
+	TEXT-DECORATION: underline
+}
+</STYLE>
+
+<META content=3D"MSHTML 6.00.2900.2802" name=3DGENERATOR></HEAD>
+<BODY text=3D#000000 vLink=3D#0000ee aLink=3D#900000 link=3D#0000ee =
+bgColor=3Dwhite>
+<CENTER>
+<TABLE cellSpacing=3D0 cellPadding=3D0 width=3D"100%" bgColor=3D#eeeeee =
+border=3D0>
+  <TBODY>
+  <TR>
+    <TD colSpan=3D2>
+      <DIV>
+      <TABLE cellSpacing=3D0 cellPadding=3D0 width=3D"100%" =
+bgColor=3D#efefef=20
+        border=3D0><TBODY>
+        <TR height=3D13>
+          <TD vAlign=3Dtop bgColor=3Dwhite height=3D13>
+            <SCRIPT language=3DJavaScript>
+<!--
+	var layerRef;																				=09
+	var styleRef;																				=09
+	var item;																					=09
+	if (navigator.appName=3D=3D"Netscape") {														=09
+		layerRef =3D ".layers";																	=09
+		styleRef =3D ""; 																		=09
+	}																							=09
+	else { //must be IE																			=09
+		layerRef =3D ".all";																	=09
+		styleRef =3D ".style"; 																	=09
+	}																							=09
+																								=09
+	function mostra_esconde(item,focar) {																		=09
+	var theObj;																					=09
+	theObj =3D eval("document" + =
+layerRef+"['"+item+"']"+styleRef+".visibility");			=09
+		if ( theObj =3D=3D 'visible') {																=09
+			eval("document" + =
+layerRef+"['"+item+"']"+styleRef+".visibility=3D'hidden';");=09
+		} else {																				=09
+			eval("document" + =
+layerRef+"['"+item+"']"+styleRef+".visibility=3D'visible';");=09
+			eval(focar)
+		}																						=09
+	}=09
+//-->
+</SCRIPT>
+
+            <SCRIPT language=3DJavaScript>
+<!--
+function bloqueia()
+	{
+	mostra_esconde('login','document.frm_login.usuar.focus()');
+	return(false);
+	}
+//-->
+</SCRIPT>
+
+            <DIV align=3Dleft>
+            <TABLE cellSpacing=3D2 cellPadding=3D0 width=3D760 =
+bgColor=3Dwhite=20
+              border=3D0><TBODY>
+              <TR>
+                <TD width=3D150 bgColor=3Dwhite>
+                  <DIV align=3Dcenter><A =
+href=3D"http://www.guiadotrc.com.br/"><IMG=20
+                  height=3D35=20
+                  =
+src=3D"http://www.guiadotrc.com.br/figuras/guiinha.gif"=20
+                  width=3D150 border=3D0></A></DIV></TD>
+                <TD bgColor=3D#abaa6e>
+                  <DIV align=3Dcenter><FONT face=3Darial size=3D-6><A=20
+                  =
+href=3D"http://www.netmarinha.com.br/agenda.asp?"><FONT=20
+                  color=3D#0000ee><B><FONT color=3D#ffffff>AGENDA DO=20
+                  TRC</FONT></B></FONT></A></FONT></DIV></TD>
+                <TD bgColor=3D#9b8423>
+                  <DIV align=3Dcenter><FONT face=3Darial size=3D-6><A=20
+                  =
+href=3D"http://www.canaldotransporte.com.br/agenda.asp"><FONT=20
+                  color=3D#0000ee><B><FONT =
+color=3D#ffffff></FONT></B></FONT></A><A=20
+                  =
+href=3D"http://www.guiadotrc.com.br/lei/legislacaog.asp"><FONT=20
+                  color=3D#0000ee><B><FONT=20
+                  =
+color=3D#ffffff>LEGISLA=C7=C3O</FONT></B></FONT></A></FONT></DIV></TD>
+                <TD bgColor=3D#abaa6e>
+                  <DIV align=3Dcenter><FONT face=3Darial size=3D-6><A=20
+                  =
+href=3D"http://www.abcr.org.br/download/tarifas_v5.xls"><FONT=20
+                  color=3D#0000ee><B><FONT=20
+                  =
+color=3D#ffffff>PED=C1GIO</FONT></B></FONT></A></FONT></DIV></TD>
+                <TD bgColor=3D#9b8423>
+                  <DIV align=3Dcenter><FONT face=3Darial size=3D-6><A=20
+                  =
+href=3D"http://www.guiadotrc.com.br/rh/pisossalariaisdotrc.asp?"><FONT=20
+                  color=3D#0000ee><B><FONT color=3D#ffffff>PISOS=20
+                  SALARIAIS</FONT></B></FONT></A></FONT></DIV></TD>
+                <TD bgColor=3D#abaa6e>
+                  <DIV align=3Dcenter><FONT face=3Darial size=3D-6><A=20
+                  =
+href=3D"http://www.guiadotrc.com.br/economia/inct.asp"><FONT=20
+                  color=3D#0000ee><B><FONT=20
+                  =
+color=3D#ffffff>INDICADORES</FONT></B></FONT></A></FONT></DIV></TD>
+                <TD width=3D30 bgColor=3D#9b8423>
+                  <DIV align=3Dcenter><FONT face=3Darial size=3D-6><A=20
+                  =
+href=3D"http://www.guiadotrc.com.br/guiadotransporte.asp"><FONT=20
+                  color=3D#0000ee><B><FONT=20
+                  =
+color=3D#ffffff>AET</FONT></B></FONT></A></FONT></DIV></TD>
+                <TD bgColor=3D#abaa6e>
+                  <DIV align=3Dcenter><FONT face=3Darial size=3D-6><A=20
+                  =
+href=3D"http://www.guiadotrc.com.br/classificados/classiCadastro.aspx"><F=
+ONT=20
+                  color=3D#0000ee><FONT=20
+                  color=3D#ffffff><B>CLASSIFICADOS</B></FONT><B><FONT=20
+                  color=3D#ffffff> =
+</FONT></B></FONT></A></FONT></DIV></TD>
+                <TD bgColor=3D#9b8423>
+                  <DIV align=3Dcenter><FONT face=3Darial size=3D-6><A=20
+                  =
+href=3D"http://www.guiadotrc.com.br/relacionamentos/talktomeg.asp"><FONT =
+
+                  color=3D#0000ee><B><FONT=20
+                  =
+color=3D#ffffff>CONTATO</FONT></B></FONT></A></FONT></DIV></TD></TR></TBO=
+DY></TABLE></DIV></TD></TR>
+        <TR height=3D25>
+          <TD vAlign=3Dtop bgColor=3D#efefef height=3D25></TD></TR>
+        <TR height=3D13>
+          <TD vAlign=3Dtop bgColor=3Dwhite height=3D13>
+            <TABLE cellSpacing=3D1 cellPadding=3D1 width=3D"100%" =
+bgColor=3Dwhite=20
+            border=3D0>
+              <TBODY>
+              <TR>
+                <TD vAlign=3Dtop width=3D"23%">
+                  <TABLE cellSpacing=3D0 cellPadding=3D0 width=3D"100%" =
+border=3D0>
+                    <TBODY>
+                    <TR>
+                      <TD width=3D74 bgColor=3D#efefef></TD>
+                      <TD width=3D11></TD>
+                      <TD width=3D600>
+                        <P><BR><BR></P>
+                        <TABLE cellSpacing=3D4 cellPadding=3D1 =
+width=3D"100%"=20
+border=3D0>
+                          <TBODY>
+                          <TR height=3D524>
+                            <TD vAlign=3Dtop width=3D"80%" =
+bgColor=3Dwhite=20
+                              height=3D524><DIV align=3Dleft>
+                              <P><FONT color=3D#ff6666 =
+size=3D6><I>Fornecedores de=20
+                              Sistemas de Rastreamento</I></FONT></P>
+                              <TABLE height=3D1342 cellSpacing=3D0 =
+cellPadding=3D3=20
+                              width=3D550 bgColor=3Dwhite border=3D1>
+                                <TBODY>
+                                <TR>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3D#ffcc66=20
+                                height=3D32><SMALL><FONT face=3DArial=20
+                                =
+color=3D#0000dd><STRONG><SMALL>Empresas</SMALL></STRONG></FONT></SMALL></=
+TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3D#ffcc66=20
+                                height=3D32><SMALL><FONT face=3DArial=20
+                                =
+color=3D#0000dd><STRONG><SMALL>Tecnologia=20
+                                =
+Utilizada</SMALL></STRONG></FONT></SMALL></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3D#ffcc66=20
+                                height=3D32><SMALL><FONT face=3DArial=20
+                                =
+color=3D#0000dd><STRONG><SMALL>Aplica=E7=E3o</SMALL></STRONG></FONT></SMA=
+LL></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3D#ffcc66=20
+                                height=3D32><SMALL><FONT face=3DArial=20
+                                color=3D#0000dd><STRONG><SMALL>Custo do=20
+                                =
+</SMALL></STRONG><STRONG><BR></STRONG><STRONG><SMALL>sistema</SMALL></STR=
+ONG></FONT></SMALL></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3D#ffcc66=20
+                                height=3D32><SMALL><FONT face=3DArial=20
+                                color=3D#0000dd><STRONG><SMALL>Custo da=20
+                                =
+Transmiss=E3o</SMALL></STRONG></FONT></SMALL></TD></TR>
+                                <TR>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D130><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>AUTOTRAC . Com Telecom =
+S.A.=20
+                                </SMALL><BR><SMALL>Bras=EDlia -=20
+                                DF</SMALL><BR><SMALL>tel (61)=20
+                                307.1010</SMALL><BR><SMALL>fax (61)=20
+                                307.1020</SMALL><BR><BR>80% do mercado. =
+Mais de=20
+                                4000 clientes<BR><STRONG><A=20
+                                =
+href=3D"mailto:autotrac@autotrac.com.br"><SMALL>autotrac@autotrac.com.br<=
+/SMALL></A><BR><A=20
+                                =
+href=3D"http://www.autotrac.com.br/"><SMALL>www.autotrac.com.br</SMALL></=
+A></STRONG></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D130><FONT =
+size=3D2>Localiza=E7=E3o por GPS.=20
+                                Transmiss=E3o via sat=E9lite e, a partir =
+de 2005,=20
+                                via celular. Cobertura =
+nacional<SMALL><FONT=20
+                                face=3DArial=20
+                                =
+color=3D#ffffff>r</FONT></SMALL></FONT><SMALL><FONT=20
+                                face=3DArial color=3D#ffffff =
+size=3D1>acs=20
+                                BR</FONT></SMALL></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D130><FONT size=3D2>Pode ser =
+instalado=20
+                                n</FONT><FONT face=3DArial color=3Dblack =
+
+                                size=3D2><SMALL>o caminh=E3o e na=20
+                                carreta</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D130><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>De R$ 8.000,00 =
+(eletr=F4nica=20
+                                embarcada) a R$ 11.000,00=20
+                                completo.</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D130><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>De R$ 150,00 a R$ =
+270,00.=20
+                                Assinatura b=E1sica m=E9dia de R$=20
+                                75,40.</SMALL></FONT></TD></TR>
+                                <TR>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D130><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>CONTROLSAT . =
+</SMALL></FONT>
+                                <P><FONT face=3DArial color=3Dblack =
+size=3D2><SMALL>R.=20
+                                Vergueiro, 2009</SMALL><BR><SMALL>tel =
+(11)=20
+                                55760216</SMALL><BR><SMALL>fax (11)=20
+                                55746667</SMALL><BR><BR><BR><STRONG><A=20
+                                =
+href=3D"mailto:controlsat@controlsat.com.br"><SMALL>controlsat@controlsat=
+.com.br</SMALL></A><BR><A=20
+                                =
+href=3D"http://www.controlsat.com.br/"><SMALL>www.controlsat.com.br</SMAL=
+L></A></STRONG></FONT></P></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D130><FONT =
+size=3D2>Localiza=E7=E3o por GPS.=20
+                                Transmiss=E3o via sat=E9lite e, a partir =
+de 2005,=20
+                                via celular. Cobertura =
+nacional<SMALL><FONT=20
+                                face=3DArial=20
+                                =
+color=3D#ffffff>r</FONT></SMALL></FONT><SMALL><FONT=20
+                                face=3DArial color=3D#ffffff =
+size=3D1>acs=20
+                                BR</FONT></SMALL></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D130><FONT size=3D2>Pode ser =
+instalado=20
+                                n</FONT><FONT face=3DArial color=3Dblack =
+
+                                size=3D2><SMALL>o caminh=E3o e na=20
+                                carreta</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D130><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>De US$ 2.120,00 a US$ =
+2.550,00=20
+                                completo.</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D130><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>Assinatura b=E1sica =
+m=E9dia de R$=20
+                                57,00.</SMALL></FONT></TD></TR>
+                                <TR>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D146><FONT color=3Dblack=20
+                                size=3D2>FORTRESS<BR><SMALL>tel (19)=20
+                                3633-8181</SMALL><BR></FONT>
+                                <P><A =
+href=3D"http://www.fortress.ind.br/"><FONT=20
+                                =
+size=3D2>www.fortress.ind.br</FONT></A></P></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D146><FONT face=3DArial =
+color=3D#000011=20
+                                size=3D2><SMALL>Localiza=E7=E3o por GPS. =
+Transmiss=E3o=20
+                                via sat=E9lites de =F3rbita alta =
+(Inmarsat, banda=20
+                                D+). Abrang=EAncia =
+mundial</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D146><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>Aplica=E7=E3o em todos =
+os ve=EDculos=20
+                                automotores</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D146><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>A vers=E3o mais completa =
+custa R$=20
+                                4.800,00, mais =
+impostos</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D146><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>R$ 0,25, mais impostos =
+(mensagem=20
+                                de texto pr=E9-formatada com =
+localiza=E7=E3o, status=20
+                                dos sensores e atuadores, mais=20
+                                velocidade)</SMALL></FONT></TD></TR>
+                                <TR>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D100><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>GET =
+</SMALL><BR><SMALL>tel (431)=20
+                                31741000</SMALL><BR></FONT>
+                                <P><FONT face=3DArial color=3Dblack=20
+                                size=3D2><STRONG><SMALL><A=20
+                                =
+href=3D"http://www.get.ind.br/">http://www.get.ind.br/</A></SMALL></STRON=
+G></FONT></P></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D100><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>Localiza=E7=E3o por GPS. =
+Transmiss=E3o=20
+                                via sat=E9lite de alta =F3rbita =
+(Inmarsat) e=20
+                                sat=E9lite de baixa =F3rbita=20
+                                (Orbcomm)</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D100><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>O Sistema s=F3 pode ser =
+instalado no=20
+                                cavalo ou no truck</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D100><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>Varia de R$ 5.800,00 a =
+7.800,00=20
+                                para qualquer regi=E3o do=20
+                                Brasil</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D100><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>De R$ 170,00 a R$ 250,00 =
+fixos=20
+                                mensaia, com todos os sinais trafegados =
+e uso 24=20
+                                horas, mesmo com o caminh=E3o=20
+                                vazio.</SMALL></FONT></TD></TR>
+                                <TR>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D114><FONT color=3Dblack=20
+                                size=3D2>HUNTERSAT</FONT>=20
+                                <P><FONT color=3Dblack size=3D2>Tel (11) =
+
+                                41936429<BR><STRONG><BR><SMALL><A=20
+                                =
+href=3D"http://www.huntersat.com.br/">http://www.huntersat.com.br/</A></S=
+MALL></STRONG></FONT></P></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D114><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>localiza=E7=E3o por GPS =
+e transmiss=E3o=20
+                                via celular TDMA ou GSM/GPRS. Cobertura =
+na maior=20
+                                parte do pa=EDs</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D114><FONT size=3D2>Pode ser =
+instalado=20
+                                n</FONT><FONT face=3DArial color=3Dblack =
+
+                                size=3D2><SMALL>o caminh=E3o e na=20
+                                carreta</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D114><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>Varia de R$ 1.390,00 =
+(vers=E3o=20
+                                b=E1sica) a R$ 2.000,00 (vers=E3o=20
+                                GSM)</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D114><FONT face=3DArial =
+color=3D#000011=20
+                                size=3D2><SMALL>Varia de R$ 80,00 a R$ =
+100,00ruz=20
+                                </SMALL></FONT></TD></TR>
+                                <TR>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D114><FONT face=3DArial =
+color=3Dblack=20
+                                =
+size=3D2><SMALL>ITURAN</SMALL><BR><SMALL>S=E3o=20
+                                Paulo/SP</SMALL><BR><SMALL>tel (11)=20
+                                0800-105566<BR></SMALL><BR><A=20
+                                =
+href=3D"http://www.ituran.com.br/">http://www.ituran.com.br/</A></FONT></=
+TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D114><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>Localiza=E7=E3o e =
+transmiss=E3o por=20
+                                r=E1diofrequ=EAncia digital e =
+bidirecional com=20
+                                antenas pr=F3prias e exclusivas da =
+empresa.=20
+                                Cobertuta: regi=E3o metropolitana de =
+S=E3o Paulo,=20
+                                ABC, Campinas e, brevemente, Baixada =
+Santista e=20
+                                Rio de Janeiro</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D114><FONT size=3D2>Pode ser =
+instalado=20
+                                n</FONT><FONT face=3DArial color=3Dblack =
+
+                                size=3D2><SMALL>o caminh=E3o e na=20
+                                carreta</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D114><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>A partir de R$ 750,00, =
+dependendo=20
+                                do modelo do ve=EDculo e dos =
+acess=F3rios=20
+                                necess=E1rios</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D114><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>Sem custo de =
+transmiss=E3o.=20
+                                Monitoramento em caso de furto varia de =
+R$ 35 a=20
+                                55.</SMALL></FONT></TD></TR>
+                                <TR>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D130><FONT face=3DArial =
+color=3Dblack=20
+                                =
+size=3D2><SMALL>SITRACK</SMALL><BR><SMALL>tel (11)=20
+                                32721851</SMALL><BR></FONT>
+                                <P><A=20
+                                =
+href=3D"http://www.sitrack.com.br/">http://www.sitrack.com.br/</A></P></T=
+D>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D130><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>Localiza=E7=E3o por GPS. =
+Transmiss=E3o=20
+                                via sat=E9lite de alta =F3rbita =
+(Inmarsat D+) e=20
+                                celular TDMA e GSM. Abrang=EAncia =
+mundial=20
+                                (sat=E9lite) e nacional=20
+                                (celular)</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D130><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>Na carreta, quando =
+engatada no=20
+                                caminh=E3o</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D130><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>De R$ 1.700,00 a R$ =
+4.250,00,=20
+                                dependendo da tecnologia e das =
+funcionalidades=20
+                                escolhidas</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D130><FONT size=3D2>Varia de R$ =
+75,00 a R$=20
+                                260,00, dependendo do canal de =
+comunica=E7=E3o, do=20
+                                uso e dos servi=E7os =
+contratados</FONT></TD></TR>
+                                <TR>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D98><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>TECBLOCK</SMALL></FONT>=20
+                                <P><FONT face=3DArial color=3Dblack=20
+                                size=3D2><SMALL>(11) 38648255&nbsp;=20
+                                </SMALL><BR></FONT></P>
+                                <P><A=20
+                                =
+href=3D"http://www.tecblock.com.br/">www.tecblock.com.br<FONT=20
+                                face=3DArial color=3Dblack =
+size=3D2><STRONG><SMALL>=20
+                                </SMALL></STRONG></FONT></A></P></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D98><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>Localiza=E7=E3o por GPS. =
+Transmiss=E3o=20
+                                via celular. Abrang=EAncia nacional=20
+                                </SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D98><FONT size=3D2>Pode ser =
+instalado=20
+                                n</FONT><FONT face=3DArial color=3Dblack =
+
+                                size=3D2><SMALL>o caminh=E3o e na=20
+                                carreta</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D98><FONT face=3DArial =
+color=3D#000011=20
+                                size=3D2><SMALL>Varia de R$ 1.800,00 a =
+R$=20
+                                2.450,00. 2.800 </SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D98><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>Varia de R$ 118 (Vans) a =
+R$ 129=20
+                                (caminh=F5es)</SMALL></FONT></TD></TR>
+                                <TR>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D128><FONT face=3DArial =
+color=3Dblack=20
+                                =
+size=3D2><SMALL>TRMSAT</SMALL><BR><SMALL>tel (48)=20
+                                21085050</SMALL><BR><BR><SMALL><A=20
+                                =
+href=3D"http://www.trmsat.com.br/"><STRONG>www.trmsat.com.br</STRONG>=20
+                                &nbsp; </A></SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D128><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>Localiza=E7=E3o por GPS. =
+Transmiss=E3o=20
+                                via sat=E9lite de alta =F3rbita =
+(Inmarsat) e=20
+                                sat=E9lite de baixa =F3rbita (Orbcomm) e =
+via celular=20
+                                (GPRS). Cobertura toda a Am=E9rica do=20
+                                Sul</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D128><FONT size=3D2>Pode ser =
+instalado=20
+                                n</FONT><FONT face=3DArial color=3Dblack =
+
+                                size=3D2><SMALL>o caminh=E3o e na=20
+                                carreta</SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D128><FONT face=3DArial =
+color=3Dblack=20
+                                size=3D2><SMALL>A partir de R$ 3.00,00, =
+conforme=20
+                                equipamento =
+adquirido</SMALL></FONT><FONT=20
+                                face=3DArial color=3D#ffffff =
+size=3D2><SMALL>=20
+                                (comunica=E7=E3o) </SMALL></FONT></TD>
+                                <TD vAlign=3Dtop width=3D"20%" =
+bgColor=3Dwhite=20
+                                height=3D128><FONT face=3DArial =
+color=3D#000011=20
+                                size=3D2><SMALL>Varia com o tempo de =
+transmiss=E3o=20
+                                da localiza=E7=E3o do=20
+                                =
+ve=EDculo</SMALL></FONT></TD></TR></TBODY></TABLE><FONT=20
+                              size=3D2>Fonte: Revista Quatro Rodas Frota =
+em=20
+                              Jan/05</FONT>=20
+                              <H4>Empresas que comercializ<FONT =
+color=3D#000022>am=20
+                              <STRONG>Rastreadores e=20
+                              Bloqueadores</STRONG></FONT></H4>
+                              <TABLE height=3D1318 cellSpacing=3D1 =
+cellPadding=3D3=20
+                              align=3Dcenter bgColor=3D#666666 =
+border=3D0>
+                                <TBODY>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto><FONT=20
+                                =
+color=3D#000000><STRONG>Empresa</STRONG></FONT></TD>
+                                <TD class=3Dtexto><FONT=20
+                                =
+color=3D#000000><STRONG>Equipamento</STRONG></FONT></TD>
+                                <TD class=3Dtexto width=3D80><FONT=20
+                                color=3D#000000><STRONG>Tipo de=20
+                                Localiza=E7=E3o</STRONG></FONT></TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80><FONT=20
+                                =
+color=3D#000000><STRONG>Comunica=E7=E3o</STRONG></FONT></TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                color=3D#000000=20
+                                =
+size=3D2><STRONG>Telefone</STRONG></FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>Alerta</TD>
+                                <TD class=3Dtexto =
+bgColor=3D#d0dbe6>Navtrack=20
+                                Digital</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx12) 3941 =
+4157</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>Angels</TD>
+                                <TD class=3Dtexto bgColor=3D#beccdc>MTCH =
+300</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx41) 3018 =
+2838</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>Ariasat</TD>
+                                <TD class=3Dtexto>Ariasat TCA</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular=20
+                                GSM</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx11) 3392 =
+3000</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>Auto Position</TD>
+                                <TD class=3Dtexto>Alarmcell</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx43) 3027 =
+8000</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>AutoFinder</TD>
+                                <TD class=3Dtexto>Autofinder AF200</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx51) 3026 =
+3311</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>Autolog=EDstica</TD>
+                                <TD class=3Dtexto>MTCH 300</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx34) 3237 =
+1716</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>Autosky</TD>
+                                <TD class=3Dtexto>Autosky</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx11) 3156 =
+3616</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>Bergman</TD>
+                                <TD class=3Dtexto>E-Finder</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular=20
+                                (CSD)</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx21) 2543 =
+1100</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>Blockauto</TD>
+                                <TD class=3Dtexto>Blockauto</TD>
+                                <TD class=3Dtexto width=3D80>ERB</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx34) 3231 =
+1236</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>Brasil Track</TD>
+                                <TD class=3Dtexto>Brasil Track (MTCH =
+300)</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx21) 2589 =
+1300</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>BUD</TD>
+                                <TD class=3Dtexto>Locator One</TD>
+                                <TD class=3Dtexto width=3D80>ERB</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx19) =
+32558399</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>Buscar</TD>
+                                <TD class=3Dtexto>Buscarsat R51</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx16) 3723 =
+8533</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>BySat</TD>
+                                <TD class=3Dtexto>MTCH</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular=20
+                                GSM</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx31) 3241 =
+4401</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>Central Max</TD>
+                                <TD class=3Dtexto>Shock-sat</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx31) 3491 =
+4929</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>Cielo</TD>
+                                <TD class=3Dtexto>CieloCel</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx54) 312 =
+3399</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>Gardens</TD>
+                                <TD class=3Dtexto>Navtrack Digital</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx11) 5572 =
+1313</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>Gennari &amp; =
+Peatree</TD>
+                                <TD class=3Dtexto>Blockcell</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx11) 3218 =
+4700</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>Graber</TD>
+                                <TD class=3Dtexto>Cellocator</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx11) 4191 =
+9154</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>GuardOne</TD>
+                                <TD class=3Dtexto>GuardOne</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular=20
+                                GSM</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx21) 2483 =
+8700</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>HunterSat</TD>
+                                <TD class=3Dtexto>Hunter Locate</TD>
+                                <TD class=3Dtexto width=3D80>ERB</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx11) 4193 =
+6429</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>HunterSat</TD>
+                                <TD class=3Dtexto>Hunter Track I</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx11) 4193 =
+6429</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>Ituran</TD>
+                                <TD class=3Dtexto>Sistema Ituran</TD>
+                                <TD class=3Dtexto =
+width=3D80>Triangula=E7=E3o de=20
+                                antenas</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>R=E1dio</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx11) 3471 =
+2400</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>JaburSat</TD>
+                                <TD class=3Dtexto>Jabursat</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Inmarsat=20
+                                D+</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx43) 3371 =
+3700</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>Lek Direct</TD>
+                                <TD class=3Dtexto>LEK SAT TI 100</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft=20
+                                width=3D80>Globalstar</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx11) 4152 =
+8456</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>Logikos</TD>
+                                <TD class=3Dtexto>LR 800</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Nextel</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx21) 3385 =
+4333</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>LogusSat</TD>
+                                <TD class=3Dtexto>Log Sat (MTCH =
+300)</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx11) 6281 =
+8000</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>LoJack</TD>
+                                <TD class=3Dtexto>Lojack VLU III</TD>
+                                <TD class=3Dtexto =
+width=3D80>Radiofreq=FC=EAncia</TD>
+                                <TD class=3Dtexto align=3Dleft=20
+                                width=3D80>Radiofreq=FC=EAncia</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx11) 3266 =
+6242</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>Maxcel</TD>
+                                <TD class=3Dtexto>Maxcel</TD>
+                                <TD class=3Dtexto width=3D80>ERB</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx41) 9112 =
+4750</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>MobiliCom</TD>
+                                <TD class=3Dtexto>MTCH 300</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx81) 3361 =
+6667</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>OrbSystem</TD>
+                                <TD class=3Dtexto>ORB-Lock Plus</TD>
+                                <TD class=3Dtexto width=3D80>ERB</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx11) 5081 =
+3737</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>PollusSat</TD>
+                                <TD class=3Dtexto>Syslock</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx11) 5090 =
+3612</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>Polsatcom</TD>
+                                <TD class=3Dtexto>AVL Polsatcom (MTCH =
+300)</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx21) 3872 =
+8404</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>PR SAT</TD>
+                                <TD class=3Dtexto>DMR 200</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Inmarsat=20
+                                D+</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx45) 541 =
+2277</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>Rodosis</TD>
+                                <TD class=3Dtexto>Satamatics 101 / =
+201</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Inmarsat=20
+                                D+</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx43) 3315 =
+8585</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>Sascar</TD>
+                                <TD class=3Dtexto>Sascar GPS / Sascar =
+GSM</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular /=20
+                                Celular GSM</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>0300 789 6004</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>Sat Company</TD>
+                                <TD class=3Dtexto>Lock Sat</TD>
+                                <TD class=3Dtexto width=3D80>ERB</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx11) 5021 =
+6087</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>Satcar</TD>
+                                <TD class=3Dtexto>Satcel / SATCOMM</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular/=20
+                                Orbicomm</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx41) 3019 =
+7080</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>Sertell</TD>
+                                <TD class=3Dtexto>Rastrus</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular=20
+                                GSM</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx81) 3301 =
+8444</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>Sitrack</TD>
+                                <TD class=3Dtexto>Sitrack</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx31) 3272 =
+1851</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>Skytrack</TD>
+                                <TD class=3Dtexto>Skytrack</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx11) 5041 =
+1961</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>STI</TD>
+                                <TD class=3Dtexto>STI SAT II</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft=20
+                                width=3D80>Globalstar</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx19) 3641 =
+6555</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>TecnoSat</TD>
+                                <TD class=3Dtexto>MTCH300</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx81) 3465 =
+7198</FONT></TD></TR>
+                                <TR bgColor=3D#d0dbe6>
+                                <TD class=3Dtexto>TRACSAT</TD>
+                                <TD class=3Dtexto =
+bgColor=3D#d0dbe6>TRACSAT</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D80>Celular</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx41) =
+3028-3131</FONT></TD></TR>
+                                <TR bgColor=3D#beccdc>
+                                <TD class=3Dtexto>TRMSAT</TD>
+                                <TD class=3Dtexto>Rastresat</TD>
+                                <TD class=3Dtexto width=3D80>GPS</TD>
+                                <TD class=3Dtexto align=3Dleft=20
+width=3D80>Orbicomm</TD>
+                                <TD class=3Dtexto align=3Dleft =
+width=3D110><FONT=20
+                                size=3D2>(0xx48) 346=20
+                              =
+2050</FONT></TD></TR></TBODY></TABLE></DIV>
+                              <DIV align=3Dleft>
+                              <DL>
+                                <DT></DT></DL></DIV>
+                              <P><FONT =
+size=3D6></FONT></P></TD></TR></TBODY></TABLE></TD>
+                      <TD width=3D30=20
+              =
+bgColor=3D#efefef></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></T=
+D></TR></TBODY></TABLE></DIV>
+      <DIV align=3Dleft>
+      <TABLE cellSpacing=3D0 cellPadding=3D0 width=3D"100%" border=3D0>
+        <TBODY>
+        <TR>
+          <TD width=3D766 bgColor=3D#cccccc colSpan=3D2 height=3D44>
+            <DIV align=3Dcenter><FONT size=3D1><SPAN class=3Dtexto><SPAN =
+
+            class=3Dlegenda>Copyright =A9 2000 Guia do Transportador =
+Rodovi=E1rio de=20
+            Cargas. Todos os direitos reservados.</SPAN><SPAN=20
+            class=3Dlegenda><BR></SPAN></SPAN>Tel: (11) 66351170 - =
+Email: <A=20
+            =
+href=3D"mailto:guiadotrc@guiadotrc.com.br">guiadotrc@guiadotrc.com.br</A>=
+<BR>Alameda=20
+            Lorena - CEP: 01402-002 - S=E3o Paulo - SP<BR></FONT><FONT =
+face=3DArial=20
+            size=3D1><SPAN class=3Dtexto><IMG height=3D1=20
+            src=3D"http://www.terra.com.br/cargaecia/imagens/pixel.gif"=20
+            =
+width=3D"100%"></SPAN></FONT></DIV></TD></TR></TBODY></TABLE></DIV></TD><=
+/TR></TBODY></TABLE></CENTER></BODY></HTML>
+
+------=_NextPart_000_0000_01C657E0.E4E8F140
+Content-Type: image/gif
+Content-Transfer-Encoding: base64
+Content-Location: http://www.guiadotrc.com.br/figuras/guiinha.gif
+
+R0lGODlhlgAjALMAAGN2q/Hzm36OqDdQsHGCquPnnKq0o1JnrUVbr5yopbjBodbbnsXMoIyap///
+mSpEsiH5BAAAAAAALAAAAACWACMAAAT/8MlJq7046827/2AojmRpnmiaAk3rAio5NHBs31jj7HyD
+e7OAw/cr3nS8HdGIEQiVzCgKmVxKJYBCcnjtiqg9rwQMFZvP3y0XfUE0GHBGA+F2tRAUgf0uqdsF
+FCx7NRYEDQpxcAYNBCR6DGpyDYATen8IBnAKAgMWBw2ZcQqMHWQ8CmqED5BbNQCRFKZWEgRPajwF
+jSGstzsMFLw7BbZlfcFquRoJvb2qxw6usBOyFQLMqbvXDr8Tz2p4EgfEzAkYCNrY3emvW9xjalYD
+49fuHt5J9fc8BhPi6Dy6KixTE2DeDmfrpL3bYsWaGgWGbnX6oM8XMG2EvAXQguzCAjUL/wYMMHAL
+YSssCh9Qm8AijkUJHJOo4nAAAMktBgAAOHCRoIECBSacU2Ogk8MtPCuUlDBgqbqTD9jhiwVvwwEB
+BgzOLFXVgrekeTpOyJSAEYCJStX0lLmWR7R2VBleIJCg4sE0cr0+vGCKX4hbbe8+ZRs15coJtf4J
+BnE48JoKjT3MAzvPJGFT9RoTYLYgptsKbijl6Frh2VaVasoJBQAuw7OQD25ClfBM9Ue400g/uJ2k
+AKfd6Vhu0xCZdvCwW4JO4F2AQU4LphxsbObYwc9bmXXfAnfAqUo4w7/LiZvEb+nj/W75jS56gjzF
+i2PDD7+wCoVbDQY4cbq54HAd/i0RnesW5q2C3mBJTEcQBpvBp8pR/2SXF0zzQfNOApv9AgkBGQrX
+Sz4HhjNfQIXMoyBhTHmmjYT2VVIhETowsMwvqBhAkgIUGOTAAo6dJgGE16iWwQyIMDDKAKZV4A88
+x7AYBgUDERQlD9y8J8QvSwYA1gMNAoZgfJ5UlEwTzk3CGgW8fVYBkXHM8YAlLrQniB1buZFIAr/t
+0YJ7Z+3E0ml2JjJJHnq2lsEndQlKIl/SdKfGlmxE2kV0Mpoo6aVeOKrYLJh2+gMq/8Dm6ag/DAAq
+PWiRqqoNANQ1jow+rirrrLTWauutuOaq6668YhABADs=
+
+------=_NextPart_000_0000_01C657E0.E4E8F140
+Content-Type: image/gif
+Content-Transfer-Encoding: base64
+Content-Location: http://www.terra.com.br/cargaecia/imagens/pixel.gif
+
+R0lGODlhAQABAID/AMDAwAAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==
+
+------=_NextPart_000_0000_01C657E0.E4E8F140--

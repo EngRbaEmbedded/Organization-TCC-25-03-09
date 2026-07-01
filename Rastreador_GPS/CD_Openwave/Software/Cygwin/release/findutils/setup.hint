@@ -1,0 +1,3 @@
+sdesc: "Utilities for finding files--find, xargs, and locate"
+category: Base
+requires: ash cygwin libintl1

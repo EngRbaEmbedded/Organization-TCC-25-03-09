@@ -1,0 +1,146 @@
+#!/bin/sh
+
+#-------------------------------------#
+#  SGT (Software Generation Toolkit)  #
+#-------------------------------------#
+#                                     #
+#      Manage E2p files from          #
+#        a list of file               #
+#                                     #
+#  GDE 28/02/2003 v1.1                #
+#       update help section           #
+#                                     #
+#  GDE 03/12/2002 v1.0                #
+#       creation                      #
+#                                     #
+#-------------------------------------#
+# $1: full tool path                  #
+# $2: output archive path             #
+# $3: archive file                    #
+#-------------------------------------#
+
+
+
+#-------------------------------------#
+# Script informations
+#-------------------------------------#
+export SCRIPT_SGT_VER=1.1
+export SCRIPT_SGT_DATE=28/02/2003
+export SCRIPT_SGT_USER=GDE
+export SCRIPT_SGT_NAME=_manage_e2p_files
+export SCRIPT_SGT_USAGE="Manage E2p files from a list of file"
+#-------------------------------------#
+
+
+
+#-------------------------------------#
+# specific variable(s) section
+#-------------------------------------#
+#-------------------
+# get E2P parameters
+#-------------------
+if [ ! -z $2 ]
+then
+	export E2P_LIST=$2
+fi
+if [ ! -z $3 ] && [ ! -z $4 ]
+then
+	export E2P_FILE=$3
+	export TARGET=$4
+fi
+
+
+
+#-------------------------------------#
+# Parameters section
+#-------------------------------------#
+#---------------------
+# Parameter 1 -> E2P list / specific option
+#---------------------
+if [ ! -z $1 ]
+then
+	if [ $1 = -v ]
+	then
+		export CMD_SCRIPT=Version
+	else
+		if [ $1 = -h ]
+		then
+			export CMD_SCRIPT=Help
+		else
+			if [ $1 = -u ]
+			then
+				export CMD_SCRIPT=Usage
+			fi
+		fi
+	fi
+fi
+
+
+
+#-------------------------------------#
+# Process section
+#-------------------------------------#
+#-------------------
+# Build tmt archive files
+#-------------------
+if [ ! -z $1 ] && [ -z $CMD_SCRIPT ]
+then
+	if [ $1 = -copy ] && [ ! -z $2 ] && [ ! -z $3 ] && [ ! -z $4 ]
+	then
+		make -f ../mak/gen.mak  TARGET=$TARGET MAKEFILE=makee2p.mak E2P_LIST_FOR_GENE2P=$E2P_LIST copy_e2p_files
+		make -f ../mak/gen.mak  TARGET=$TARGET MAKEFILE=makee2p.mak E2P_LIST_FOR_GENE2P=$E2P_LIST GENE2P_E2P_FILE=$E2P_FILE.e2p concaten_e2p_files
+	fi
+
+	if [ $1 = -del ] && [ ! -z $2 ]
+	then
+		make -f ../mak/gen.mak  TARGET=$TARGET MAKEFILE=makee2p.mak E2P_LIST_FOR_GENE2P=$E2P_LIST GENE2P_E2P_FILE=$E2P_FILE.e2p remove_e2p_files
+	fi
+	exit
+fi
+
+
+#-------------------------------------#
+# Help script section
+#-------------------------------------#
+if [ -z $CMD_SCRIPT ]
+then
+	export CMD_SCRIPT=Version
+fi
+
+#---------------------
+# Usage
+#---------------------
+if [ $CMD_SCRIPT = Usage ]
+then
+	echo "  $SCRIPT_SGT_NAME    $SCRIPT_SGT_USAGE"
+	exit
+fi
+
+#---------------------
+# Version
+#---------------------
+echo "-------------------------------------"
+echo " '$SCRIPT_SGT_NAME' (release "$SCRIPT_SGT_VER") for SGT "$SGT_VER". Last update by "$SCRIPT_SGT_USER" on "$SCRIPT_SGT_DATE
+echo "  $SCRIPT_SGT_USAGE"
+if [ $CMD_SCRIPT = Version ]
+then
+	exit
+fi
+
+#---------------------
+# Simple help
+#---------------------
+if [ $CMD_SCRIPT = Help ]
+then
+	echo "-------------------------------------"
+	echo " $SCRIPT_SGT_NAME [OPTION] [E2P_LIST] [E2P_FILE] [TARGET]"
+	echo " "
+	echo "  -copy [E2P_LIST] [E2P_FILE] [TARGET]"
+	echo "        Copy some E2P files from E2P_LIST list"
+	echo "  -del  [E2P_LIST]"
+	echo "        Delete some E2P files from E2P_LIST list"
+	echo " "
+	echo "  -h | --help  Display this help "
+	echo "  -hm          Display more help about SGT" $SGT_VER
+	echo "  -v           Display the version of the current script"
+fi

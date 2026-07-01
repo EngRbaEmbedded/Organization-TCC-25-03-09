@@ -1,0 +1,5 @@
+body {background:#003366;}
+#header {background:url(images/header_aqua.png) no-repeat left;}
+#sidebar1 h2, #sidebar2 h2{color: #0066CC;}
+#footer {background:url(images/header_aqua.png) no-repeat left;}
+.post a:link {color:#0066CC;}

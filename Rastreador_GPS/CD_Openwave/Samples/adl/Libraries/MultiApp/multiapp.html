@@ -1,0 +1,124 @@
+<?xml version="1.0"?>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="../../../../WebResources/OpenAT.css"/>
+    <title>
+Wavecom Open AT 3.02 sample - MultiApp Library</title>
+  </head>
+  <body><h1><a href="http://www.wavecom.com/home/index.php"><img border="0" width="250" height="23" src="../../../../WebResources/logo.gif"/></a><a href="../../../../readme.html" class="LinkH1">
+    Open AT 3.02
+</a>sample - MultiApp Library</h1><ul><li><a href="&#10;    #Changes" class="&#10;    IndexTable&#10;    ">Changes</a></li><li><a href="&#10;    #Library Description" class="&#10;    IndexTable&#10;    ">Library Description</a></li><li><a href="&#10;    #Library API" class="&#10;    IndexTable&#10;    ">Library API</a></li></ul><a name="Changes"><h2>Changes</h2></a><ul><li>V3.00 : Initial revision</li></ul><a name="Library Description"><h2>Library Description</h2></a>
+
+<p>
+ This MultiApp sample library provides start/stop mechanism to handle several running ADL applications.
+ When an application uses this library, it provides some parameters as the start/stop command name, the
+ start and stop callbacks, etc...
+</p>
+<p>
+ It also defines a <a href="&#10;#+WHO">+WHO</a> command, to know which application is currently running.
+</p>
+
+<a name="Library API"><h2>Library API</h2></a>
+<p>
+ All constants and APIs are defined by the <span class="code">multi_app.h</span> header file, which must
+be included by any application to allows it to use the MultiApp Library.
+</p><p>
+ The MultiApp APIs are defined bellow :
+</p>
+<a name="ma_LoadApplication">
+        &nbsp;
+    </a><span class="cmdtitle">ma_LoadApplication</span><br/>
+    &nbsp;<span class="apidescr">This API can be used to load a new application.</span><ul class="code"><span class="type">void</span>&nbsp;
+                <span class="code">ma_LoadApplication</span>
+        (
+        <span class="type">adl_InitType_e</span>&nbsp;
+            <span class="code">InitType</span>,&nbsp;<span class="type">ma_ApplicationHandler_f</span>&nbsp;
+            <span class="code">InitProc</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>InitType</b></td><td width="600"><b>adl_main</b> InitType parameter has to be forwarded to the library using this one.</td></tr><tr><td width="100"><b>InitProc</b></td><td width="600">The application entry point (see below)</td></tr></table></ul>
+<a name="ma_ApplicationHandler_f">
+        &nbsp;
+    </a><span class="cmdtitle">ma_ApplicationHandler_f</span><br/>
+    &nbsp;<span class="apidescr">This type is used to define MultiApp callbacks.</span><ul class="code"><span class="keyw">typedef</span>&nbsp;
+                <span class="type">void</span>
+                ( * <span class="code">ma_ApplicationHandler_f</span> )
+            
+        (
+        <span class="type">adl_InitType_e</span>&nbsp;
+            <span class="code">InitType</span>,&nbsp;<span class="type">ascii *</span>&nbsp;
+            <span class="code">PinCode</span>,&nbsp;<span class="type">ma_Element_t *</span>&nbsp;
+            <span class="code">ApplicationData</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>InitType</b></td><td width="600">InitType, forwarded from <b>adl_main</b> entry point.</td></tr><tr><td width="100"><b>PinCode</b></td><td width="600">Application defined PinCode, defined by the <a href="#ma_SetupPinCode">ma_SetupPinCode</a> API (NULL by default).</td></tr><tr><td width="100"><b>ApplicationData</b></td><td width="600">Structure to be filled with application information.<br/>
+        <ul class="code">
+            <span class="keyw">typedef struct</span><br/>
+            {<br/>
+                &nbsp;<span class="type">ascii *</span>             <span class="code">AppName</span>;<br/>
+                &nbsp;<span class="type">ascii *</span>             <span class="code">AppCmd</span>;<br/>
+                &nbsp;<span class="type">u16</span>                 <span class="code">AppTrcID</span>;<br/>
+                &nbsp;<span class="type">u16</span>                 <span class="code">ObjRange</span>;<br/>
+                &nbsp;<span class="type">ma_StartFctHdlr_f</span>   <span class="code">AppStart</span>;<br/>
+                &nbsp;<span class="type">ma_StopFctHdlr_f</span>    <span class="code">AppStop</span>;<br/>
+            } <span class="type">ma_Element_t</span>;<br/>
+        </ul>
+        <span class="code">AppName</span> : Application name (also used as flash objects handle)<br/>
+        <span class="code">AppCmd</span> : Application command name<br/>
+        <span class="code">AppTrcID</span> : Trace ID (provided by the library)<br/>
+        <span class="code">ObjRange</span> : Used Flash Object numbers (object 0 is always the application state)<br/>
+        <span class="code">AppStart</span> : Application start callback<br/>
+        <span class="code">AppStop</span> : Application stop callback<br/>
+    </td></tr></table></ul>
+<a name="ma_StartFctHdlr_f">
+        &nbsp;
+    </a><span class="cmdtitle">ma_StartFctHdlr_f</span><br/>
+    &nbsp;<span class="apidescr">This type is used to define MultiApp start function callbacks.</span><ul class="code"><span class="keyw">typedef</span>&nbsp;
+                <span class="type">bool</span>
+                ( * <span class="code">ma_StartFctHdlr_f</span> )
+            
+        (
+        <span class="type">u8</span>&nbsp;
+            <span class="code">Port</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>Port</b></td><td width="600">Serial port from which command was sent.</td></tr></table></ul>
+<a name="ma_StopFctHdlr_f">
+        &nbsp;
+    </a><span class="cmdtitle">ma_StopFctHdlr_f</span><br/>
+    &nbsp;<span class="apidescr">This type is used to define MultiApp stop function callbacks.</span><ul class="code"><span class="keyw">typedef</span>&nbsp;
+                <span class="type">void</span>
+                ( * <span class="code">ma_StopFctHdlr_f</span> )
+            
+        (
+        <span class="type">void</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/></ul>
+<a name="ma_SetupPinCode">
+        &nbsp;
+    </a><span class="cmdtitle">ma_SetupPinCode</span><br/>
+    &nbsp;<span class="apidescr">This API may be used to define a specific PIN code for the whole application.</span><ul class="code"><span class="type">void</span>&nbsp;
+                <span class="code">ma_SetupPinCode</span>
+        (
+        <span class="type">ascii *</span>&nbsp;
+            <span class="code">PinCode</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>PinCode</b></td><td width="600">PIN code to be sent to all loaded application entry points.</td></tr></table></ul>
+<p>
+The <a href="&#10;#+WHO">+WHO</a> command is decribed below :
+</p><p>&nbsp;</p><a name="+WHO">
+        &nbsp;
+    </a><span class="cmdtitle">AT+WHO (Currently running applications dump command)</span><table border="1" bgcolor="#F5F9FC"><tr><td width="350" class="title">Command</td><td width="350" class="title">Answers</td></tr><tr><td width="350"><b>AT+WHO</b></td><td width="350">Application name[ - running]<br/>
+        Application name[ - running]<br/>
+        ...<br/>
+        OK<br/>
+        <i>Displays all linked applications, with the &quot;running&quot; word for the started ones...</i><br/></td></tr></table>
+    &nbsp;<br/>
+
+
+<br/><p class="update">
+Updated : Mon Jun 13 08:58:42 CEST 2005
+</p></body>
+</html>

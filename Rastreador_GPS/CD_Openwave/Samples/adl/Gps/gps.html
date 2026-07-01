@@ -1,0 +1,110 @@
+<?xml version="1.0"?>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="../../../WebResources/OpenAT.css"/>
+    <title>
+Wavecom Open AT 3.02 sample - GPS</title>
+  </head>
+  <body><h1><a href="http://www.wavecom.com/home/index.php"><img border="0" width="250" height="23" src="../../../WebResources/logo.gif"/></a><a href="../../../readme.html" class="LinkH1">
+    Open AT 3.02
+</a>sample - GPS</h1><ul><li><a href="&#10;    #Changes" class="&#10;    IndexTable&#10;    ">Changes</a></li><li><a href="&#10;    #Dependencies" class="&#10;    IndexTable&#10;    ">Dependencies</a></li><li><a href="&#10;    #Application Description" class="&#10;    IndexTable&#10;    ">Application Description</a></li></ul><a name="Changes"><h2>Changes</h2></a><ul><li>V3.00 : Initial revision</li></ul><a name="Dependencies"><h2>Dependencies</h2></a>
+<p>
+This sample depends on the following libraries :
+<ul><li><a href="../Libraries/MultiApp/multiapp.html">MultiApp</a><br/>
+This MultiApp sample library provides start/stop mechanism to handle several running ADL applications. <br/>&nbsp;</li></ul>
+</p>
+<a name="Application Description"><h2>Application Description</h2></a>
+<p>
+This application allows to retrieve Q2501 module GPS chip position data.
+</p>
+<p>
+As this application uses the <a href="&#10;../Libraries/MultiApp/multiapp.html&#10;">MultiApp</a> library, the following start/stop command has to be
+used to control the application execution.
+</p>
+<p>&nbsp;</p><a name="+GPSSTART">
+        &nbsp;
+    </a><span class="cmdtitle">AT+GPSSTART (GPS start/stop command)</span><table border="1" bgcolor="#F5F9FC"><tr><td width="350" class="title">Command</td><td width="350" class="title">Answers</td></tr><tr><td width="350"><b>AT+GPSSTART?</b></td><td width="350">+GPSSTART: 
+                        
+                                &lt;state&gt;
+                            <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+GPSSTART=?</b></td><td width="350">+GPSSTART: 
+                            
+                                    (0-1)
+                                <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+GPSSTART=
+                                &lt;state&gt;
+                                </b></td><td width="350">+CME ERROR: 3<br/>
+                            or<br/>
+                            OK
+                        </td></tr></table>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="100" class="title">Values range</td><td width="400" class="title">Description</td><td width="100" class="title">Default value</td></tr><tr><td width="100"><b>state</b></td><td width="100">0-1</td><td width="400">The current application running state. This parameter is stored in non-volatile memory.</td><td width="100">0</td></tr></table>
+<p>
+The init entry point sent to the <a href="&#10;../Libraries/MultiApp/multiapp.html&#10;">MultiApp</a> library is the <span class="code">gps_init()</span> function.
+The start/stop entry points linked to the <a href="&#10;#+GPSSTART">+GPSSTART</a> command are the <span class="code">gps_run()</span> and <span class="code">gps_stop()</span> functions.
+</p>
+
+<p>
+This application provides a command set to configure the GPS chip, and to retrieve GPS data.
+</p>
+<p>&nbsp;</p><a name="+GPSCFG">
+        &nbsp;
+    </a><span class="cmdtitle">AT+GPSCFG (GPS settings command)</span><table border="1" bgcolor="#F5F9FC"><tr><td width="350" class="title">Command</td><td width="350" class="title">Answers</td></tr><tr><td width="350"><b>AT+GPSCFG?</b></td><td width="350">+GPSCFG: 
+                        
+                                &lt;Autostart&gt;
+                            ,
+                                &lt;PollingTimer&gt;
+                            ,
+                                &lt;State&gt;
+                            <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+GPSCFG=?</b></td><td width="350">+GPSCFG: 
+                            
+                                    (0-1)
+                                ,
+                                    (0-255)
+                                <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+GPSCFG=
+                                &lt;Autostart&gt;
+                                ,
+                                &lt;PollingTimer&gt;
+                                </b></td><td width="350">+CME ERROR: 3<br/>
+                            or<br/>
+                            OK
+                        </td></tr></table>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="100" class="title">Values range</td><td width="400" class="title">Description</td><td width="100" class="title">Default value</td></tr><tr><td width="100"><b>Autostart</b></td><td width="100">0-1</td><td width="400">ADL GPS service autostart</td><td width="100">0</td></tr><tr><td width="100"><b>PollingTimer</b></td><td width="100">0-255</td><td width="400">ADL GPS service polling timer (in seconds)</td><td width="100">3</td></tr><tr><td width="100"><b>State</b></td><td width="100">0-4</td><td width="400">ADL GPS service state (see <b>adl_gps.h</b>)</td><td width="100">NA</td></tr></table>
+
+<p>&nbsp;</p><a name="+GPSGET">
+        &nbsp;
+    </a><span class="cmdtitle">AT+GPSGET (GPS data query command)</span><table border="1" bgcolor="#F5F9FC"><tr><td width="350" class="title">Command</td><td width="350" class="title">Answers</td></tr><tr><td width="350"><b>AT+GPSGET=?</b></td><td width="350">+GPSGET: 
+                            
+                                    (0-2)
+                                <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+GPSGET</b></td><td width="350"><i>Behaves as AT+GPSGET=0</i><br/></td></tr><tr><td width="350"><b>AT+GPSGET=
+                                &lt;mode&gt;
+                                </b></td><td width="350">+CME ERROR: 3<br/>
+                                or<br/>+GPSGET: &lt;lat&gt;,&lt;lat_ind&gt;,&lt;long&gt;,&lt;long_ind&gt;<br/>OK<br/>
+                                or<br/>+GPSGET: &lt;course&gt;,&lt;speed&gt;<br/>OK<br/>
+                                or<br/>+GPSGET: &lt;satnb&gt;<br/>OK<br/></td></tr></table>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="100" class="title">Values range</td><td width="400" class="title">Description</td><td width="100" class="title">Default value</td></tr><tr><td width="100"><b>mode</b></td><td width="100">0-2</td><td width="400">0 : Get Position <br/>
+    1 : Get Speed <br/>
+    2 : Get Satellite View</td><td width="100">mandatory</td></tr><tr><td width="100"><b>lat</b></td><td width="100">-</td><td width="400">latitude</td><td width="100">NA</td></tr><tr><td width="100"><b>lat_ind</b></td><td width="100">-</td><td width="400">latitude indicator</td><td width="100">NA</td></tr><tr><td width="100"><b>long</b></td><td width="100">-</td><td width="400">longitude</td><td width="100">NA</td></tr><tr><td width="100"><b>long_ind</b></td><td width="100">-</td><td width="400">longitude indicator</td><td width="100">NA</td></tr><tr><td width="100"><b>course</b></td><td width="100">-</td><td width="400">course (in degrees)</td><td width="100">NA</td></tr><tr><td width="100"><b>speed</b></td><td width="100">-</td><td width="400">speed (in km/h)</td><td width="100">NA</td></tr><tr><td width="100"><b>satnb</b></td><td width="100">-</td><td width="400">satellites number</td><td width="100">NA</td></tr></table>
+
+<p>
+If the <b>PollingTime</b> parameter of <a href="&#10;#+GPSCFG">+GPSCFG</a> command is greater than 0, on each
+polling interval, the following unsolicited result is displayed :
+</p>
+<ul class="code">
++GPSTIME: &lt;time&gt;,&lt;date&gt;
+</ul>
+<p>
+Where <b>time</b> and <b>date</b> parameters are read from the GPS chip.
+</p>
+
+<br/><p class="update">
+Updated : Mon Jun 13 08:58:42 CEST 2005
+</p></body>
+</html>

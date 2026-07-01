@@ -1,0 +1,4 @@
+@ pcre-doc
+sdesc: "Documentation for Perl-Compatible Regular Expressions"
+external-source: pcre
+category: Doc

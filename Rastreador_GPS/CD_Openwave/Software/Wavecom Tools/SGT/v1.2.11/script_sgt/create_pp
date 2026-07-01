@@ -1,0 +1,240 @@
+#!/bin/sh
+
+#-------------------------------------#
+#  SGT (Software Generation Toolkit)  #
+#-------------------------------------#
+#                                     #
+#      Make a preparsing analyse      #
+#         on the current file         #
+#                                     #
+#  GDE 03/07/2003 v2.2                #
+#       check \MAK subdirectory       #
+#                                     #
+#  GDE 22/04/2003 v2.1                #
+#       Update comments               #
+#                                     #
+#  GDE 26/08/2002 v2.0                #
+#       modify E2P managing           #
+#                                     #
+#  GDE 05/06/2002 v1.1                #
+#       update the call of            #
+#       make_e2p rules                #
+#                                     #
+#  GDE 13/05/2002 v1.0                #
+#       creation                      #
+#                                     #
+#-------------------------------------#
+# $1: specific option                 #
+#-------------------------------------#
+
+
+
+#-------------------------------------#
+# Script informations
+#-------------------------------------#
+export SCRIPT_SGT_VER=2.2
+export SCRIPT_SGT_DATE=03/07/2003
+export SCRIPT_SGT_USER=GDE
+export SCRIPT_SGT_NAME=create_pp
+export SCRIPT_SGT_USAGE="Make a preparsing analyze on a source file"
+#-------------------------------------#
+
+
+
+
+#---------------------
+# Create and go to output directory
+#---------------------
+if [ -d mak ]
+then
+	mkdir -p -m775 out
+	cd out
+else
+	export MSG_ERROR_SCRIPT=0
+	export CMD_SCRIPT=Error
+fi
+#---------------------
+
+
+
+
+#-------------------------------------#
+# Parameters section
+#-------------------------------------#
+#---------------------
+# Parameter 1 -> target file / specific option
+#---------------------
+if [ ! -z $1 ] && [ -z $CMD_SCRIPT ]
+then
+	if [ $1 = -v ]
+	then
+		export CMD_SCRIPT=Version
+	else
+		if [ $1 = -h ]
+		then
+			export CMD_SCRIPT=Help
+		else
+			if [ $1 = --help ]
+			then
+				export CMD_SCRIPT=Help
+			else
+				if [ $1 = -hm ]
+				then
+					export CMD_SCRIPT=More
+				else
+					if [ $1 = -u ]
+					then
+						export CMD_SCRIPT=Usage
+					fi
+				fi
+			fi
+		fi
+	fi
+fi
+
+
+#---------------------
+# Parameter 2 -> input file
+#---------------------
+if [ ! -z $2 ] && [ -z $CMD_SCRIPT ]
+then
+	if [ -f ../mak/$2.mak ]
+	then
+		export INPUT_MAK=$2
+	else
+		if [ -f $2 ]
+		then
+			export FILE_SRC=$2
+		else
+			export MSG_ERROR_SCRIPT=1
+			export CMD_SCRIPT=Error
+		fi
+	fi
+fi
+
+
+#-------------------------------------#
+# if no option is defined, display help
+#-------------------------------------#
+if [ $# -eq 0 ] && [ -z $CMD_SCRIPT ]
+then
+	export CMD_SCRIPT=Help
+fi
+
+
+#-------------------------------------#
+# Process section
+#-------------------------------------#
+#---------------------
+# Call SGT with GenE2P application
+#---------------------
+if [ -z $CMD_SCRIPT ] && [ ! -z $1 ] && [ ! -z $2 ]
+then
+	#---------------------
+	# Preprocess a default file according to E2P files list in ..\mak\$INPUT_MAK.mak
+	#---------------------
+	if [ $1 = -e2p ] && [ ! -z $INPUT_MAK ]
+	then
+		echo " "
+		echo "    $SCRIPT_SGT_USAGE"
+		echo " Preprocess a default file according to E2P files list in $INPUT_MAK.mak"
+		make -f ../mak/gen.mak TARGET=$INPUT_MAK make_pp
+		exit
+	fi
+
+	#---------------------
+	# Preprocess the current $FILE_SRC file
+	#---------------------
+	if [ $1 = -f ] && [ ! -z $FILE_SRC ]
+	then
+		echo " "
+		echo "    $SCRIPT_SGT_USAGE"
+		echo " Preprocess the current $FILE_SRC file"
+		make -f ../mak/gen.mak TARGET=misc USE_TARGET_FILE=OFF SRC_FILE_FOR_PP=$FILE_SRC MAKEFILE=makee2p.mak make_pp_process
+		exit
+	fi
+fi
+
+
+
+#-------------------------------------#
+# Help script section
+#-------------------------------------#
+#---------------------
+# Help script section
+#---------------------
+
+if [ -z $CMD_SCRIPT ]
+then
+	export CMD_SCRIPT=Version
+fi
+
+
+#---------------------
+# Usage
+#---------------------
+if [ $CMD_SCRIPT = Usage ]
+then
+	echo "  $SCRIPT_SGT_NAME	$SCRIPT_SGT_USAGE"
+	exit
+fi
+
+#---------------------
+# Version
+#---------------------
+echo " "
+echo "-------------------------------------"
+echo " '$SCRIPT_SGT_NAME' (release "$SCRIPT_SGT_VER") for SGT "$SGT_VER". Last update by "$SCRIPT_SGT_USER" on "$SCRIPT_SGT_DATE
+echo "  $SCRIPT_SGT_USAGE"
+if [ $CMD_SCRIPT = Version ]
+then
+	exit
+fi
+
+#---------------------
+# Simple help
+#---------------------
+if [ $CMD_SCRIPT = Help ]
+then
+	echo "-------------------------------------"
+	echo " $SCRIPT_SGT_NAME [-OPTION] [[INPUT_MAK] | [FILE_SRC]]"
+	echo " "
+	echo "  -e2p INPUT_MAK  Preprocess a default file used for E2P management"
+	echo "                  according to the E2P files list in INPUT_MAK.mak"
+	echo "  -f   FILE_SRC   Preprocess FILE_SRC source file"
+	echo " "
+	echo "  -h | --help  Display this help "
+	echo "  -hm          Display more help about SGT" $SGT_VER
+	echo "  -v           Display the version of the current script"
+fi
+
+#---------------------
+# More help
+#---------------------
+if [ $CMD_SCRIPT = More ]
+then
+	make -f ../mak/gen.mak help USE_TARGET_FILE=OFF
+fi
+
+
+
+#-------------------------------------#
+# Error messages section
+#-------------------------------------#
+if [ $CMD_SCRIPT = Error ]
+then
+	if [ $MSG_ERROR_SCRIPT = 0 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : The root path is not a valid SGT directory. Please check for the \MAK sub-directory"
+	fi
+	if [ $MSG_ERROR_SCRIPT = 1 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : $1 or ../mak/$1.mak doesn't exist !"
+	fi
+	echo " "
+	echo " Check your command line or see help section -> $SCRIPT_SGT_NAME -h"
+fi

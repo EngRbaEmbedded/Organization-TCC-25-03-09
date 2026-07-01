@@ -1,0 +1,49 @@
+#! /bin/bash
+
+# Wavecom Open-AT setup script
+
+# Info
+echo Wavecom Open-AT setup for $USER user...
+
+# Set vars
+Template='source $WMATHOME/TgtGen/WmGen/sgt.sh'
+TemplateSGT="# Load Wavecom SGT environment"
+TemplateARMCONF="# ARM compiler root directory"
+
+# Check .bashrc
+if [ -f ~/.bashrc ]
+then
+    # .bashrc already exist
+    if [ -z "$(grep "^$Template" ~/.bashrc 2> /dev/null)" ]
+    then
+        # Update .bashrc
+        echo $TemplateSGT > ~/.wmsetup.tmp
+        echo $Template >> ~/.wmsetup.tmp
+        echo "" >> ~/.wmsetup.tmp
+        mv ~/.bashrc ~/.wmsetup.tmp.bashrc 2> /dev/null
+        cat ~/.wmsetup.tmp ~/.wmsetup.tmp.bashrc > ~/.bashrc 2> /dev/null
+        rm ~/.wmsetup.tmp ~/.wmsetup.tmp.bashrc 2> /dev/null
+
+        # Info
+        echo "   -> ~/.bashrc updated..."
+        Updated=on
+    else
+        # Info
+        echo "   -> ~/.bashrc already updated for Wavecom Open-AT..."
+    fi
+else
+    # create new .bashrc
+    echo $TemplateSGT > ~/.bashrc
+    echo $Template >> ~/.bashrc
+    echo "" >> ~/.bashrc
+
+    # Info
+    echo "   -> ~/.bashrc created..."
+    Updated=on
+fi
+
+# Info
+if [ ! -z "$Updated" ]
+then
+    echo Please close and restart Cygwin.
+fi

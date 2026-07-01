@@ -1,0 +1,1302 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+
+<script language="JavaScript" type="text/javascript">
+<!--
+
+function MM_swapImgRestore() 
+{
+    var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+}
+
+function MM_preloadImages() 
+{
+    var d=document; 
+    if(d.images)
+    { 
+	if(!d.MM_p) d.MM_p=new Array();
+	var i,j=d.MM_p.length,a=MM_preloadImages.arguments; 
+	for(i=0; i<a.length; i++)
+	    if (a[i].indexOf("#")!=0)
+	    { 
+		d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];
+	    }
+    }
+}
+
+function MM_swapImage() 
+{
+    var i,j=0,x,a=MM_swapImage.arguments; 
+    document.MM_sr=new Array; 
+    for(i=0;i<(a.length-2);i+=3)
+	if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+}
+
+function MM_openBrWindow(theURL,winName,features) 
+{
+    window.open(theURL,winName,features);
+}
+
+function MM_findObj(n, d) 
+{
+    var p,i,x;  
+    if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) 
+    {
+	d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);
+    }
+    if(!(x=d[n])&&d.all) 
+	x=d.all[n]; 
+    for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+    for(i=0;!x&&d.layers&&i<d.layers.length;i++) 
+	x=MM_findObj(n,d.layers[i].document);
+    if(!x && d.getElementById) 
+	x=d.getElementById(n); 
+    return x;
+			
+}
+//-->
+</script>
+
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function MM_displayStatusMsg(msgStr) { //v1.0
+  status=msgStr;
+  document.MM_returnValue = true;
+}
+//-->
+</script>
+
+
+
+<link rel="alternate" type="application/rss+xml" title="RSS" href="http://www.best-microcontroller-projects.com/microcontroller.xml">
+
+   
+  
+  
+  
+  <title>PIC ICSP In Circuit Serial Programming</title>
+  <meta name="Description" content="How to use pic ICSP with example circuits using pic ICSP.">
+
+
+  
+  
+  <meta name="Keywords" content="pic icsp, icsp, pic micro, pic programmer, microcontroller">
+
+
+
+
+
+
+  
+  
+  <style type="text/css" media="all"> body, td { font:13px Verdana, Geneva, Arial, Helvetica, sans-serif; color:#000; margin: 0px; } </style>
+</head><body onload="MM_preloadImages('http://www.best-microcontroller-projects.com/imgs/index-over.gif', 'http://www.best-microcontroller-projects.com/imgs/free-e-zine-over.gif', 'http://www.best-microcontroller-projects.com/imgs/c-programming-tutorial-over.gif', 'http://www.best-microcontroller-projects.com/imgs/schematic-drawing-program-over.gif', 'http://www.best-microcontroller-projects.com/imgs/pic-microcontroller-over.gif', 'http://www.best-microcontroller-projects.com/imgs/pic-programming-over.gif', 'http://www.best-microcontroller-projects.com/imgs/pic-programmer-over.gif', 'http://www.best-microcontroller-projects.com/imgs/pic-compiler-over.gif', 'http://www.best-microcontroller-projects.com/imgs/pic-basic-over.gif', 'http://www.best-microcontroller-projects.com/imgs/pic-micro-over.gif', 'http://www.best-microcontroller-projects.com/imgs/pic-tutorial-over.gif', 'http://www.best-microcontroller-projects.com/imgs/pic-projects-over.gif', 'http://www.best-microcontroller-projects.com/imgs/microcontroller-store-over.gif', 'http://www.best-microcontroller-projects.com/imgs/my-secret-over.gif', 'http://www.best-microcontroller-projects.com/imgs/handheld-oscilloscope-over.gif', 'http://www.best-microcontroller-projects.com/imgs/pic-projects-web-over.gif', 'http://www.best-microcontroller-projects.com/imgs/microcontroller-blog-over.gif', 'http://www.best-microcontroller-projects.com/imgs/microcontroller-problem-solution-over.gif', 'http://www.best-microcontroller-projects.com/imgs/books-over.gif', 'http://www.best-microcontroller-projects.com/imgs/wish-list-now-over.gif', 'http://www.best-microcontroller-projects.com/imgs/contact-over.gif', 'http://www.best-microcontroller-projects.com/imgs/about-me-over.gif', 'http://www.best-microcontroller-projects.com/imgs/legal-over.gif', 'http://www.best-microcontroller-projects.com/imgs/search-over.gif', 'http://www.best-microcontroller-projects.com/imgs/free-over.gif', 'http://www.best-microcontroller-projects.com/imgs/article-over.gif', 'http://www.best-microcontroller-projects.com/imgs/pic-links-over.gif', 'http://www.best-microcontroller-projects.com/imgs/site-map-over.gif', 'http://www.best-microcontroller-projects.com/imgs/microcontroller-projects-showcase-over.gif', 'http://www.best-microcontroller-projects.com/imgs/microcontroller-reviews-over.gif', 'http://www.best-microcontroller-projects.com/imgs/microcontroller-video-over.gif', 'http://www.best-microcontroller-projects.com/imgs/privacy-policy-over.gif');">
+
+
+<table style="text-align: left; width: 843px; height: 611px;" border="0" cellpadding="0" cellspacing="0">
+
+
+  <tbody>
+
+
+    <tr>
+
+
+      <td style="height: 69px; width: 166px;" colspan="4" rowspan="1"><img style="width: 836px; height: 69px;" alt="Best Microcontroller Projects" src="pic-icsp_files/new-logo-836.gif"><br>
+
+                                                                           
+      </td>
+
+                                                                                                        
+    </tr>
+
+                                                                                                          
+    <tr>
+
+                                                                                                           
+      <td colspan="1" rowspan="3" style="vertical-align: top; text-align: left; height: 100px; background-color: rgb(204, 204, 204); width: 128px;"><img style="width: 130px; height: 431px;" alt="" src="pic-icsp_files/leftimage.jpg"><div id="Layer1" style="position: absolute; width: 130px; z-index: 1; visibility: visible; top: 120px; left: 2px; height: 0pt;">
+<p align="center"><br>
+</p><div style="text-align: center;"><table style="margin-left: auto; margin-right: auto;" width="90%" bgcolor="#ccffcc" border="1" bordercolor="#cccccc" cellpadding="3" cellspacing="0"><tbody><tr><td align="center"><a href="http://www.best-microcontroller-projects.com/microcontroller.xml" target="_new" onclick="alert('Sorry, please right-click on this button, and then copy the shortcut (the URL of this link). Paste that URL into your RSS reader. If this message is confusing, close this window and then please click on the &quot;What\'s an RSS feed?&quot; link just below the orange button.'); return false"><img src="pic-icsp_files/xml-rss.gif" alt="XML RSS" vspace="3" width="72" align="absmiddle" border="0" height="14"></a><br>
+<a href="http://www.best-microcontroller-projects.com/help/rss.html" target="_new"><img src="pic-icsp_files/whatsthis.gif" alt="What is this?" width="96" border="0" height="18"></a><br>
+<a href="http://add.my.yahoo.com/content?.intl=us&amp;url=http://www.best-microcontroller-projects.com/microcontroller.xml" target="yahoo_window"><img src="pic-icsp_files/addtomyyahoo2.gif" alt="Add to My Yahoo!" vspace="8" width="100" align="middle" border="0" height="14"></a><br>
+<a href="http://my.msn.com/addtomymsn.armx?id=rss&amp;ut=http://www.best-microcontroller-projects.com/microcontroller.xml&amp;ru=http://www.best-microcontroller-projects.com" target="msn_window" onclick="window.open('http://www.best-microcontroller-projects.com/cgi-bin/counter.pl?url=http%3A%2F%2Fmy.msn.com%2Faddtomymsn.armx%3Fid%3Drss%26amp%3But%3Dhttp%3A%2F%2Fwww.best-microcontroller-projects.com%2Fmicrocontroller.xml%26amp%3Bru%3Dhttp%3A%2F%2Fwww.best-microcontroller-projects.com&amp;referrer=http%3A%2F%2Fwww.best-microcontroller-projects.com%2Fpic-icsp.html'); return false;"><img src="pic-icsp_files/mymsn.gif" alt="Add to My MSN" width="78" border="0" height="17"></a><br>
+<a href="http://fusion.google.com/add?feedurl=http://www.best-microcontroller-projects.com/microcontroller.xml" target="google_window"><img src="pic-icsp_files/add.gif" alt="Add to Google" vspace="8" width="104" border="0" height="17"></a></td></tr></tbody></table></div><br><a href="http://www.best-microcontroller-projects.com/index.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('index','','http://www.best-microcontroller-projects.com/imgs/index-over.gif',1)"><img name="index" src="pic-icsp_files/index.gif" alt="Home" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/free-e-zine.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image0','','http://www.best-microcontroller-projects.com/imgs/free-e-zine-over.gif',1)"><img name="Image0" src="pic-icsp_files/free-e-zine.gif" alt="LCD-KEYS OnePort" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/c-programming-tutorial.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image1','','http://www.best-microcontroller-projects.com/imgs/c-programming-tutorial-over.gif',1)"><img name="Image1" src="pic-icsp_files/c-programming-tutorial.gif" alt="C Course" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/schematic-drawing-program.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image2','','http://www.best-microcontroller-projects.com/imgs/schematic-drawing-program-over.gif',1)"><img name="Image2" src="pic-icsp_files/schematic-drawing-program.gif" alt="Schematic Tool" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/pic-microcontroller.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image3','','http://www.best-microcontroller-projects.com/imgs/pic-microcontroller-over.gif',1)"><img name="Image3" src="pic-icsp_files/pic-microcontroller.gif" alt="PIC Introduction" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/pic-programming.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image4','','http://www.best-microcontroller-projects.com/imgs/pic-programming-over.gif',1)"><img name="Image4" src="pic-icsp_files/pic-programming.gif" alt="PIC Programming" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/pic-programmer.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image5','','http://www.best-microcontroller-projects.com/imgs/pic-programmer-over.gif',1)"><img name="Image5" src="pic-icsp_files/pic-programmer.gif" alt="PIC Programmers" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/pic-compiler.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image6','','http://www.best-microcontroller-projects.com/imgs/pic-compiler-over.gif',1)"><img name="Image6" src="pic-icsp_files/pic-compiler.gif" alt="PIC Compilers" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/pic-basic.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image7','','http://www.best-microcontroller-projects.com/imgs/pic-basic-over.gif',1)"><img name="Image7" src="pic-icsp_files/pic-basic.gif" alt="PIC BASIC" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/pic-micro.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image8','','http://www.best-microcontroller-projects.com/imgs/pic-micro-over.gif',1)"><img name="Image8" src="pic-icsp_files/pic-micro.gif" alt="Tips &amp; Techniques" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/pic-tutorial.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image9','','http://www.best-microcontroller-projects.com/imgs/pic-tutorial-over.gif',1)"><img name="Image9" src="pic-icsp_files/pic-tutorial.gif" alt="PIC Tutorials" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/pic-projects.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image10','','http://www.best-microcontroller-projects.com/imgs/pic-projects-over.gif',1)"><img name="Image10" src="pic-icsp_files/pic-projects.gif" alt="PIC Projects" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/microcontroller-store.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image11','','http://www.best-microcontroller-projects.com/imgs/microcontroller-store-over.gif',1)"><img name="Image11" src="pic-icsp_files/microcontroller-store.gif" alt="Store" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/my-secret.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image12','','http://www.best-microcontroller-projects.com/imgs/my-secret-over.gif',1)"><img name="Image12" src="pic-icsp_files/my-secret.gif" alt="My SECRET" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/handheld-oscilloscope.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image13','','http://www.best-microcontroller-projects.com/imgs/handheld-oscilloscope-over.gif',1)"><img name="Image13" src="pic-icsp_files/handheld-oscilloscope.gif" alt="Oscilloscopes" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/pic-projects-web.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image14','','http://www.best-microcontroller-projects.com/imgs/pic-projects-web-over.gif',1)"><img name="Image14" src="pic-icsp_files/pic-projects-web.gif" alt="Web Directory" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/microcontroller-blog.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image15','','http://www.best-microcontroller-projects.com/imgs/microcontroller-blog-over.gif',1)"><img name="Image15" src="pic-icsp_files/microcontroller-blog.gif" alt="MicroBlog" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/microcontroller-problem-solution.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image16','','http://www.best-microcontroller-projects.com/imgs/microcontroller-problem-solution-over.gif',1)"><img name="Image16" src="pic-icsp_files/microcontroller-problem-solution.gif" alt="Problem?-Solution" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/books.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image17','','http://www.best-microcontroller-projects.com/imgs/books-over.gif',1)"><img name="Image17" src="pic-icsp_files/books.gif" alt="Books" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/wish-list-now.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image18','','http://www.best-microcontroller-projects.com/imgs/wish-list-now-over.gif',1)"><img name="Image18" src="pic-icsp_files/wish-list-now.gif" alt="Wish List" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/contact.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image19','','http://www.best-microcontroller-projects.com/imgs/contact-over.gif',1)"><img name="Image19" src="pic-icsp_files/contact.gif" alt="Contact Me" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/about-me.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image20','','http://www.best-microcontroller-projects.com/imgs/about-me-over.gif',1)"><img name="Image20" src="pic-icsp_files/about-me.gif" alt="About Me" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/legal.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image21','','http://www.best-microcontroller-projects.com/imgs/legal-over.gif',1)"><img name="Image21" src="pic-icsp_files/legal.gif" alt="Terms of Use" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/search.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image22','','http://www.best-microcontroller-projects.com/imgs/search-over.gif',1)"><img name="Image22" src="pic-icsp_files/search.gif" alt="Search This Site" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/free.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image23','','http://www.best-microcontroller-projects.com/imgs/free-over.gif',1)"><img name="Image23" src="pic-icsp_files/free.gif" alt="Freebies" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/article.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image24','','http://www.best-microcontroller-projects.com/imgs/article-over.gif',1)"><img name="Image24" src="pic-icsp_files/article.gif" alt="Articles" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/pic-links.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image25','','http://www.best-microcontroller-projects.com/imgs/pic-links-over.gif',1)"><img name="Image25" src="pic-icsp_files/pic-links.gif" alt="Resource Links" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/site-map.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image26','','http://www.best-microcontroller-projects.com/imgs/site-map-over.gif',1)"><img name="Image26" src="pic-icsp_files/site-map.gif" alt="Site Map" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/microcontroller-projects-showcase.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image27','','http://www.best-microcontroller-projects.com/imgs/microcontroller-projects-showcase-over.gif',1)"><img name="Image27" src="pic-icsp_files/microcontroller-projects-showcase.gif" alt="Your Projects" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/microcontroller-reviews.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image28','','http://www.best-microcontroller-projects.com/imgs/microcontroller-reviews-over.gif',1)"><img name="Image28" src="pic-icsp_files/microcontroller-reviews.gif" alt="Rant/Rave" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/microcontroller-video.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image29','','http://www.best-microcontroller-projects.com/imgs/microcontroller-video-over.gif',1)"><img name="Image29" src="pic-icsp_files/microcontroller-video.gif" alt="Video du Jour" border="0"></a><br>
+<a href="http://www.best-microcontroller-projects.com/privacy-policy.html" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('Image30','','http://www.best-microcontroller-projects.com/imgs/privacy-policy-over.gif',1)"><img name="Image30" src="pic-icsp_files/privacy-policy.gif" alt="Privacy Policy" border="0"></a><br>
+<br>
+<!-- kontera off --><span name="KonaFilter">
+<p></p>
+<div style="text-align: center;"><small>I use
+and</small><br>
+<small>recommend Firefox</small><br>
+<small>for the best internet</small><br>
+<small>browsing experience.
+Click below for your</small><br>
+<small><b>free</b> copy today:</small><br>
+</div>
+<small><br>
+</small>
+<div style="text-align: center;"><small>CLICK
+THE IMAGE:<br>
+<br>
+</small>
+<script type="text/javascript"><!--
+google_ad_client = "pub-9104060237506308";
+google_ad_width = 110;
+google_ad_height = 32;
+google_ad_format = "110x32_as_rimg";
+google_cpa_choice = "CAAQ_-KZzgEaCNKvtTs-3aglKOP143QwAA";
+google_ad_channel = "9987096976";
+//-->
+      </script>
+<script type="text/javascript" src="pic-icsp_files/show_ads.js">
+      </script><iframe name="google_ads_frame" src="pic-icsp_files/ads.htm" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" width="110" frameborder="0" height="32"></iframe></div>
+<br>
+<div style="text-align: center;"><small>Note:
+I find it faster</small><br>
+<small>and easier to use and</small><br>
+<small>it has <span style="font-weight: bold;">great</span>
+plugins. &nbsp;<br>
+<br>
+</small><small>It even <span style="font-weight: bold;">imports</span>
+all your
+current <br>
+browser settings!</small></div>
+<small><br>
+</small>
+<div style="text-align: center;"><small>There's
+no risk as your existing browser is not affected in any way - you can <span style="font-weight: bold;">just choose</span> which
+one to use.</small><br>
+</div>
+<small><br>
+</small>
+<!-- kontera on --></span>
+</div>
+
+</td>
+
+                                                                    
+      <td colspan="1" rowspan="3" style="background-color: rgb(255, 255, 255); width: 40px;"></td>
+
+                                                  
+      <td style="vertical-align: top; height: 20px; width: 500px;"><!-- SiteSearch Google -->
+<form method="get" action="http://www.best-microcontroller-projects.com/google-search-res.html" target="_top">
+<table bgcolor="#ffffff" border="0">
+<tbody><tr><td valign="top" align="left" height="32" nowrap="nowrap">
+<a href="http://www.google.com/">
+<img src="pic-icsp_files/Logo_25wht.gif" alt="Google" align="middle" border="0"></a>
+<br>
+<input name="domains" value="www.best-microcontroller-projects.com" type="hidden">
+<label for="sbi" style="display: none;">Enter your search terms</label>
+<input name="q" size="20" maxlength="255" value="" id="sbi" type="text">
+<label for="sbb" style="display: none;">Submit search form</label>
+<input name="sa" value="Search" id="sbb" type="submit">
+</td></tr>
+<tr>
+<td nowrap="nowrap">
+<table>
+<tbody><tr>
+<td>
+<input name="sitesearch" value="" id="ss0" type="radio">
+<label for="ss0" title="Search the Web"><font size="-1" color="#000000">Web</font></label></td>
+<td>
+<input name="sitesearch" value="www.best-microcontroller-projects.com" checked="checked" id="ss1" type="radio">
+<label for="ss1" title="Search www.best-microcontroller-projects.com"><font size="-1" color="#000000">www.best-microcontroller-projects.com</font></label></td>
+</tr>
+</tbody></table>
+<input name="client" value="pub-9104060237506308" type="hidden">
+<input name="forid" value="1" type="hidden">
+<input name="channel" value="7533763483" type="hidden">
+<input name="ie" value="ISO-8859-1" type="hidden">
+<input name="oe" value="ISO-8859-1" type="hidden">
+<input name="safe" value="active" type="hidden">
+<input name="cof" value="GALT:#008000;GL:1;DIV:#336699;VLC:663399;AH:center;BGC:FFFFFF;LBGC:336699;ALC:0000FF;LC:0000FF;T:000000;GFNT:0000FF;GIMP:0000FF;FORID:11" type="hidden">
+<input name="hl" value="en" type="hidden">
+</td></tr></tbody></table>
+</form>
+<!-- SiteSearch Google -->
+<!-- Sitesell holiday special -->
+<br>
+
+                             
+      </td>
+
+                                                                                                        
+      <td colspan="1" style="vertical-align: top; width: 166px;" rowspan="4"><table style="text-align: left; width: 159px;" border="0" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td>Find Out How This <br>
+Site Works</td>
+    </tr>
+    <tr align="center">
+      <td style="text-align: left;"><small style="font-weight: bold;">Like any engineering problem with
+the right tools <span style="text-decoration: underline;">it's
+Easy</span>.</small><br>
+      </td>
+    </tr>
+    <tr>
+      <td><a href="http://www.best-microcontroller-projects.com/my-secret.html">CLICK
+HERE</a>&nbsp;
+      </td>
+    </tr>
+  </tbody>
+</table>
+<br>
+<table style="text-align: left; width: 159px;" border="0" cellpadding="2" cellspacing="2">
+  <tbody>
+    <tr>
+      <td valign="undefined" align="undefined"><!-- social bookmarking -->
+      <div style="border: 1px solid blue; background-color: rgb(221, 222, 250); width: 140px;"><b><small>Social
+Bookmarking</small></b></div>
+      <table style="text-align: left; margin-left: 10px; margin-right: auto; width: 118px; height: 232px;" border="0" cellpadding="2" cellspacing="2">
+        <tbody>
+          <tr>
+            <td>
+            <div style="border: 1px solid blue; padding: 3px; background-color: rgb(221, 222, 250);">
+            <script language="JavaScript" type="text/javascript">var addtoMethod=1;
+var addtoLayout=4;
+var AddURL = document.location.href;
+var AddTitle = escape(document.title); </script>
+            <script language="JavaScript" src="pic-icsp_files/addto.js" type="text/javascript"></script>
+            <div class="addToContent">
+            <div class="addToV"> <span title="Learn about Social Bookmarking" class="addToAbout" onclick="addto(0)">Click &amp; Add:</span><br>
+            <span class="addtos" title="Add this page to Blink" onclick="addto(1)"><img src="pic-icsp_files/addto_blink.gif" alt="add to Blink" width="16" height="16">Blink</span><br>
+            <span class="addtos" title="Add this page to Delicious" onclick="addto(2)"><img src="pic-icsp_files/addto_delicious.gif" alt="add to Del.icio.us" width="16" height="16">Del.icio.us</span><br>
+            <span class="addtos" title="Add this page to Digg" onclick="addto(3)"><img src="pic-icsp_files/addto_digg.gif" alt="add to Digg" width="16" height="16">Digg</span><br>
+            <span class="addtos" title="Add this page to Furl" onclick="addto(4)"><img src="pic-icsp_files/addto_furl.gif" alt="add to Furl" width="16" height="16">Furl</span><br>
+            <span class="addtos" title="Add this page to Google" onclick="addto(5)"><img src="pic-icsp_files/addto_google.gif" alt="add to Google" width="16" height="16">Google</span><br>
+            <span class="addtos" title="Add this page to Simpy" onclick="addto(6)"><img src="pic-icsp_files/addto_simpy.gif" alt="add to Simpy" width="16" height="16">Simpy</span><br>
+            <span class="addtos" title="Add this page to Spurl" onclick="addto(8)"><img src="pic-icsp_files/addto_spurl.gif" alt="add to Spurl" width="16" height="16">Spurl</span><br>
+            <a style="text-decoration: none; font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 9px; font-weight: normal; color: rgb(0, 0, 0);" title="add this page to Technorati" href="javascript:void(document.location='http://technorati.com/faves?add='+escape(document.location))"><img src="pic-icsp_files/technorati.gif" alt="Bookmark at Technorati" width="16" height="16">Technorati</a><br>
+            <span class="addtos" title="Add this page to Yahoo! MyWeb" onclick="addto(7)"><img src="pic-icsp_files/addto_yahoo.gif" alt="add to Yahoo" width="16" height="16">Y! MyWeb</span> </div>
+            </div>
+            </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+<!-- Social bookmarking end --><!-- INSERT SB HERE -->
+      </td>
+    </tr>
+  </tbody>
+</table>
+<!-- SB table end --------------------------------------------- -->
+
+Find out <b>Why</b> social bookmarking is<br>
+<b><u>Useful For You</u></b>.<br>
+<br>
+<center>
+<form>
+<input value="Click Here..." onclick="window.open('http://www.best-microcontroller-projects.com/what-is-social-bookmarking.html','mywindow','width=500,height=300,left=100,top=100,screenX=100,screenY=100')" type="button">
+</form>
+</center>
+
+<div style="text-align: center; background-color: rgb(0, 0, 255); color: rgb(255, 255, 255); height: 20px; width: 160px;"><small><span style="text-decoration: underline; font-weight: bold;">Readers
+comments<br>
+</span></small></div>
+<!-- Testimonial -->
+<div style="border-style: none; border-width: medium; width: 160px; float: left; text-align: center;">
+<table style="text-align: left; margin-left: auto; margin-right: auto; width: 160px; height: 93px;" border="0" cellpadding="2" cellspacing="2">
+  <tbody>
+    <tr>
+      <td style="background-color: rgb(204, 255, 255);">
+      <div style="text-align: center; background-color: rgb(204, 255, 255);"><br>
+<!-- kontera off --><span name="KonaFilter"><i><small>"I&nbsp;wanted
+to thank <br>
+you so so so much <br>
+for all the information <br>
+you have provided in <br>
+your site it's<br>
+      </small></i><small><br>
+      <small><b>SUPERB</b> and <b>FANTASTIC</b>.</small>"</small><small><br>
+      <br>
+- Ranish Pottath</small><!-- kontera on --></span></div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<br>
+<table style="width: 159px; height: 77px; text-align: left; margin-left: auto; margin-right: auto;" border="0" cellpadding="2" cellspacing="2">
+  <tbody>
+    <tr>
+      <td style="background-color: rgb(204, 255, 255);">
+      <div style="text-align: center;"><br>
+<!-- kontera off --><span name="KonaFilter"><small><i>
+"This site really is <br>
+the best and my favorite.<br>
+I find here many useful<br>
+projects and tips."<br>
+      </i><br>
+- <b>Milan</b><br>
+      <br>
+bursach&lt;at&gt;gmail.com<!-- kontera on --></small></span>
+      </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<br>
+<table style="text-align: left; width: 159px;" border="0" cellpadding="2" cellspacing="2">
+  <tbody>
+    <tr>
+      <td valign="undefined" align="undefined"><!-- INSERT SB HERE --><!-- social bookmarking -->
+      <div style="border: 1px solid blue; background-color: rgb(221, 222, 250); width: 140px;"><b><small>Learn
+PIC C Now</small></b></div>
+      <table style="text-align: left; margin-left: 10px; margin-right: auto; width: 118px; height: 232px;" border="0" cellpadding="2" cellspacing="2">
+        <tbody>
+          <tr>
+            <td>
+            <div style="border: 1px solid blue; padding: 3px; background-color: rgb(221, 222, 250);">
+            <script language="JavaScript" type="text/javascript">var addtoMethod=1;
+var addtoLayout=4;
+var AddURL = document.location.href;
+var AddTitle = escape(document.title); </script>
+            <script language="JavaScript" src="pic-icsp_files/addto.js" type="text/javascript"></script>
+            <div class="addToContent">
+            <div class="addToV"> <span title="Learn about Social Bookmarking" class="addToAbout" onclick="addto(0)"></span>Wondering
+how to program your next project using C and need a <span style="font-weight: bold;">great start</span>?<br>
+            <br>
+            <div style="text-align: center;"><a set="yes" href="http://www.best-microcontroller-projects.com/c-programming-tutorial.html">"First
+Module Free:" CLICK
+HERE</a></div>
+            </div>
+            </div>
+            </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+<!-- Social bookmarking end --></td>
+    </tr>
+  </tbody>
+</table>
+<table style="width: 159px; height: 77px; text-align: left; margin-left: auto; margin-right: auto;" border="0" cellpadding="2" cellspacing="2">
+  <tbody>
+    <tr>
+      <td style="background-color: rgb(204, 255, 255);">
+      <div style="text-align: center;"> <br>
+<!-- kontera off --><span name="KonaFilter"><small>
+      <i>"Awesome
+site,<br>
+very, very easy and nice<br>
+to navigate!"</i><br>
+      <br>
+- <b>Matt</b><br>
+matt_tr&lt;at&gt;<br>
+wolf359.cjb.net </small><!-- kontera on --></span></div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<br>
+<font size="2"><span style="font-style: italic;"></span></font><small><span style="font-weight: bold;"></span></small>
+<table style="width: 159px; height: 77px; text-align: left; margin-left: auto; margin-right: auto;" border="0" cellpadding="2" cellspacing="2">
+  <tbody>
+    <tr>
+      <td style="background-color: rgb(204, 255, 255);">
+      <div style="text-align: center;"><!-- kontera off --><span name="KonaFilter"><small><br>
+      <i>"I am a newbie to PIC <br>
+and I wanted to say<br>
+&nbsp;how great your<br>
+site has been for me."</i><br>
+      <br>
+- <b>Dave</b><br>
+      <br>
+de_scott&lt;at&gt;bellsouth.net<!-- kontera on --></small></span></div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<br>
+<table style="text-align: left; width: 159px; height: 262px;" border="0" cellpadding="2" cellspacing="2">
+  <tbody>
+    <tr>
+      <td valign="undefined" align="undefined"><!-- INSERT SB HERE --><!-- social bookmarking -->
+      <div style="border: 1px solid blue; background-color: rgb(221, 222, 250); width: 140px;"><b><small>Learn&nbsp;Microcontrollers</small></b></div>
+      <table style="text-align: left; margin-left: 10px; margin-right: auto; width: 130px; height: 211px;" border="0" cellpadding="2" cellspacing="2">
+        <tbody>
+          <tr>
+            <td>
+            <div style="border: 1px solid blue; padding: 3px; background-color: rgb(221, 222, 250);">
+            <script language="JavaScript" type="text/javascript">var addtoMethod=1;
+var addtoLayout=4;
+var AddURL = document.location.href;
+var AddTitle = escape(document.title); </script>
+            <script language="JavaScript" src="pic-icsp_files/addto.js" type="text/javascript"></script>
+            <div class="addToContent">
+            <div class="addToV"> <span title="Learn about Social Bookmarking" class="addToAbout" onclick="addto(0)"></span><small><big>"Interested
+in <br>
+Microcontrollers?"</big><br>
+            </small> <br>
+Sign up for The<br>
+Free 7 day guide:<br>
+            <br>
+            <span style="font-weight: bold;"></span><a target="_blank" href="http://www.best-microcontroller-projects.com/begin-guide-sign-up.html">FREE
+GUIDE : CLICK HERE</a></div>
+            </div>
+            </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+<!-- Social bookmarking end --></td>
+    </tr>
+  </tbody>
+</table>
+<br>
+<table style="width: 159px; height: 77px; text-align: left; margin-left: auto; margin-right: auto;" border="0" cellpadding="2" cellspacing="2">
+  <tbody>
+    <tr>
+      <td style="background-color: rgb(204, 255, 255);">
+      <div style="text-align: center;"><i><!-- kontera off --><span name="KonaFilter"><small>"Your site is a great <br>
+and perfect work.<br>
+congratulations."</small></span></i><small><br>
+      <br>
+- <b>Suresh</b><br>
+      <br>
+integratredinfosys&lt;at&gt;<br>
+yahoo.com<!-- kontera on --></small></div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<br>
+<table style="width: 159px; height: 77px; text-align: left; margin-left: auto; margin-right: auto;" border="0" cellpadding="2" cellspacing="2">
+  <tbody>
+    <tr>
+      <td style="background-color: rgb(204, 255, 255);">
+      <div style="text-align: center;"><!-- kontera off --><span name="KonaFilter"><small><i>"I
+couldn't find the correct<br>
+words to define <br>
+yourweb site. <br>
+      <br>
+Very useful, uncovered,<br>
+honest and clear.<br>
+      <br>
+Thanks so much for <br>
+your time and works. <br>
+Regards."</i><br>
+      <br>
+- <b>Anon</b> </small><!-- Kontera on--></span></div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<br>
+<br>
+</div>
+<br>
+<br>
+<!-- Testimonial -->
+<br>
+<!-- margin left -->
+
+</td>
+
+                                     
+    </tr>
+
+                                                                                                          
+    <tr>
+
+                                                                                                           
+      <td style="vertical-align: top; width: 500px;">                                                              
+            
+      
+      <h2 align="left">Details of pic ICSP and how
+to use it for pic microcontrollers.</h2>
+
+
+      
+
+
+      
+      
+      <div style="margin-left: 80px;"><span style="background-color: blue; color: white;"><span style="font-weight: bold;"><br>
+PIC ICSP - I</span>n <span style="font-weight: bold;">C</span>ircuit <span style="font-weight: bold;">S</span>erial <span style="font-weight: bold;">P</span>rogramming <br>
+for programming <br>
+
+PIC Micros...<br>
+
+      </span></div>
+
+
+
+      <br>
+
+
+
+      
+      
+      <div style="text-align: center;"><script type="text/javascript"><!--
+google_ad_client = "pub-9104060237506308";
+/* 336x280, created 2/11/08 */
+google_ad_slot = "2035773710";
+google_ad_width = 336;
+google_ad_height = 280;
+//-->
+</script>
+<script type="text/javascript" src="pic-icsp_files/show_ads.js">
+</script><iframe name="google_ads_frame" src="pic-icsp_files/ads_002.htm" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" width="336" frameborder="0" height="280"></iframe>
+<p>
+<script type="text/javascript"><!--
+google_ad_client = "pub-9104060237506308";
+/* 468x15 invert, created 2/11/08 */
+google_ad_slot = "9542352186";
+google_ad_width = 468;
+google_ad_height = 15;
+//-->
+</script>
+<script type="text/javascript" src="pic-icsp_files/show_ads.js">
+</script><iframe name="google_ads_frame" src="pic-icsp_files/ads_003.htm" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" width="468" frameborder="0" height="15"></iframe>
+</p><p>
+<script type="text/javascript"><!--
+google_ad_client = "pub-9104060237506308";
+/* 468x15, created 2/11/08 */
+google_ad_slot = "0645597054";
+google_ad_width = 468;
+google_ad_height = 15;
+//-->
+</script>
+<script type="text/javascript" src="pic-icsp_files/show_ads.js">
+</script><iframe name="google_ads_frame" src="pic-icsp_files/ads_004.htm" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" width="468" frameborder="0" height="15"></iframe>
+
+</p></div>
+
+      <br>
+
+
+            ICSP gives you a convenient
+way of programming PIC Micros without removing the chip from the
+development or production board.
+            
+      
+      <p align="left">All you need is a <a id="KonaLink0" target="_top" class="kLink" style="text-decoration: underline ! important; position: static;" href="#"><font style="color: blue ! important; font-family: Verdana,Geneva,Arial,Helvetica,sans-serif; font-weight: 400; font-size: 13px; position: static;" color="blue"><span class="kLink" style="color: blue ! important; font-family: Verdana,Geneva,Arial,Helvetica,sans-serif; font-weight: 400; font-size: 13px; position: static;">programmer</span></font></a>
+that provides the ICSP connector (usually a six or four pin molex
+connector).</p>
+
+
+            
+      
+      <p><a href="http://www.best-microcontroller-projects.com/pic-programming.html">Click
+here</a>
+for more details on how to setup your ICSP <a id="KonaLink1" target="_top" class="kLink" style="text-decoration: underline ! important; position: static;" href="#"><font style="color: blue ! important; font-family: Verdana,Geneva,Arial,Helvetica,sans-serif; font-weight: 400; font-size: 13px; position: static;" color="blue"><span class="kLink" style="color: blue ! important; font-family: Verdana,Geneva,Arial,Helvetica,sans-serif; font-weight: 400; font-size: 13px; position: static;">system</span></font></a>.</p>
+
+
+            <a href="http://www.best-microcontroller-projects.com/pic-programmer-circuit.html">Click
+here</a> for a PIC ICSP programmer project&nbsp;schematic.<br clear="all">
+
+
+            <i>Note: Programmers that are labelled Serial or
+Parallel both send <a id="KonaLink2" target="_top" class="kLink" style="text-decoration: underline ! important; position: static;" href="#"><font style="color: blue ! important; font-family: Verdana,Geneva,Arial,Helvetica,sans-serif; font-weight: 400; font-size: 13px; position: static;" color="blue"><span class="kLink" style="color: blue ! important; font-family: Verdana,Geneva,Arial,Helvetica,sans-serif; font-weight: 400; font-size: 13px; position: static;">serial </span><span class="kLink" style="color: blue ! important; font-family: Verdana,Geneva,Arial,Helvetica,sans-serif; font-weight: 400; font-size: 13px; position: static;">data</span></font></a> to the PIC microcontroller through the
+PIC ICSP circuit. The 'Serial' or 'Parallel' description refers only to
+the interface used from the <a id="KonaLink3" target="_top" class="kLink" style="text-decoration: underline ! important; position: static;" href="#"><font style="color: blue ! important; font-family: Verdana,Geneva,Arial,Helvetica,sans-serif; font-weight: 400; font-size: 13px; position: static;" color="blue"><span class="kLink" style="border-bottom: 1px solid blue; color: blue ! important; font-family: Verdana,Geneva,Arial,Helvetica,sans-serif; font-weight: 400; font-size: 13px; position: static; background-color: transparent;">PC</span></font></a> to the PIC ICSP circuit.</i> <br>
+
+
+            <br>
+
+
+Here is the ICSP circuit I use :<br>
+
+
+            <br>
+
+
+            <img style="width: 489px; height: 519px;" alt="pic icsp connection" src="pic-icsp_files/example_icsp_connection.png"><br>
+
+
+            <br>
+
+
+            <br>
+
+
+            
+      
+      <div style="text-align: center;"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><a href="http://www.best-microcontroller-projects.com/schematic-drawing-program.html">Learn
+about the tool used for creating this diagram</a></font><br>
+
+
+            <font size="2" face="Verdana, Arial, Helvetica, sans-serif"> </font></div>
+
+
+            <br>
+
+
+            
+      
+      <h3>PIC ICSP Signals</h3>
+
+
+            
+      
+      <p align="left">ICSP provides 6 connections
+from the pic ICSP programmer to your board as follows :</p>
+
+
+            
+      
+      <p align="left">
+            
+      
+      <table width="100%" border="0" cellpadding="1" cellspacing="3">
+
+
+              <tbody>
+
+
+                <tr>
+
+
+                  <td>VPP (or MCLRn) </td>
+
+
+                  <td>Programming voltage (usually 13V).</td>
+
+
+                </tr>
+
+
+                <tr>
+
+
+                  <td>Vcc </td>
+
+
+                  <td>Power (usually 5V). </td>
+
+
+                </tr>
+
+
+                <tr>
+
+
+                  <td>GND </td>
+
+
+                  <td>Ground (zero volts). </td>
+
+
+                </tr>
+
+
+                <tr>
+
+
+                  <td>PGD - Data </td>
+
+
+                  <td>usual port and connection RB7. </td>
+
+
+                </tr>
+
+
+                <tr>
+
+
+                  <td>PGC - Clock </td>
+
+
+                  <td>usual port and connection RB6. </td>
+
+
+                </tr>
+
+
+                <tr>
+
+
+                  <td>PGM - LVP enable </td>
+
+
+                  <td>usual port and connection RB3/RB4.</td>
+
+
+                </tr>
+
+
+              
+        
+        </tbody>
+            
+      
+      </table>
+
+
+            </p>
+
+
+            
+      
+      <p align="left">Note: With the connections
+made in this order on the connector it will
+not matter if the connector is placed the wrong way round as GND and
+VCC are then applied to clock and data. If VCC and GND had been at
+opposite ends of the connector then there would be a problem.</p>
+
+
+            
+      
+      <h4>VPP Signal (Signal a programming action)</h4>
+
+
+            
+      
+      <p align="left">Vpp connects to the reset
+input of the pic microcontroller labelled
+MCLR. During programming or verify this signal is raised to the
+programming voltage (13.5V) - or VCC+3.5V. This signals to the
+microcontroller that programming/verification is about to start and for
+older parts, supplies current.</p>
+
+
+            
+      
+      <p align="left">Note: Older pic micros used
+this line to directly power the programming
+circuit that updates the <a id="KonaLink4" target="_top" class="kLink" style="text-decoration: underline ! important; position: static;" href="#"><font style="color: blue ! important; font-family: Verdana,Geneva,Arial,Helvetica,sans-serif; font-weight: 400; font-size: 13px; position: static;" color="blue"><span class="kLink" style="color: blue ! important; font-family: Verdana,Geneva,Arial,Helvetica,sans-serif; font-weight: 400; font-size: 13px; position: static;">Flash </span><span class="kLink" style="color: blue ! important; font-family: Verdana,Geneva,Arial,Helvetica,sans-serif; font-weight: 400; font-size: 13px; position: static;">memory</span></font></a>. So this connection had to supply
+some current. With the newer parts that allow LVP (Low Volt
+programming) the programming voltage is generated internally so the Vpp
+signal from the pic ICSP is only used as an indicator i.e. it doesn't
+have to supply current.</p>
+
+
+            
+      
+      <h4>VDD/VCC Signal (Power)</h4>
+
+
+            
+      
+      <p align="left">This connection may supply
+power to your board - usually using a 5V
+regulator (probably a 7805). This is ok for some use as you can develop
+a prototype board without needing any other power supply (just a power
+brick that plugs into the <a id="KonaLink5" target="_top" class="kLink" style="text-decoration: underline ! important; position: static;" href="#"><font style="color: blue ! important; font-family: Verdana,Geneva,Arial,Helvetica,sans-serif; font-weight: 400; font-size: 13px; position: static;" color="blue"><span class="kLink" style="color: blue ! important; font-family: Verdana,Geneva,Arial,Helvetica,sans-serif; font-weight: 400; font-size: 13px; position: static;">pic </span><span class="kLink" style="color: blue ! important; font-family: Verdana,Geneva,Arial,Helvetica,sans-serif; font-weight: 400; font-size: 13px; position: static;">programmer</span></font></a> circuit).</p>
+
+
+            
+      
+      <p align="left">The only problem with it is
+that the programmer circuit is not designed
+for your circuit (does it have a <a id="KonaLink6" target="_top" class="kLink" style="text-decoration: underline ! important; position: static;" href="#"><font style="color: blue ! important; font-family: Verdana,Geneva,Arial,Helvetica,sans-serif; font-weight: 400; font-size: 13px; position: static;" color="blue"><span class="kLink" style="color: blue ! important; font-family: Verdana,Geneva,Arial,Helvetica,sans-serif; font-weight: 400; font-size: 13px; position: static;">heatsink</span></font></a>) and it can also introduce
+noise to your circuit. If the programmer uses a 78L05 then you will
+only get 100mA maximum current output.</p>
+
+
+            
+      
+      <h4>GND Signal</h4>
+
+
+            
+      
+      <p align="left">The ground reference - 0V.</p>
+
+
+            
+      
+      <h4>PGC and PGD Signals (Clock and Data)</h4>
+
+
+            
+      
+      <p align="left">These are the signals that do
+the work. Data (PGD) and clock (PGC)
+transmit data to the pic micro. First data is sent either high or low
+voltage (0/1). After a suitable time the clock is strobed low to high -
+rising edge clocking the data into the microcontroller.</p>
+
+
+            
+      
+      <p align="left">PGD is also the line driven by
+the pic micro during verify i.e. it is bi-directional.</p>
+
+
+            
+      
+      <h4>PGM Signal (Low volt programming signal)</h4>
+
+
+            
+      
+      <p align="left">The purpose of this pin is to
+hold PGM low so the microcontroller does
+not enter LVP mode. It will usually be done using a pull down resistor
+e.g. 10k.</p>
+
+
+            
+      
+      <p align="left">Note: If you program the
+microcontroller with LVP mode off then this signal will have no effect.</p>
+
+
+            
+      
+      <p align="left">Note: PIC microcontrollers
+ship with LVP enabled - so if you use a
+brand new chip you can use it in LVP mode. The only way to change the
+mode is by using a high voltage programmer.</p>
+
+
+            
+      
+      <h3>What circuit do you need on your target board</h3>
+
+
+            
+      
+      <p align="left">Note that the diagram from pic
+ICSP <a id="KonaLink7" target="_top" class="kLink" style="text-decoration: underline ! important; position: static;" href="#"><font style="color: blue ! important; font-family: Verdana,Geneva,Arial,Helvetica,sans-serif; font-weight: 400; font-size: 13px; position: static;" color="blue"><span class="kLink" style="color: blue ! important; font-family: Verdana,Geneva,Arial,Helvetica,sans-serif; font-weight: 400; font-size: 13px; position: static;">application</span></font></a> note 'DS33023A'
+specifically goes out of its way to not design it for you saying RB6
+and RB7 should be isolated but this depends on your circuit! This is
+not very helpful so I have included the circuit I use on my development
+board (See the diagram shown earlier):</p>
+
+
+            
+      
+      <p align="left">To ensure you can program and
+verify correctly two 10k resistors
+isolate the programmer (and RB6 and RB7) from the rest of the circuit
+i.e. they stop signals at the other side from interfering with RB6 and
+RB7 during programming. If you don't use the isolation resistors then
+loading or driving the pins can stop programming all together.</p>
+
+
+            
+      
+      <p align="left">For example if you put an LED
+on RB6 (PGD) that draws 20mA when on. The
+output voltage (when the output is on) will be pulled so low that the
+pic ICSP programmer will not be able to read back the desired voltage
+i.e. it will give a verification failure.</p>
+
+
+            
+
+            
+<br>
+
+
+            
+      
+      <hr style="width: 100%; height: 2px;"><a href="http://www.best-microcontroller-projects.com/index.html">Jump
+from pic icsp page<br>
+
+
+to Best Microcontroller Projects Home Page.</a>&nbsp;<br>
+
+
+      <br>
+
+                                                                                                         
+      </td>
+
+                                                                                                        
+    </tr>
+
+                                                                                                          
+    <tr>
+
+                                                                                                           
+      <td style="vertical-align: bottom; height: 20px; width: 500px;"><center>
+<p></p>
+<table style="text-align: left; width: 509px; height: 60px;" border="0" cellpadding="2" cellspacing="2">
+  <tbody>
+    <tr>
+      <td style="text-align: center; vertical-align: top;"><img style="width: 84px; height: 90px;" alt="" src="pic-icsp_files/pe-goldribbon.gif"></td>
+      <td style="width: 265px;" colspan="2" rowspan="1">
+      <div style="background-color: rgb(204, 255, 255);"><br>
+<!-- kontera off --><span name="KonaFilter">Don't
+forget
+to <b>Sign Up</b> for your <br>
+      <br>
+      <div style="margin-left: 40px;"><span style="font-weight: bold;">Microcontroller
+Newsletter</span><br>
+      </div>
+      <br>
+With "<b>Essential</b> tips and techniques",<br>
+      <br>
+..."<b>New Site Info</b>" and more...<br>
+      <br>
+<!-- kontera on --></span></div>
+      </td>
+      <td style="text-align: center; vertical-align: top;"><img style="width: 84px; height: 90px;" alt="" src="pic-icsp_files/pe-goldribbon.gif"></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td style="text-align: center;"></td>
+      <td style="width: 16px;"><img style="width: 81px; height: 90px;" alt="" src="pic-icsp_files/pe-extra-011_009.gif"></td>
+      <td style="width: 265px;"><!-- kontera off --><span name="KonaFilter">
+      <div style="background-color: rgb(204, 255, 255);">Including&nbsp;a
+free project : <br>
+      <span style="background-color: blue; color: white;"><br>
+      </span>
+      <div style="margin-left: 40px;"><span style="background-color: blue; color: white;">How to drive
+an LCD and 12key keypad using <span style="font-weight: bold;">"Only
+One 8 Bit Port"</span>
+with <span style="text-decoration: underline;">no
+interface logic</span>!...</span><br>
+      </div>
+      <br>
+      <div style="text-align: center;"><small><span style="font-weight: bold;">(Works for any microcontroller)</span></small><br>
+      </div>
+      <br>
+This costs you : Nothing...<img style="width: 32px; height: 32px;" alt="" src="pic-icsp_files/pe-cool-smiley-i_041.gif" align="top"><br>
+Just fill out the form below and you'll get full C source code and
+project schematic and description.<!-- Kontera on--></div>
+      </span></td>
+      <td style="text-align: center;"><br>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<br>
+<br>
+<form action="http://www.best-microcontroller-projects.com/cgi-bin/mailout/mailmgr.cgi" method="post"> <input name="list_id" value="6509" type="hidden"> <input name="action" value="subscribe" type="hidden">
+  <table align="" bgcolor="#ffffff" border="1" cellpadding="5" cellspacing="0">
+    <tbody>
+      <tr>
+        <td valign="top" align="center"><b>Email</b><br>
+        <input name="email" size="12" type="text"><br>
+        <b>Name</b><br>
+        <input name="name" size="12" type="text"><br>
+        <font size="1"><b>Then</b><br>
+        <input value="Subscribe" name="SUBMIT" type="submit"><br>
+Don't worry -- your e-mail address is totally secure.<br>
+I promise to use it <b>only</b> to send you MicroZine.</font>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</form>
+</center>
+<!-- SiteSearch Google -->
+<form method="get" action="http://www.best-microcontroller-projects.com/google-search-res.html" target="_top">
+  <table bgcolor="#ffffff" border="0">
+    <tbody>
+      <tr>
+        <td valign="top" align="left" height="32" nowrap="nowrap"> <a href="http://www.google.com/">
+        <img src="pic-icsp_files/Logo_25wht.gif" alt="Google" align="middle" border="0"></a><br>
+        <input name="domains" value="www.best-microcontroller-projects.com" type="hidden">
+        <label for="sbi" style="display: none;">Enter
+your search terms</label> <input name="q" size="20" maxlength="255" value="" id="sbi" type="text">
+        <label for="sbb" style="display: none;">Submit
+search form</label> <input name="sa" value="Search" id="sbb" type="submit"> </td>
+      </tr>
+      <tr>
+        <td nowrap="nowrap">
+        <table>
+          <tbody>
+            <tr>
+              <td> <input name="sitesearch" value="" id="ss0" type="radio"> <label for="ss0" title="Search the Web"><font size="-1" color="#000000">Web</font></label></td>
+              <td> <input name="sitesearch" value="www.best-microcontroller-projects.com" checked="checked" id="ss1" type="radio"> <label for="ss1" title="Search www.best-microcontroller-projects.com"><font size="-1" color="#000000">www.best-microcontroller-projects.com</font></label></td>
+            </tr>
+          </tbody>
+        </table>
+        <input name="client" value="pub-9104060237506308" type="hidden"> <input name="forid" value="1" type="hidden"> <input name="channel" value="7533763483" type="hidden"> <input name="ie" value="ISO-8859-1" type="hidden"> <input name="oe" value="ISO-8859-1" type="hidden"> <input name="safe" value="active" type="hidden"> <input name="cof" value="GALT:#008000;GL:1;DIV:#336699;VLC:663399;AH:center;BGC:FFFFFF;LBGC:336699;ALC:0000FF;LC:0000FF;T:000000;GFNT:0000FF;GIMP:0000FF;FORID:11" type="hidden"> <input name="hl" value="en" type="hidden"> </td>
+      </tr>
+    </tbody>
+  </table>
+</form>
+<!-- SiteSearch Google -->
+<!-- Auction ads --><!-- 336x280 -->
+<div style="float: left; width: 336px; height: 280px;">
+<script type="text/javascript"><!--
+auctionads_ad_client = "118bf3c9fe2fba120f9b";
+auctionads_ad_campaign = "79654b1c5130f5a7661c1c79ddf7c0f6";
+auctionads_ad_width = "336";
+auctionads_ad_height = "280";
+auctionads_ad_kw = "microcontroller";
+auctionads_color_border = "FFFFFF";
+auctionads_color_bg = "FFFFFF";
+auctionads_color_heading = "00A0E2";
+auctionads_color_text = "000000";
+auctionads_color_link = "008000";
+auctionads_options = "n";
+--></script>
+<script type="text/javascript" src="pic-icsp_files/show_ads_002.js">
+</script><iframe name="auctionads_ad_frame" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" src="pic-icsp_files/ads_005.htm" scrolling="no" width="336" frameborder="0" height="280"></iframe></div>
+<!-- 120x240 -->
+<div style="float: left; width: 120px; height: 240px;">
+<script type="text/javascript"><!--
+auctionads_ad_client = "118bf3c9fe2fba120f9b";
+auctionads_ad_campaign = "10deb1f9421a07cebdd4861c779a0c73";
+auctionads_ad_width = "120";
+auctionads_ad_height = "240";
+auctionads_ad_kw = "microcontroller";
+auctionads_color_border = "FFFFFF";
+auctionads_color_bg = "FFFFFF";
+auctionads_color_heading = "00A0E2";
+auctionads_color_text = "000000";
+auctionads_color_link = "008000";
+auctionads_options = "n";
+--></script>
+<script type="text/javascript" src="pic-icsp_files/show_ads_002.js">
+</script><iframe name="auctionads_ad_frame" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" src="pic-icsp_files/ads_006.htm" scrolling="no" width="120" frameborder="0" height="240"></iframe></div>
+<!-- Auction ads -->
+
+</td>
+
+                      
+    </tr>
+
+                                                                                                          
+    <tr>
+
+                                                                                                           
+      <td style="width: 128px;"></td>
+
+                                                                              
+      <td style="height: 70px; background-color: rgb(255, 255, 255); width: 40px;">&nbsp;</td>
+
+
+      <td style="height: 70px; background-color: rgb(255, 255, 255); vertical-align: top; width: 500px;"><br>
+
+
+<table id="table1" width="500" bgcolor="#ffffff" border="0" cellpadding="0" cellspacing="0">
+<tbody><tr>
+<td valign="top" height="80">
+&nbsp;
+<img src="pic-icsp_files/FOOTER.gif" alt="Best Microcontroller projects." width="500" align="left" border="0" height="80">
+</td>
+</tr>
+</tbody></table>
+</td>
+
+
+    </tr>
+
+
+  
+  
+  </tbody>
+</table>
+
+
+<br>
+
+
+<br>
+
+
+<br>
+
+
+<br>
+
+
+<br>
+
+
+<script src="pic-icsp_files/urchin.js" type="text/javascript">
+</script>
+<script type="text/javascript">
+_uacct = "UA-780957-1";
+urchinTracker();
+</script>
+
+<!-- Kontera ContentLink(TM);-->
+<script type="text/javascript">
+var dc_AdLinkColor = 'blue' ;
+var dc_UnitID = 14 ;
+var dc_PublisherID = 11008 ;
+var dc_adprod = 'ADL' ;
+</script>
+<script type="text/javascript" src="pic-icsp_files/KonaLibInline.js">
+</script><script language="JavaScript" src="pic-icsp_files/generatedAbTesting"></script><script language="JavaScript" src="pic-icsp_files/generatedPublisherConfig.js"></script><script language="JavaScript" src="pic-icsp_files/KonaLibBaseRM.js"></script><script language="JavaScript" src="pic-icsp_files/KonteraDebugger.js"></script><a href="#" target="_top" id="AdLinkLayerClick"></a>
+<input id="KonaImpression" style="width: 0px; height: 0px; visibility: hidden; display: none;" type="image">
+<input id="KonaImpression1" style="width: 0px; height: 0px; visibility: hidden; display: none;" type="image">
+<iframe name="caterpilarID" id="caterpilarID" style="width: 1px; height: 1px; background-color: transparent;" marginwidth="0" marginheight="0" hspace="0" vspace="0" src="" allowtransparency="true" scrolling="no" frameborder="0">&gt;</iframe>
+<script type="text/javascript" src="pic-icsp_files/KonaLib_TreeCoreRM.js"></script>
+<script type="text/javascript" src="pic-icsp_files/MS_KonaBuilder.js"></script>
+<script type="text/javascript" src="pic-icsp_files/KonaGatewayCheck.js"></script>
+<style id="konaStyle" type="text/css">
+
+ span.kLink { border-top: 0px none !important;border-left: 0px none !important;border-right: 0px none !important;border-bottom:  1px solid  ;padding : 0px 0px 1px 0px !important;color:blue;background: transparent none;width: auto !important;float: none !important;display:inline !important; } 
+ a.kLink { color:blue !important ; border-bottom-style: none;text-decoration: underline;cursor: pointer;font-family: verdana;border: 0px none transparent !important;background: transparent none !important;margin: 0px 0px 0px 0px; padding:0px 0px 0px 0px !important;text-transform: none !important;display:inline !important;font-variant:normal;top:0px; right:0px;bottom:0px;left:0px; } 
+ a.kLink:link { color:blue !important ; border-bottom-style: none;text-decoration: underline;cursor: pointer;font-family: verdana;border: 0px none transparent !important;background: transparent none !important;margin: 0px 0px 0px 0px; padding:0px 0px 0px 0px !important;text-transform: none !important;display:inline !important;font-variant:normal;top:0px; right:0px;bottom:0px;left:0px; } 
+ a.kLink:hover { color:blue;text-decoration: underline;cursor: pointer;font-family: verdana;border: 0px none transparent !important;background: transparent none !important;margin: 0px 0px 0px 0px; padding:0px 0px 0px 0px !important;text-transform: none !important;display:inline !important;font-variant:normal;top:0px; right:0px;bottom:0px;left:0px; } 
+ a.kLink:visited { color:blue;text-decoration: underline;cursor: pointer; font-family: verdana;margin: 0px 0px 0px 0px; padding:0px 0px 0px 0px; } 
+ .sponsor { font-family: MS Sans Serif, Verdana; color: #AFAFAF;font-size: 9pt; cursor: default; } 
+ .konaLayers { azimuth:center;border-collapse:separate;border-spacing:0;caption-side:top;cursor:auto;direction:ltr;elevation:level;empty-cells:show;font-size:medium;font-style:normal;font-variant:normal;font-weight:normal;line-height:normal;list-style-image:none;list-style-position:outside;list-style-type:disc;orphans:2;page-break-inside:auto;pitch-range:50;pitch:medium;position:static;richness:50;right:auto;speak-header:once;speak-numeral:continuous;speak:normal;speech-rate:medium;stress:50;text-align:left;text-indent:0;text-transform:none;visibility:visible;volume:medium;white-space:normal;widows:2;word-spacing:normal; } 
+ .konaLayers * { background-attachment:scroll;background-color:transparent;background-image:none;background-position:0% 0%;background-repeat:repeat;border-style: none none none none;border-width: medium medium medium medium;clear:none;color:inherit;content:normal;counter-increment:none;counter-reset:none;cue-after:none;cue-before:none;float:none;left:auto;letter-spacing:normal;margin: 0px 0px 0px 0px;max-height:none;max-width:none;min-height:0;min-width:0;outline-color:invert;outline-style:none;outline-width:medium;overflow:visible;padding:0px 0px 0px 0px;page-break-after:auto;page-break-before:auto;pause-after:0;pause-before:0;position:static;table-layout:auto;text-decoration:none;top:auto;unicode-bidi:normal;width:auto;z-index:auto; } 
+ .konaLayers .konaLayer { position: absolute; top:0px; left:0px; width: 313px; padding: 0px; visibility: hidden; text-align:left; overflow: hidden; } 
+ .konaLayers .konaLayer a { font-weight: normal;text-decoration:none;border: 0px none transparent !important;background: transparent none !important;margin: 0px 0px 0px 0px; padding:0px 0px 0px 0px !important;text-transform: none !important;display:inline !important;font-variant:normal;top:0px; right:0px;bottom:0px;left:0px; } 
+ .konaLayers .konaLayer a:link { font-weight: normal;text-decoration:none;border: 0px none transparent !important;background: transparent none !important;margin: 0px 0px 0px 0px; padding:0px 0px 0px 0px !important;text-transform: none !important;display:inline !important;font-variant:normal;top:0px; right:0px;bottom:0px;left:0px; } 
+ .konaLayers .konaLayer a:hover { font-weight: normal;text-decoration:none;border: 0px none transparent !important;background: transparent none !important;margin: 0px 0px 0px 0px; padding:0px 0px 0px 0px !important;text-transform: none !important;display:inline !important;font-variant:normal;top:0px; right:0px;bottom:0px;left:0px; } 
+ .konaLayers .konaLayer b { font-size:inherit; } 
+ a.CBL { cursor:default; } 
+ a.CBL:link { cursor:default; } 
+ a.CBL:hover { cursor:default; } 
+ a.CBL:visited { cursor:default; } 
+ .konaLayers .CBL .handleTd div { cursor:default; } 
+ .konaLayers .konaPlate { cursor : pointer; } 
+ .konaLayers .konaPlate .konaBox { background: url(http://kona.kontera.com/javascript/lib/imgs/top_box.gif) left top no-repeat;width: 313px; } 
+ .konaLayers .konaPlate .konaBottomBox { width: 313px; height:45px; font-size: 3px; background: url(http://kona.kontera.com/javascript/lib/imgs/box_bottom.png) left top no-repeat; } 
+ .konaLayers .konaPlate .konaBottomBox_Right { width: 313px; height:45px; font-size: 3px; background: url(http://kona.kontera.com/javascript/lib/imgs/box_bottom_right.png) left top no-repeat; } 
+ .konaLayers .konaPlate .konaBottomBox_drag { width: 313px; height:20px; font-size: 3px; background: url(http://kona.kontera.com/javascript/lib/imgs/box_bottom_drag.png) top no-repeat; } 
+ .konaLayers .handleTd { vertical-align: top; width: 180px; } 
+ .konaLayers .handleTd div { cursor: move; padding: 0px 0px 0px 33px; font-size: 3px; } 
+ .konaLayers .handleTd img {  } 
+ .konaLayers .frameBarCell_left { width:88px; vertical-align: top; padding: 0px 0px 0px 0px; } 
+ .konaLayers .frameBarCell_right { width: 32px; vertical-align: top; padding-top: 0px; font-size: 5px; } 
+ .konaLayers .frameBar { margin-left: 7px; margin-right: 6px; cursor:auto; width:300px; } 
+ .konaLayers .konaDescDiv {  cursor: pointer; padding-top: 2px; } 
+ .konaLayers .table02 { margin-left: 9px; font: normal 13px arial; width: 305px; } 
+ .konaLayers .table03 { margin-left: 8px; font: normal 13px arial; width: 280px; table-layout: fixed; } 
+ .konaLayers .table03_flv02 { margin: 0px 0px 0px 32px; width: 242px; font: normal 13px arial; table-layout: fixed; } 
+ .konaLayers .konaLayerTitle { text-align:center; padding-right: 10px; } 
+ .konaLayers .konaLayerRMTitle { text-align:left; padding-right: 10px; padding-left: 6px; } 
+ .konaLayers .konaLayerTitleText  { font: bold 11px tahoma; color:#FFA200;; !important; text-decoration: underline;display:block; } 
+ .konaLayers .konaLayerTitleText b { font-size : 11px; color: #FFA200; } 
+ .konaLayers .konaLayerDesc { padding: 6px 7px 0px 0px; font: normal 11px verdana !important; color: BLACK; text-align: left; } 
+ .konaLayers .konaLayerDesc b { font-size : 11px; color: BLACK; } 
+ .konaLayers .konaLayerLinks td { padding-top: 8px; } 
+ .konaLayers .konaLayerShopLinks td { padding-top: 1px; font-size: 9px; } 
+ .konaLayers .site { padding-left: 8px; overflow:hidden; } 
+ .konaLayers .site a { color: #666666 !important; font: normal 11px arial !important; text-decoration: underline !important; overflow:hidden; } 
+ .konaLayers .site a:hover { color: #FFA200 !important; } 
+ .konaLayers .buyNow { text-align: right; width:105px; } 
+ .konaLayers .konaLayer img { border: 0px;display:inline; padding:0px; } 
+ .konaLayers .imgBanner { padding: 6px 13px 0px 6px; vertical-align: top; width:51px; text-align: center;padding-bottom: 4px; } 
+ .konaLayers .imgShoppingBanner { padding: 5px 4px 0px 3px; vertical-align: top; width: 51px; text-align: center; } 
+ .konaLayers .imgBanner_down { padding: 5px 13px 0px 13px; vertical-align: top; width:51px; text-align: center; } 
+ .konaLayers .top_curve { width: 313px; height: 10px; padding:0px; margin:0px;background: url(http://kona.kontera.com/javascript/lib/imgs/top_curve.png) left top no-repeat; } 
+ .konaLayers .drop_top_curve { width: 313px; height: 35px;font-size: 3px;background: url(http://kona.kontera.com/javascript/lib/imgs/drop_top_curve.png) top no-repeat; } 
+ .konaLayers .drop_top_curve_right { width: 313px; height: 35px; font-size: 3px;background: url(http://kona.kontera.com/javascript/lib/imgs/drop_top_curve_right.png) top no-repeat; } 
+ .konaLayers .konaSearchRow td { padding-top: 2px; } 
+ .konaLayers .konaSearchTable { margin-left: 5px; font: normal 13px arial; } 
+ .KonaBody { display:inline; } 
+ .konaLayers .table02_flv { margin-left: 10px; margin-top: 3px; margin-bottom: -4px; } 
+ .konaLayers .table02_flv02 { margin-left: 34px; width: 234px; margin-top: 3px; } 
+ .konaLayers .table02_flv03 { margin-left: 6px;margin-top: 3px; } 
+ .konaLayers .konaLayer_flvTD01 { padding: 6px 6px 0px 6px; } 
+ .konaLayers .konaLayer_flvTD02 { padding: 5px 6px 0px 6px; } 
+ .konaLayers .konaLayer_flvEmbed01 {  } 
+ .konaLayers .konaLayer_flvEmbed02 { margin-bottom: -3px; } 
+ .konaLayers .konaLayerDesc_nearFLV { font: normal 11px verdana !important; color: BLACK; text-align: left;vertical-align: top; padding: 11px 10px 0px 0px; } 
+ .konaLayers .konaLayerDesc_underFLV { font: normal 11px verdana !important; color: BLACK; text-align: left;font: normal 11px/14px verdana !important; vertical-align: top; padding: 4px 0px 0px 6px; } 
+ .konaLayers .konaLayerLearnMore { text-align:left; vertical-align: bottom; padding: 0px 0px 1px 6px; } 
+ .konaLayers .konaLayerLearnMore02 { vertical-align: top; text-align:right;width: auto !important; padding: 4px 0px 0px 0px !important; } 
+ .konaLayers .konaLayerLinks_underFLV td { padding-top: 4px; padding-bottom: 4px; line-height: 14px; } 
+ .konaLayers .konaLayerLinks_underFLV02 td { padding-top: 4px; line-height: 14px; } 
+ .konaLayers .konaBox_bottom { background: url(http://kona.kontera.com/javascript/lib/imgs/box_separator.gif) left top no-repeat; width: 313px; height: 10px; font-size: 1px; } 
+ .konaLayers .konaBox02 { background: url(http://kona.kontera.com/javascript/lib/imgs/box.gif) left top no-repeat; width: 313px; padding-top: 7px; } 
+ .konaLayers .konaLayer .konatabs_Search { margin: 0px 0px 0px 16px; width: 280px; padding: 0px; text-align: left; background: url(http://kona.kontera.com/javascript/lib/imgs/tabs_bg.gif) bottom repeat-x; } 
+ .konaLayers .konaLayer .konatabs_Table td { padding-right: 4px; } 
+ .konaLayers .konaLayer .konatabs_Table div { height: 18px; padding: 0px ; text-align: center; background: url(http://kona.kontera.com/javascript/lib/imgs/tab_right.gif) bottom right no-repeat; } 
+ .konaLayers .konatabs_Table div span { display:block; height: 15px; padding: 3px 7px 0px 9px; text-align: center; background: url(http://kona.kontera.com/javascript/lib/imgs/tab_left.gif) bottom left no-repeat; color: #808080; font: normal 11px arial; cursor: pointer; } 
+ .konaLayers .konaLayer .konatabs_Table div.selected { background: url(http://kona.kontera.com/javascript/lib/imgs/tab_selected_right.gif) bottom right no-repeat; cursor: default; } 
+ .konaLayers .konatabs_Table div.selected span { background: url(http://kona.kontera.com/javascript/lib/imgs/tab_selected_left.gif) bottom left no-repeat; font: bold 11px arial; color: #96BF00; cursor: default; } 
+ .konaLayers .konaSearch_Form { margin: 6px 0px 0px 15px; } 
+ .konaLayers .konaSearch_Form input { font: normal 11px verdana; color: black; border: 1px solid #7F9DB9; margin-right: 3px;padding-left:2px; } 
+ .konaLayers .konaSearch_Form .konaSearchName { font: normal 11px verdana; color: #96BF00; padding-right: 6px; } 
+ .konaLayers .konaLayer div.konaSearch_Button { width: 63px; height: 18px; padding: 2px 0px 0px 6px; background: url(http://kona.kontera.com/javascript/lib/imgs/search_button.gif) left top no-repeat ; color: #808080; font: normal 11px arial; } 
+ .konaLayers .konaLayer .konaBox02 td.konaHover *  { color: #96BF00; } 
+ .konaLayers .konaFlashWrap { width: 320px; height: 288px;  } 
+ .konaLayers .konaFlashDrag { position:absolute;width:198px;height:26px;background-color:#ffffff;opacity:0;filter:alpha(opacity=0);cursor:move; } 
+ .konaLayers .konaFlashContent { width: 320px; height: 288px; } 
+ .konaLayers #konaFlashBubble { width: 320px; height: 288px;  } 
+ .konaLayers .konaBigFlashWrap { position:absolute;width:470px;height:395px; } 
+ .konaLayers .konaBigFlashDrag { position:absolute;z-index:17;width:347px;height:24px;left:85px;top:5px;background-color:#ffffff;opacity:0;filter:alpha(opacity=0);cursor:move;  } 
+ .konaLayers .konaBigFlashContent { position:absolute;left:0;top:0;z-index:12;width:470px;height:395px;  } 
+ .searchTbContainer { width:295px; height:20px; border:0px solid red; padding:0 0 0 0; margin: 0 0 0 0; } 
+ .searchTransTb { width:10px; height:20px; border:0px solid blue; margin:0; padding: 0; vertical-align:middle; } 
+ .searchLogoTb { width:81px; height:20px ;vertical-align:middle;border:0px solid red; margin:0; padding: 0;  } 
+ .searchInputTb { width:140px;  height:20px; vertical-align:middle; margin:0; padding: 0;  } 
+ .searchButtonTb { width:63px;  height:20px; vertical-align:middle;border:0px solid red; margin:0; padding: 0;  } 
+ .searchInputFieldTbDiv { width:133px; height:16px; position:relative; background-color: #fff; border:1px solid #939aa0; padding-left: 2px; margin:0; vertical-align:middle;  } 
+ .searchInputFieldTb { font-size:12px; font-weight: normal; font-family:Tahoma, Arial, sans-serif; color:#000000;background-color: transparent; padding:0; margin:0 0 0px 0; } 
+ .konaSdcLayerContainer { width: 300px;background-color:#FFFFFF;margin-left:7px;margin-top:4px; } 
+ .konaSdcLayerTitle { width: 290px;color: #ffa200;font-size: 11px;font-weight: bold;font-family: Tahoma, Arial, sans-serif;text-decoration:underline;text-align: center;padding-bottom: 8px; } 
+ .konaSdcLayerBlock { width: 300px;height: 100px;clear:both; } 
+ .konaSdcLayerImg { padding-left: 10px;width: 100px;height: 100px;border: 0px solid green;float:left; } 
+ .konaSdcLayerTable { position:relative;padding-left: 10px;padding-right: 10px;width: 170px;height: 100px;float:right;clear:right; } 
+ .konaSdcLayerTableTb table  { position:relative;width: 170px; } 
+ .konaSdcLayerText { width: 280px;color: #000000;font-size: 11px;font-weight: normal;font-family: Tahoma, Arial, sans-serif;text-decoration: none;text-align: left;padding-top: 8px;padding-left: 10px; } 
+ .konaSdcLayerFooter { position:relative;width: 280px;color: #000000;text-align: left;padding-top: 8px;padding-left: 10px; } 
+ .konaSdcLayerFooterTB { position:relative;width: 280px; } 
+ .konaSdcItem .konaSdcItemTable { position:relative;height: 34px;width: 170px;background-color: #fff7ce;border-bottom: 1px solid #ffd990;color: #000000;font-size: 11px;font-weight: normal;font-family: Tahoma, Arial, sans-serif;text-decoration: none; } 
+ .konaSdcItemTableHover { position:relative; background:url(http://kona.kontera.com/javascript/lib/imgs/hilite_bg.gif) top right no-repeat;padding-left: 4px;height: 34px;width: 170px;border-bottom: 1px solid #ffd990;color: #000000;font-size: 11px;font-weight: normal;font-family: Tahoma, Arial, sans-serif;text-decoration: none; } 
+ .konaSdcItemTable td, konaSdcItemTableHover td { position:relative;padding-left: 4px; height:auto; } 
+ .konaSdcstorName { color:#0000FF;text-align: left; padding-left: 4px;font-size:11px;font-weight:normal;font-family:Arial,helvetica,sans-serif; } 
+ .konaSdcstorName:hover { text-decoration:underline; } 
+ .konaSdcPrice { color:#1e3b53;text-decoration:underline;font-weight: bold;text-align:left;font-size:12px;font-family:Arial,helvetica,sans-serif; } 
+ .konaSdcStoreTd1 { width: 105px; text-align: left; } 
+ .konaSdcStoreTd2 { width: 45px; text-align: left; } 
+ .konaSdcBuy { color:#1e3b53;text-decoration:underline;font-weight: normal;font-size: 10px;text-align: left; } 
+ .konaLayers .konaInfocomSearchTD .konaLineInputTD { position:relative; } 
+ .konaInfocomTableContainer { margin-left:21px; } 
+ .konaInfocomSearchTD { background: url(http://kona.kontera.com/javascript/lib/imgs/konaInfocom_search_area_trans.gif); width: 270px; height:46px; } 
+ .konaInfocomSearchTable { margin-top: 10px; margin-left:13px; width:244px; } 
+ .konaInfocomSearchField { width:163px; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:12px; background-color:#FFF; border:1px inset #ccc; padding: 1px 0px; } 
+ .konaInfocomInputContainer { position:relative; width: 163px; text-align: left; overflow: hidden; } 
+ .konaLayers .konaWebnaryGradientTD .konaLineInputTD { position:relative; width: 200px } 
+ .konaWebnaryGradientTD { background:url(http://kona.kontera.com/javascript/lib/imgs/konaWebnaryGrad.gif) repeat-x; height:39px; width:300px; } 
+ .konaWebnaryTable { width: 300px; height:112px; margin-left:7px; margin-top:3px } 
+ .konaWebnaryHeadTD { width: 300px; height:51px; } 
+ .konaWebnarySubTD { width: 300px; height:22px; } 
+ .konaWebnarySearch { width:280px; height:23px; margin: 3px 0 0 10px; } 
+ .konaWebnaryInput { width: 200px; font: 12px Verdana, Arial, Helvetica, sans-serif; background-color:#FFF; border:1px inset #ccc; padding: 1px 0px; } 
+ .konaWebnarySubmit { margin-left:5px; } 
+ .konaWebnaryInputContainer { position:relative; width: 200px; text-align: left; overflow: hidden; } 
+ .konaLayers .konaFDGradientTD .konaLineInputTD { position:relative; width: 193px } 
+ .konaFDGradientTD { background:url(http://kona.kontera.com/javascript/lib/imgs/konaFDbottom.gif); height:39px; width:300px; } 
+ .konaFDTable { width: 300px; height:112px; } 
+ .konaFDHeadTD { width: 300px; height:55px; } 
+ .konaFDSubTD { width: 300px; height:20px; } 
+ .konaFDSearch { width:280px; height:23px; margin: 3px 0 0 10px; } 
+ .konaFDInput { width: 193px; font: 12px Verdana, Arial, Helvetica, sans-serif; background-color:#FFF; border:1px inset #ccc; padding: 1px 0px; } 
+ .konaFDSubmit { margin-left:5px; } 
+ .konaFDInputContainer { position:relative; width: 193px; text-align: left; overflow: hidden; } 
+</style>
+<span id="konasapn0"><script src="pic-icsp_files/KonaGet.htm" type="text/javascript"></script><script src="pic-icsp_files/ContentLink.htm" type="text/javascript"></script></span>
+
+<!-- Kontera ContentLink(TM) -->
+
+<script language="JavaScript" src="pic-icsp_files/ast.htm"></script>
+
+
+
+<div class="konaLayers" id="konaLayers"></div></body></html>

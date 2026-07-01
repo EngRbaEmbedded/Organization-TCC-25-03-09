@@ -1,0 +1,947 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html dir="ltr"><head>
+
+
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+<meta content="true" name="MSSmartTagsPreventParsing">
+<meta content="blogger" name="generator">
+<link rel="alternate" type="application/atom+xml" title="PIC - Programmable Integrated Circuits - Atom" href="http://pic-rosa.blogspot.com/feeds/posts/default">
+<link rel="alternate" type="application/rss+xml" title="PIC - Programmable Integrated Circuits - RSS" href="http://pic-rosa.blogspot.com/feeds/posts/default?alt=rss">
+<link rel="service.post" type="application/atom+xml" title="PIC - Programmable Integrated Circuits - Atom" href="http://www.blogger.com/feeds/4122542794788558771/posts/default">
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="http://www.blogger.com/rsd.g?blogID=4122542794788558771">
+<link rel="alternate" type="application/atom+xml" title="PIC - Programmable Integrated Circuits - Atom" href="http://pic-rosa.blogspot.com/feeds/4079975355934456379/comments/default">
+<title>PIC - Programmable Integrated Circuits: Programando o PIC usando ICSP e ICPROG</title>
+<style id="page-skin-1" type="text/css"><!--
+/*
+-----------------------------------------------
+Blogger Template Style
+Name:     Stretch Denim
+Designer: Darren Delaye
+URL:      www.DarrenDelaye.com
+Date:     11 Jul 2006
+-----------------------------------------------
+*//* Variable definitions
+====================
+<Variable name="bgColor" description="Page Background Color"
+type="color" default="#efefef">
+<Variable name="textColor" description="Text Color"
+type="color" default="#333333">
+<Variable name="linkColor" description="Link Color"
+type="color" default="#336699"><Variable name="headerBgColor" description="Page Header Background Color"
+type="color" default="#336699">
+<Variable name="headerTextColor" description="Page Header Text Color"
+type="color" default="#ffffff">
+<Variable name="headerCornersColor" description="Page Header Corners Color"
+type="color" default="#528bc5"><Variable name="mainBgColor" description="Main Background Color"
+type="color" default="#ffffff">
+<Variable name="borderColor" description="Border Color"
+type="color" default="#cccccc">
+<Variable name="dateHeaderColor" description="Date Header Color"
+type="color" default="#999999"><Variable name="sidebarTitleBgColor" description="Sidebar Title Background Color"
+type="color" default="#ffd595">
+<Variable name="sidebarTitleTextColor" description="Sidebar Title Text Color"
+type="color" default="#333333">
+<Variable name="bodyFont" description="Text Font"
+type="font" default="normal normal 100% Verdana, Arial, Sans-serif;">
+<Variable name="headerFont" description="Page Header Font"
+type="font" default="normal normal 210% Verdana, Arial, Sans-serif;"><Variable name="startSide" description="Start side in blog language"
+type="automatic" default="left">
+<Variable name="endSide" description="End side in blog language"
+type="automatic" default="right">
+*/body {
+background: #efefef;
+margin: 0;
+padding: 0px;
+font: x-small Verdana, Arial;
+text-align: center;
+color: #333333;
+font-size/* */:/**/small;
+font-size: /**/small;
+}
+a:link {
+color: #336699;
+}
+a:visited {
+color: #336699;
+}
+a img {
+border-width: 0;
+}#outer-wrapper {
+font: normal normal 100% Verdana, Arial, Sans-serif;;
+}/* Header
+----------------------------------------------- */
+#header-wrapper {
+margin:0;
+padding: 0;
+background-color: #528bc5;
+text-align: left;
+}#header {
+margin: 0 2%;
+background-color: #336699;
+color: #ffffff;
+padding: 0;
+font: normal normal 210% Verdana, Arial, Sans-serif;;
+position: relative;
+}h1.title {
+padding-top: 38px;
+margin: 0 1% .1em;
+line-height: 1.2em;
+font-size: 100%;
+}h1.title a, h1.title a:visited {
+color: #ffffff;
+text-decoration: none;
+}#header .description {
+display: block;
+margin: 0 1%;
+padding: 0 0 40px;
+line-height: 1.4em;
+font-size: 50%;
+}
+/* Content
+----------------------------------------------- */.clear {
+clear: both;
+}#content-wrapper {
+margin: 0 2%;
+padding: 0 0 15px;
+text-align: left;
+background-color: #ffffff;
+border: 1px solid #cccccc;
+border-top: 0;
+}
+#main-wrapper {
+margin-left: 1%;
+width: 64%;
+float: left;
+background-color: #ffffff;
+display: inline;       /* fix for doubling margin in IE */
+word-wrap: break-word; /* fix for long text breaking sidebar float in IE */
+overflow: hidden;      /* fix for long non-text content breaking IE sidebar float */
+}
+#sidebar-wrapper {
+margin-right: 1%;
+width: 29%;
+float: right;
+background-color: #ffffff;
+display: inline;       /* fix for doubling margin in IE */
+word-wrap: break-word; /* fix for long text breaking sidebar float in IE */
+overflow: hidden;      /* fix for long non-text content breaking IE sidebar float */
+}/* Headings
+----------------------------------------------- */
+h2, h3 {
+margin: 0;
+}/* Posts
+----------------------------------------------- */
+.date-header {
+margin: 1.5em 0 0;
+font-weight: normal;
+color: #999999;
+font-size: 100%;
+}
+.post {
+margin: 0 0 1.5em;
+padding-bottom: 1.5em;
+}
+.post-title {
+margin: 0;
+padding: 0;
+font-size: 125%;
+font-weight: bold;
+line-height: 1.1em;
+}
+.post-title a, .post-title a:visited, .post-title strong {
+text-decoration: none;
+color: #333333;
+font-weight: bold;
+}
+.post div {
+margin: 0 0 .75em;
+line-height: 1.3em;
+}.post-footer {
+margin: -.25em 0 0;
+color: #333333;
+font-size: 87%;
+}.post-footer .span {
+margin-right: .3em;
+}
+.post img {
+padding: 4px;
+border: 1px solid #cccccc;
+}
+.post blockquote {
+margin: 1em 20px;
+}
+.post blockquote p {
+margin: .75em 0;
+}/* Comments
+----------------------------------------------- */
+#comments h4 {
+margin: 1em 0;
+color: #999999;
+}
+#comments h4 strong {
+font-size: 110%;
+}
+#comments-block {
+margin: 1em 0 1.5em;
+line-height: 1.3em;
+}
+#comments-block dt {
+margin: .5em 0;
+}
+#comments-block dd {
+margin: .25em 0 0;
+}
+#comments-block dd.comment-footer {
+margin: -.25em 0 2em;
+line-height: 1.4em;
+font-size: 78%;
+}
+#comments-block dd p {
+margin: 0 0 .75em;
+}.deleted-comment {
+font-style:italic;
+color:gray;
+}.feed-links {
+clear: both;
+line-height: 2.5em;
+}#blog-pager-newer-link {
+float: left;
+}#blog-pager-older-link {
+float: right;
+}
+#blog-pager {
+text-align: center;
+}/* Sidebar Content
+----------------------------------------------- */
+.sidebar h2 {
+margin: 1.6em 0 .5em;
+padding: 4px 5px;
+background-color: #ffd595;
+font-size: 100%;
+color: #333333;
+}
+.sidebar ul {
+margin: 0;
+padding: 0;
+list-style: none;
+}
+.sidebar li {
+margin: 0;
+padding-top: 0;
+padding-right: 0;
+padding-bottom: .5em;
+padding-left: 15px;
+text-indent: -15px;
+line-height: 1.5em;
+}
+.sidebar {
+color: #333333;
+line-height:1.3em;
+}
+.sidebar .widget {
+margin-bottom: 1em;
+}.sidebar .widget-content {
+margin: 0 5px;
+}/* Profile
+----------------------------------------------- */
+.profile-img {
+float: left;
+margin-top: 0;
+margin-right: 5px;
+margin-bottom: 5px;
+margin-left: 0;
+padding: 4px;
+border: 1px solid #cccccc;
+}.profile-data {
+margin:0;
+text-transform:uppercase;
+letter-spacing:.1em;
+font-weight: bold;
+line-height: 1.6em;
+font-size: 78%;
+}.profile-datablock {
+margin:.5em 0 .5em;
+}.profile-textblock {
+margin: 0.5em 0;
+line-height: 1.6em;
+}
+/* Footer
+----------------------------------------------- */
+#footer {
+clear: both;
+text-align: center;
+color: #333333;
+}#footer .widget {
+margin:.5em;
+padding-top: 20px;
+font-size: 85%;
+line-height: 1.5em;
+text-align: left;
+}/** Page structure tweaks for layout editor wireframe */
+body#layout #header {
+width: 750px;
+}
+--></style>
+<!-- --><style type="text/css">@import url('http://www.blogger.com/css/blog_controls.css');
+@import url('http://www.blogger.com/dyn-css/authorization.css?targetBlogID=4122542794788558771');
+#navbar-iframe { display:block }
+</style>
+
+<link rel="stylesheet" type="text/css" href="icsp_files/3597482671-blog.css"></head><body>
+<div class="navbar section" id="navbar"><div class="widget Navbar" id="Navbar1"><iframe src="icsp_files/navbar.htm" marginwidth="0" marginheight="0" id="navbar-iframe" title="Blogger Navigation and Search" scrolling="no" width="100%" frameborder="0" height="30"></iframe>
+<div id="space-for-ie"></div></div></div>
+<div id="outer-wrapper"><div id="wrap2">
+<!-- skip links for text browsers -->
+<span id="skiplinks" style="display: none;">
+<a href="#main">skip to main </a> |
+      <a href="#sidebar">skip to sidebar</a>
+</span>
+<div id="header-wrapper">
+<div class="header section" id="header"><div class="widget Header" id="Header1">
+<div id="header-inner">
+<div class="titlewrapper">
+<h1 class="title">
+<a href="http://pic-rosa.blogspot.com/">PIC - Programmable Integrated Circuits</a>
+</h1>
+</div>
+<div class="descriptionwrapper">
+<p class="description"><span>www.carlos-rosa.com</span></p>
+</div>
+</div>
+</div></div>
+</div>
+<div id="content-wrapper">
+<div id="crosscol-wrapper" style="text-align: center;">
+<div class="crosscol section" id="crosscol"></div>
+</div>
+<div id="main-wrapper">
+<div class="main section" id="main"><div class="widget AdSense" id="AdSense2">
+<div class="widget-content">
+<script type="text/javascript"><!--
+google_ad_client="pub-2423067961585709";
+google_ad_host="pub-1556223355139109";
+google_ad_width=468;
+google_ad_height=15;
+google_ad_format="468x15_0ads_al_s";
+google_color_border="FFFFFF";
+google_color_bg="FFFFFF";
+google_color_link="336699";
+google_color_url="999999";
+google_color_text="333333";
+//--></script>
+<script type="text/javascript" src="icsp_files/show_ads.js">
+</script><iframe name="google_ads_frame" src="icsp_files/ads.htm" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" width="468" frameborder="0" height="15"></iframe>
+</div>
+</div><div class="widget Blog" id="Blog1">
+<div class="blog-posts hfeed">
+<!-- google_ad_section_start -->
+<div class="post hentry">
+<a name="4079975355934456379"></a>
+<h3 class="post-title entry-title">
+<a href="http://pic-rosa.blogspot.com/2007/09/icsp.html">Programando o PIC usando ICSP e ICPROG</a>
+</h3>
+<div class="post-header-line-1"></div>
+<div class="post-body entry-content">
+<p>Fonte: <a href="http://www.best-microcontroller-projects.com/pic-programming.html">Best-Microcontroller-Projects</a><br><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><br><img style="width: 489px; height: 333px;" alt="PIC programming block diagram" src="icsp_files/pic-programming-block-diag.png"><br></span></p><h3><span kdu1n="0" zwvlw="0" style="font-family: Verdana,Arial,Helvetica,sans-serif;">PIC ICSP connections</span></h3><span kdu1n="0" zwvlw="0" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;">This section shows connection pins for PIC programming.<br></span><h4><span kdu1n="0" zwvlw="0" style="font-family: Verdana,Arial,Helvetica,sans-serif;">12F675 : ICSP PIC Programming connections:</span></h4><div style="text-align: center;"><img style="width: 350px; height: 461px;" alt="12F675 ICSP connections" src="icsp_files/pic-programming-icsp-12f675.png"><br></div><h4><span kdu1n="0" zwvlw="0" style="font-family: Verdana,Arial,Helvetica,sans-serif;">16F88 : ICSP PIC Programming connections:</span></h4><div style="text-align: center;"><img style="width: 350px; height: 483px;" alt="16F88 ICSP connections" src="icsp_files/pic-programming-icsp-16f88.png"><br><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"></span></div><h4><span kdu1n="0" zwvlw="0" style="font-family: Verdana,Arial,Helvetica,sans-serif;">16F877A : ICSP PIC Programming connections:</span></h4><div style="text-align: center;"><img style="width: 350px; height: 533px;" alt="16F877A ICSP connections" src="icsp_files/pic-programming-icsp-16f877a.png"><br></div><h3><a name="ICPROG"></a><span kdu1n="0" zwvlw="0" style="font-family: Verdana,Arial,Helvetica,sans-serif;">ICPROG for PICMicro</span></h3><span kdu1n="0" zwvlw="3" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;">ICPROG is a free <a class="kLink" oncontextmenu="return false;" id="KonaLink5" onmouseover="adlinkMouseOver(event,this,5);" style="position: static; text-decoration: underline ! important;" onclick="adlinkMouseClick(event,this,5);" onmouseout="adlinkMouseOut(event,this,5);" href="http://www.best-microcontroller-projects.com/pic-programming.html#" target="_top"><span style="font-weight: 400; color: blue ! important; font-family: Verdana,Arial,Helvetica,sans-serif;"><span class="kLink" style="font-weight: 400; color: blue ! important; font-family: Verdana,Arial,Helvetica,sans-serif; position: relative;">windows </span><span class="kLink" style="font-weight: 400; color: blue ! important; font-family: Verdana,Arial,Helvetica,sans-serif; position: relative;">program</span></span></a> that you can use for PIC Programming. It interfaces using either the serial or <a class="kLink" oncontextmenu="return false;" id="KonaLink6" onmouseover="adlinkMouseOver(event,this,6);" style="position: static; text-decoration: underline ! important;" onclick="adlinkMouseClick(event,this,6);" onmouseout="adlinkMouseOut(event,this,6);" href="http://www.best-microcontroller-projects.com/pic-programming.html#" target="_top"><span style="font-weight: 400; color: blue ! important; font-family: Verdana,Arial,Helvetica,sans-serif;"><span class="kLink" style="font-weight: 400; color: blue ! important; font-family: Verdana,Arial,Helvetica,sans-serif; position: relative;">parallel </span><span class="kLink" style="font-weight: 400; color: blue ! important; font-family: Verdana,Arial,Helvetica,sans-serif; position: relative;">port</span></span></a> on a PC, via programming hardware, to the ICSP pins on the PIC micro.<br><br>You can download ICPROG <a onclick="window.location.href='http://www.best-microcontroller-projects.com/cgi-bin/counter.pl?url=http%3A%2F%2Fwww.ic-prog.com%2F&amp;referrer=http%3A%2F%2Fwww.best-microcontroller-projects.com%2Fpic-programming.html'; return false;" href="http://www.ic-prog.com/" kdu1n="0" zwvlw="0">here [opens a new window]</a>.<br><br></span><span kdu1n="0" zwvlw="5" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;">ICPROG uses the hex file generated either from an assembler such as MPASM or a <a class="kLink" oncontextmenu="return false;" id="KonaLink7" onmouseover="adlinkMouseOver(event,this,7);" style="position: static; text-decoration: underline ! important;" onclick="adlinkMouseClick(event,this,7);" onmouseout="adlinkMouseOut(event,this,7);" href="http://www.best-microcontroller-projects.com/pic-programming.html#" target="_top"><span style="font-weight: 400; color: blue ! important; font-family: Verdana,Arial,Helvetica,sans-serif;"><span class="kLink" style="font-weight: 400; color: blue ! important; font-family: Verdana,Arial,Helvetica,sans-serif; position: relative;">compiler</span></span></a> such as MikroC.<br><br>When you first start ICPROG this is the screen you see for selecting the hardware for the <a class="kLink" oncontextmenu="return false;" id="KonaLink8" onmouseover="adlinkMouseOver(event,this,8);" style="position: static; text-decoration: underline ! important;" onclick="adlinkMouseClick(event,this,8);" onmouseout="adlinkMouseOut(event,this,8);" href="http://www.best-microcontroller-projects.com/pic-programming.html#" target="_top"><span style="font-weight: 400; color: blue ! important; font-family: Verdana,Arial,Helvetica,sans-serif;"><span class="kLink" style="font-weight: 400; color: blue ! important; font-family: Verdana,Arial,Helvetica,sans-serif; position: relative;">PIC </span><span class="kLink" style="font-weight: 400; color: blue ! important; font-family: Verdana,Arial,Helvetica,sans-serif; position: relative;">programmer</span></span></a>; I have selected <a href="http://www.best-microcontroller-projects.com/pic-programmer-circuit.html" kdu1n="0" zwvlw="0">AN589 programmer</a> - a parallel port programmer.<br><br></span><div style="text-align: center;"><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><img style="width: 363px; height: 311px;" alt="ICPROG 1st screen" src="icsp_files/pic-programming-icprog-1st.png"></span><br></div><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><br></span><span kdu1n="0" zwvlw="1" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><br>After
+this the main program screen is displayed. Don't be put off by all the
+address program code area. The important controls are the Open button
+and the buttons with ICs underneath.<br><br></span><table style="width: 180px; text-align: left;" border="0" cellpadding="0" cellspacing="0"><tbody><tr><td><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><img style="width: 249px; height: 391px;" alt="ICPROG mai nleft" src="icsp_files/pic-programming-icprog-main_left.png"></span></td><td><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><img style="width: 240px; height: 391px;" alt="ICPROG main right" src="icsp_files/pic-programming-icprog-main_right.png"></span></td></tr></tbody></table><h3><span kdu1n="0" zwvlw="0" style="font-family: Verdana,Arial,Helvetica,sans-serif;">Select Device</span></h3><div style="float: left; width: 336px; height: 280px;"><script type="text/javascript"><!-- google_ad_client = "pub-9104060237506308"; google_ad_width = 336; google_ad_height = 280; google_ad_format = "336x280_as"; google_ad_type = "text"; //2007-08-14: 336x280-mid google_ad_channel = "0534301667"; google_color_border = "FFFFFF"; google_color_bg = "FFFFFF"; google_color_link = "0000FF"; google_color_text = "CC0000"; google_color_url = "E6E6E6"; //--></script><br><script src="icsp_files/show_ads.js" type="text/javascript"></script><iframe name="google_ads_frame" src="icsp_files/ads_002.htm" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" width="468" frameborder="0" height="15"></iframe><iframe name="google_ads_frame" marginwidth="0" marginheight="0" src="icsp_files/ads_003.htm" scrolling="no" width="336" frameborder="0" height="280"></iframe></div>To  use it for PIC programming select the device from the menu Settings--&gt;<br>Device--&gt;<br>Microchip PIC. <br><br>Here I have chosen a PIC16F877A device.<br><br>The Device menu also shows a lot of other devices that you can use <span kdu1n="0" zwvlw="0" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;">with ICPROG.<br><br><span style="font-style: italic;" kdu1n="0" zwvlw="0">Note:
+The screen changes to accommodate the chip features (here EEPROM
+oscillator, program 'Write enable' and chip configuration bits).</span><br><br><br><table style="width: 180px; text-align: left;" border="0" cellpadding="0" cellspacing="0"><tbody><tr><td><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><img style="width: 249px; height: 391px;" alt="ICPROG 1st left" src="icsp_files/pic-programming-icprog-1st_left.png"></span></td><td><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><img style="width: 240px; height: 391px;" alt="ICPROG 1st right" src="icsp_files/pic-programming-icprog-1st_right.png" hspace="0"></span></td></tr></tbody></table><br><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><br></span></span><h3><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><span kdu1n="0" zwvlw="0" style="font-family: Verdana,Arial,Helvetica,sans-serif;">Hardware check</span></span></h3><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><span kdu1n="0" zwvlw="0" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;">You
+can check to see if ICPROG is communicating with your hardware by using
+the menu option Settings--&gt;Hardware check. This lets you toggle the
+state of individual ICSP signals and the VCC power. <br><br><span style="font-style: italic;" kdu1n="0" zwvlw="0">Note you'll need an oscilloscope or multimeter to check the signal state.</span><br></span></span><h3><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><span kdu1n="0" zwvlw="0" style="font-family: Verdana,Arial,Helvetica,sans-serif;">Load Hex file</span></span></h3><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><span kdu1n="0" zwvlw="0" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;">The next thing to do with the PIC <a class="kLink" oncontextmenu="return false;" id="KonaLink9" onmouseover="adlinkMouseOver(event,this,9);" style="position: static; text-decoration: underline ! important;" onclick="adlinkMouseClick(event,this,9);" onmouseout="adlinkMouseOut(event,this,9);" href="http://www.best-microcontroller-projects.com/pic-programming.html#" target="_top"><span style="font-weight: 400; color: blue ! important; font-family: Verdana,Arial,Helvetica,sans-serif;"><span class="kLink" style="font-weight: 400; color: blue ! important; font-family: Verdana,Arial,Helvetica,sans-serif; position: relative;">software</span></span></a>
+is programming the PIC by loading up the hex file (unless you have a
+12F675 that has an oscillator calibration value that you will want to
+keep -in this case do a read first).<br></span><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><span style="font-style: italic;" kdu1n="0" zwvlw="8"><br>Note: You have to <span style="font-weight: bold;" kdu1n="0" zwvlw="0">select the device manually</span>
+it is not defined in the hex file. Although ICPROG stores the current
+device in use between sessions you have to select a new device manually
+when you start a new hardware project<br><br>Note: Fuses and oscillator settings <span style="font-weight: bold;" kdu1n="0" zwvlw="0">are</span> controlled from the hex file </span></span><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><span style="font-style: italic;" kdu1n="0" zwvlw="0">so all you need to do is check that they match your settings in the compiler or assembler</span></span><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><span style="font-style: italic;">.</span></span><br><span style="font-family: Verdana,Arial,Helvetica,sans-serif;"><span style="font-weight: bold;"><br></span></span><span kdu1n="0" zwvlw="0" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;">Hit the open button to load your hex file.<br><span style="font-style: italic;"><span style="text-decoration: underline;"></span></span></span><span kdu1n="0" zwvlw="1" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><br>Note how the oscillator, write enable and fuses have changed (controlled from the hex file):<br></span><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><br></span><table style="width: 180px; text-align: left;" border="0" cellpadding="0" cellspacing="0"><tbody><tr><td><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><img style="width: 249px; height: 391px;" alt="ICPROG hex loaded left" src="icsp_files/pic-programming-icprog-hex-loaded_left.png"></span></td><td><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><img style="width: 240px; height: 391px;" alt="ICPROG hex loaded right" src="icsp_files/pic-programming-icprog-hex-loaded_right.png"></span></td></tr></tbody></table><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><br><br></span></span><h3><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><span kdu1n="0" zwvlw="0" style="font-family: Verdana,Arial,Helvetica,sans-serif;">Erase device</span></span></h3><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><span kdu1n="0" zwvlw="4" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><img style="float: left; width: 31px; height: 33px;" alt="ICPROG erase button" src="icsp_files/pic-programming-icprog-erase-button.png" hspace="10">The
+next PIC programming action is to erase the device by hitting the erase
+device button. It sends a command to the PIC which erases the whole
+device including protection bits (in newer devices). Old devices used
+to be un-usable after you had set the protection bits!<br><br>So this command quickly erases the chip.<br><br><span style="font-style: italic;" kdu1n="0" zwvlw="0">Note:
+You don't have to use the erase button as the program button will
+overwrite the chip contents anyway. It is sometimes useful if you want
+to convince yourself that the program is actually programmed into the
+device correctly.</span><br></span></span><h3><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><span kdu1n="0" zwvlw="0" style="font-family: Verdana,Arial,Helvetica,sans-serif;">Program device</span></span></h3><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><span kdu1n="0" zwvlw="1" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><img style="float: left; width: 29px; height: 32px;" alt="ICPROG programme button" src="icsp_files/pic-programming-icprog-programme-button.png" hspace="10">The
+program device button does just that it programs the contents loaded
+from the hex file (in ICPROG memory) into the program memory of the PIC
+micro. If there is any EEPROM in the chip then it programs this as
+well. Finally it programs the configuration word.<br></span><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><span style="font-style: italic;"><br></span></span></span><h3><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><span kdu1n="0" zwvlw="0" style="font-family: Verdana,Arial,Helvetica,sans-serif;">Verify device</span></span></h3><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><span kdu1n="0" zwvlw="1" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><img style="float: left; width: 26px; height: 31px;" alt="ICPROG verify button" src="icsp_files/pic-programming-icprog-verify-button.png" hspace="10">The verify device button reads back the entire contents of the chip ensuring that it matches the hex file (loaded into ICPROG).<br><br></span></span><div style="float: left; width: 336px; height: 280px;"><script type="text/javascript"><!-- google_ad_client = "pub-9104060237506308"; google_ad_width = 336; google_ad_height = 280; google_ad_format = "336x280_as"; google_ad_type = "text"; //2007-08-14: 336x280-bot google_ad_channel = "6061246962"; google_color_border = "FFFFFF"; google_color_bg = "FFFFFF"; google_color_link = "0000FF"; google_color_text = "CC0000"; google_color_url = "E6E6E6"; //--></script><br><script src="icsp_files/show_ads.js" type="text/javascript"></script><iframe name="google_ads_frame" src="icsp_files/ads_004.htm" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" width="468" frameborder="0" height="15"></iframe><iframe name="google_ads_frame" marginwidth="0" marginheight="0" src="icsp_files/ads_005.htm" scrolling="no" width="336" frameborder="0" height="280"></iframe></div><span style="font-style: italic;" kdu1n="0" zwvlw="15">Note: Depending on<br>settings in:<br><br>Settings--&gt;<br>Options--&gt;<br>Programming<br><br>verification may automatically happen at the end.<br><br>Once
+you get used to ICPROG and your hardware works reliably you may only
+want to do a verify if something does not work otherwise it takes more
+time up.<br></span><h3><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><span kdu1n="0" zwvlw="0" style="font-family: Verdana,Arial,Helvetica,sans-serif;">Read device</span></span></h3><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><span kdu1n="0" zwvlw="1" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><img style="float: left; width: 30px; height: 31px;" alt="ICPROG read button" src="icsp_files/pic-programming-icprog-read-button.png" hspace="10">The
+read device button reads back the entire contents of the chip into the
+currently selected buffer (shown at the bottom of the ICPROG window).
+So you can save the hex file or compare it to the contents of another
+buffer.<br><br></span><span style="font-weight: normal; font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;" kdu1n="0" zwvlw="0">These are the only controls you need for successful PIC programming using ICPROG.</span><span style="font-weight: bold;"></span><span style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 85%;"><br></span></span>
+<div style="clear: both;"></div>
+</div>
+<div class="post-footer">
+<div class="post-footer-line post-footer-line-1"><span class="post-icons">
+<span class="item-action">
+<a href="http://www.blogger.com/email-post.g?blogID=4122542794788558771&amp;postID=4079975355934456379" title="Enviar esta postagem">
+<img alt="" class="icon-action" src="icsp_files/icon18_email.gif">
+</a>
+</span>
+<span class="item-control blog-admin pid-1641569391">
+<a href="http://www.blogger.com/post-edit.g?blogID=4122542794788558771&amp;postID=4079975355934456379" title="Editar postagem">
+<img alt="" class="icon-action" src="icsp_files/icon18_edit_allbkg.gif">
+</a>
+</span>
+</span>
+</div>
+<div class="post-footer-line post-footer-line-2"></div>
+<div class="post-footer-line post-footer-line-3"></div>
+</div>
+</div>
+<div class="comments" id="comments">
+<a name="comments"></a>
+<div id="backlinks-container">
+<div id="Blog1_backlinks-container">
+</div>
+</div>
+</div>
+<!-- google_ad_section_end -->
+</div>
+<div class="blog-pager" id="blog-pager">
+<span id="blog-pager-newer-link">
+<a class="blog-pager-newer-link" href="http://pic-rosa.blogspot.com/2007/09/uma-programador-de-pic-baseado-no-an589.html" id="Blog1_blog-pager-newer-link" title="Postagem mais recente">Postagem mais recente</a>
+</span>
+<span id="blog-pager-older-link">
+<a class="blog-pager-older-link" href="http://pic-rosa.blogspot.com/2007/09/pic-writer-kits.html" id="Blog1_blog-pager-older-link" title="Postagem mais antiga">Postagem mais antiga</a>
+</span>
+<a class="home-link" href="http://pic-rosa.blogspot.com/">Início</a>
+</div>
+<div class="clear"></div>
+<div class="post-feeds">
+</div>
+</div><div class="widget AdSense" id="AdSense1">
+<div class="widget-content">
+<script type="text/javascript"><!--
+google_ad_client="pub-2423067961585709";
+google_ad_host="pub-1556223355139109";
+google_ad_width=468;
+google_ad_height=15;
+google_ad_format="468x15_0ads_al_s";
+google_color_border="FFFFFF";
+google_color_bg="FFFFFF";
+google_color_link="336699";
+google_color_url="999999";
+google_color_text="333333";
+//--></script>
+<script type="text/javascript" src="icsp_files/show_ads.js">
+</script><iframe name="google_ads_frame" src="icsp_files/ads_006.htm" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" width="468" frameborder="0" height="15"></iframe>
+</div>
+</div><div class="widget AdSense" id="AdSense4">
+<div class="widget-content">
+<script type="text/javascript"><!--
+google_ad_client="pub-2423067961585709";
+google_ad_host="pub-1556223355139109";
+google_ad_width=336;
+google_ad_height=280;
+google_ad_format="336x280_as";
+google_ad_type="text";
+google_color_border="FFFFFF";
+google_color_bg="FFFFFF";
+google_color_link="336699";
+google_color_url="999999";
+google_color_text="333333";
+//--></script>
+<script type="text/javascript" src="icsp_files/show_ads.js">
+</script><iframe name="google_ads_frame" src="icsp_files/ads_007.htm" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" width="336" frameborder="0" height="280"></iframe>
+</div>
+</div></div>
+</div>
+<div id="sidebar-wrapper">
+<div class="sidebar section" id="sidebar"><div class="widget Text" id="Text2">
+<h2 class="title">e-Mail de contato sobre esta página</h2>
+<div class="widget-content">
+<a href="mailto:Pic@carlos-rosa.com">Pic@carlos-rosa.com</a><br>
+</div>
+<div class="clear"></div>
+<span class="widget-item-control">
+<span class="item-control blog-admin">
+<a class="quickedit" href="http://www.blogger.com/rearrange?blogID=4122542794788558771&amp;widgetType=Text&amp;widgetId=Text2&amp;action=editWidget" onclick='return _WidgetManager._PopupConfig(document.getElementById("Text2"));' target="configText2" title="Editar">
+<img alt="" src="icsp_files/icon18_wrench_allbkg.png">
+</a>
+</span>
+</span>
+<div class="clear"></div>
+</div><div class="widget Profile" id="Profile1">
+<h2>Quem sou eu</h2>
+<div class="widget-content">
+<a href="http://www.blogger.com/profile/14677894540545530152"><img alt="Minha foto" class="profile-img" src="icsp_files/www.jpg" width="53" height="80"></a>
+<dl class="profile-datablock">
+<dt class="profile-data">Carlos Alberto Rosa</dt>
+<dd class="profile-textblock">Mestrando da Escola Politécnica da USP na área de Projetos de Circuitos Integrados Digitais.</dd>
+</dl>
+<a class="profile-link" href="http://www.blogger.com/profile/14677894540545530152">Visualizar meu perfil completo</a>
+<div class="clear"></div>
+<span class="widget-item-control">
+<span class="item-control blog-admin">
+<a class="quickedit" href="http://www.blogger.com/rearrange?blogID=4122542794788558771&amp;widgetType=Profile&amp;widgetId=Profile1&amp;action=editWidget" onclick='return _WidgetManager._PopupConfig(document.getElementById("Profile1"));' target="configProfile1" title="Editar">
+<img alt="" src="icsp_files/icon18_wrench_allbkg.png">
+</a>
+</span>
+</span>
+<div class="clear"></div>
+</div>
+</div><div class="widget LinkList" id="LinkList2">
+<h2>Menu Options</h2>
+<div class="widget-content">
+<ul>
+<li><a href="http://pic-rosa.blogspot.com/">Home</a></li>
+<li><a href="http://carlos-rosa.com/">Sobre o Autor</a></li>
+<li><a href="http://sitemap.carlos-rosa.com/">Site Map</a></li>
+</ul>
+<div class="clear"></div>
+<span class="widget-item-control">
+<span class="item-control blog-admin">
+<a class="quickedit" href="http://www.blogger.com/rearrange?blogID=4122542794788558771&amp;widgetType=LinkList&amp;widgetId=LinkList2&amp;action=editWidget" onclick='return _WidgetManager._PopupConfig(document.getElementById("LinkList2"));' target="configLinkList2" title="Editar">
+<img alt="" src="icsp_files/icon18_wrench_allbkg.png">
+</a>
+</span>
+</span>
+<div class="clear"></div>
+</div>
+</div><div class="widget LinkList" id="LinkList8">
+<h2>Fornecedores de PIC</h2>
+<div class="widget-content">
+<ul>
+<li><a href="http://export.farnell.com/jsp/search/browse.jsp?N=500004+1000103&amp;Ntk=gensearch_001&amp;Ntt=PIC&amp;Ntx=">Catálogo Farnell.com</a></li>
+<li><a href="http://www.newark.com/jsp/search/browse.jsp?N=500003+1000855&amp;Ntk=gensearch_001&amp;Ntt=PIC&amp;Ntx=">Catálogo Newark.com</a></li>
+<li><a href="http://www.farnell.com.br/u_Busca.apw?BuscaRes=1&amp;cBusca=PIC#">Estoque na Farnell (Brasil)</a></li>
+</ul>
+<div class="clear"></div>
+<span class="widget-item-control">
+<span class="item-control blog-admin">
+<a class="quickedit" href="http://www.blogger.com/rearrange?blogID=4122542794788558771&amp;widgetType=LinkList&amp;widgetId=LinkList8&amp;action=editWidget" onclick='return _WidgetManager._PopupConfig(document.getElementById("LinkList8"));' target="configLinkList8" title="Editar">
+<img alt="" src="icsp_files/icon18_wrench_allbkg.png">
+</a>
+</span>
+</span>
+<div class="clear"></div>
+</div>
+</div><div class="widget LinkList" id="LinkList7">
+<h2>Páginas Pessoais</h2>
+<div class="widget-content">
+<ul>
+<li><a href="http://www.terra.es/personal/fremiro/home.htm">Fernando Remiro</a></li>
+<li><a href="http://personal.redestb.es/castillo/">José Antonio Sánchez Castillo</a></li>
+</ul>
+<div class="clear"></div>
+<span class="widget-item-control">
+<span class="item-control blog-admin">
+<a class="quickedit" href="http://www.blogger.com/rearrange?blogID=4122542794788558771&amp;widgetType=LinkList&amp;widgetId=LinkList7&amp;action=editWidget" onclick='return _WidgetManager._PopupConfig(document.getElementById("LinkList7"));' target="configLinkList7" title="Editar">
+<img alt="" src="icsp_files/icon18_wrench_allbkg.png">
+</a>
+</span>
+</span>
+<div class="clear"></div>
+</div>
+</div><div class="widget LinkList" id="LinkList6">
+<h2>Editora</h2>
+<div class="widget-content">
+<ul>
+<li><a href="http://www.ra-ma.es/">www.ra-ma.es</a></li>
+</ul>
+<div class="clear"></div>
+<span class="widget-item-control">
+<span class="item-control blog-admin">
+<a class="quickedit" href="http://www.blogger.com/rearrange?blogID=4122542794788558771&amp;widgetType=LinkList&amp;widgetId=LinkList6&amp;action=editWidget" onclick='return _WidgetManager._PopupConfig(document.getElementById("LinkList6"));' target="configLinkList6" title="Editar">
+<img alt="" src="icsp_files/icon18_wrench_allbkg.png">
+</a>
+</span>
+</span>
+<div class="clear"></div>
+</div>
+</div><div class="widget LinkList" id="LinkList5">
+<h2>Fórum e Groups</h2>
+<div class="widget-content">
+<ul>
+<li><a href="http://forum.microchip.com/">forum.microchip.com</a></li>
+<li><a href="http://ar.groups.yahoo.com/group/PicListLatina/messages">Pic List Latina</a></li>
+<li><a href="http://www.comunidadelectronicos.com/foros.htm#Foros">www.comunidadelectronicos.com</a></li>
+<li><a href="http://www.todopic.com.ar/foros/index.php">www.todopic.com.ar</a></li>
+</ul>
+<div class="clear"></div>
+<span class="widget-item-control">
+<span class="item-control blog-admin">
+<a class="quickedit" href="http://www.blogger.com/rearrange?blogID=4122542794788558771&amp;widgetType=LinkList&amp;widgetId=LinkList5&amp;action=editWidget" onclick='return _WidgetManager._PopupConfig(document.getElementById("LinkList5"));' target="configLinkList5" title="Editar">
+<img alt="" src="icsp_files/icon18_wrench_allbkg.png">
+</a>
+</span>
+</span>
+<div class="clear"></div>
+</div>
+</div><div class="widget LinkList" id="LinkList1">
+<h2>Links Diversos</h2>
+<div class="widget-content">
+<ul>
+<li><a href="http://br.geocities.com/alexrobotica/eletronic_robotica_pics_projetos.html">Luiz Alexandre de Souza Costa</a></li>
+<li><a href="http://people.man.ac.uk/%7Embhstdj/">PIC Projects by David Tait</a></li>
+<li><a href="http://www.best-microcontroller-projects.com/">www.best-microcontroller-projects.com (Best Microcontroller Projects)</a></li>
+<li><a href="http://www.edaboard.com/">www.edaboard.com</a></li>
+<li><a href="http://www.ic-prog.com/">www.ic-prog.com</a></li>
+<li><a href="http://www.microchip.com/">www.microchip.com</a></li>
+<li><a href="http://www.pic16f84a.com/">www.pic16f84a.com</a></li>
+<li><a href="http://www.piclist.com/">www.piclist.com</a></li>
+<li><a href="http://www.todopic.com.ar/">www.todopic.com.ar</a></li>
+<li><a href="http://www.ubasics.com/">www.ubasics.com (Micro basics)</a></li>
+<li><a href="http://www.ucontrol.com.ar/">www.ucontrol.com.ar</a></li>
+<li><a href="http://www.voti.nl/">www.voti.nl (Wouter van Ooijen)</a></li>
+<li><a href="http://www.winpic800.com/">www.winpic800.com</a></li>
+</ul>
+<div class="clear"></div>
+<span class="widget-item-control">
+<span class="item-control blog-admin">
+<a class="quickedit" href="http://www.blogger.com/rearrange?blogID=4122542794788558771&amp;widgetType=LinkList&amp;widgetId=LinkList1&amp;action=editWidget" onclick='return _WidgetManager._PopupConfig(document.getElementById("LinkList1"));' target="configLinkList1" title="Editar">
+<img alt="" src="icsp_files/icon18_wrench_allbkg.png">
+</a>
+</span>
+</span>
+<div class="clear"></div>
+</div>
+</div><div class="widget LinkList" id="LinkList4">
+<h2>Pastas</h2>
+<div class="widget-content">
+<ul>
+<li><a href="http://www.lapsi.eletro.ufrgs.br/Disciplinas/ENG-SemAcad-PIC/">ENG-SemAcad-PIC (UFRGS)</a></li>
+</ul>
+<div class="clear"></div>
+<span class="widget-item-control">
+<span class="item-control blog-admin">
+<a class="quickedit" href="http://www.blogger.com/rearrange?blogID=4122542794788558771&amp;widgetType=LinkList&amp;widgetId=LinkList4&amp;action=editWidget" onclick='return _WidgetManager._PopupConfig(document.getElementById("LinkList4"));' target="configLinkList4" title="Editar">
+<img alt="" src="icsp_files/icon18_wrench_allbkg.png">
+</a>
+</span>
+</span>
+<div class="clear"></div>
+</div>
+</div><div class="widget LinkList" id="LinkList3">
+<h2>Download Compiladores</h2>
+<div class="widget-content">
+<ul>
+<li><a href="http://ww1.microchip.com/downloads/en/DeviceDoc/MPLAB_Asm30_Link_Util_51317c.pdf">Manual MPLAB da Microchip</a></li>
+<li><a href="http://www.ccsinfo.com/">www.ccsinfo.com (C Compiler for PIC)</a></li>
+<li><a href="http://www.htsoft.com/">www.htsoft.com (C Compiler for PIC)</a></li>
+</ul>
+<div class="clear"></div>
+<span class="widget-item-control">
+<span class="item-control blog-admin">
+<a class="quickedit" href="http://www.blogger.com/rearrange?blogID=4122542794788558771&amp;widgetType=LinkList&amp;widgetId=LinkList3&amp;action=editWidget" onclick='return _WidgetManager._PopupConfig(document.getElementById("LinkList3"));' target="configLinkList3" title="Editar">
+<img alt="" src="icsp_files/icon18_wrench_allbkg.png">
+</a>
+</span>
+</span>
+<div class="clear"></div>
+</div>
+</div><div class="widget Label" id="Label1">
+<h2>Site Map</h2>
+<div class="widget-content">
+<ul>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Application%20Notes">
+Application Notes
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Buying%20PICs">
+Buying PICs
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Commercial%20PIC%20Tools%20and%20Toys">
+Commercial PIC Tools and Toys
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Datasheets">
+Datasheets
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Detalhes%20do%20ICSP%20do%20PIC%20e%20como%20us%C3%A1-lo">
+Detalhes do ICSP do PIC e como usá-lo
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/DIY%20PIC%20Programmers">
+DIY PIC Programmers
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Firmware%20Drivers">
+Firmware Drivers
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Gravador%20Picburner">
+Gravador Picburner
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/IC%20Prog">
+IC Prog
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Introdu%C3%A7%C3%A3o%20ao%20PIC16F84">
+Introdução ao PIC16F84
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/JAL%3A%20Just%20Another%20Language">
+JAL: Just Another Language
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Links">
+Links
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Microcontrolador%20PIC16F84.%20Desarrollo%20de%20Proyectos.%20Editorial%20Ra-Ma">
+Microcontrolador PIC16F84. Desarrollo de Proyectos. Editorial Ra-Ma
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Miscellaneous%20PIC%20Related%20Files">
+Miscellaneous PIC Related Files
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/PIC%20Microcontroller%20Archive">
+PIC Microcontroller Archive
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/PIC%20Projects">
+PIC Projects
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/PIC%20Projects%20by%20David%20Tait">
+PIC Projects by David Tait
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/PIC%20Writer%20Kits">
+PIC Writer Kits
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/PicBurner">
+PicBurner
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Programando%20o%20PIC%20usando%20ICSP%20e%20ICPROG">
+Programando o PIC usando ICSP e ICPROG
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Programming%20dsPIC%20Microcontrollers%20in%20PASCAL%20%E2%80%94%20online%20%28free%29">
+Programming dsPIC Microcontrollers in PASCAL — online (free)
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Programming%20PIC%20Microcontrollers%20in%20BASIC%20%E2%80%94%20online%20%28free%29">
+Programming PIC Microcontrollers in BASIC — online (free)
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Programming%20Specifications">
+Programming Specifications
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Recommended%20Books">
+Recommended Books
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Source%20Code%20for%20PIC">
+Source Code for PIC
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Uma%20programador%20de%20PIC%20baseado%20no%20AN589%20da%20Microchip">
+Uma programador de PIC baseado no AN589 da Microchip
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Which%20PIC%20to%20use%3F">
+Which PIC to use?
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/WISP%20Tool%3A%20DOS%20command%20line%20interface%20for%20WISP%20and%20WLoader">
+WISP Tool: DOS command line interface for WISP and WLoader
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Wisp628%20an%20in-circuit%20flash%20PICmicro%20Programmer">
+Wisp628 an in-circuit flash PICmicro Programmer
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/WISP%3A%20Wouter%27s%20In%20-%20System%20flash%20PIC%20Programmer">
+WISP: Wouter's In - System flash PIC Programmer
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/WLoader%20-%20A%2016F877%20Application%20Loader">
+WLoader - A 16F877 Application Loader
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Wouter%20van%20Ooijen">
+Wouter van Ooijen
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Wouter%20van%20Ooijen%3A%20Webshop%20Price%20List">
+Wouter van Ooijen: Webshop Price List
+</a>
+<span dir="ltr">(1)</span>
+</li>
+<li>
+<a dir="ltr" href="http://pic-rosa.blogspot.com/search/label/Write%20PIC">
+Write PIC
+</a>
+<span dir="ltr">(1)</span>
+</li>
+</ul>
+<div class="clear"></div>
+<span class="widget-item-control">
+<span class="item-control blog-admin">
+<a class="quickedit" href="http://www.blogger.com/rearrange?blogID=4122542794788558771&amp;widgetType=Label&amp;widgetId=Label1&amp;action=editWidget" onclick='return _WidgetManager._PopupConfig(document.getElementById("Label1"));' target="configLabel1" title="Editar">
+<img alt="" src="icsp_files/icon18_wrench_allbkg.png">
+</a>
+</span>
+</span>
+<div class="clear"></div>
+</div>
+</div><div class="widget AdSense" id="AdSense3">
+<div class="widget-content">
+<script type="text/javascript"><!--
+google_ad_client="pub-2423067961585709";
+google_ad_host="pub-1556223355139109";
+google_ad_width=160;
+google_ad_height=600;
+google_ad_format="160x600_as";
+google_ad_type="text";
+google_color_border="FFFFFF";
+google_color_bg="FFFFFF";
+google_color_link="336699";
+google_color_url="336699";
+google_color_text="333333";
+//--></script>
+<script type="text/javascript" src="icsp_files/show_ads.js">
+</script><iframe name="google_ads_frame" src="icsp_files/ads_008.htm" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" width="160" frameborder="0" height="600"></iframe>
+</div>
+</div><div class="widget AdSense" id="AdSense5">
+<div class="widget-content">
+<script type="text/javascript"><!--
+google_ad_client="pub-2423067961585709";
+google_ad_host="pub-1556223355139109";
+google_ad_width=160;
+google_ad_height=600;
+google_ad_format="160x600_as";
+google_ad_type="text";
+google_color_border="FFFFFF";
+google_color_bg="FFFFFF";
+google_color_link="336699";
+google_color_url="336699";
+google_color_text="333333";
+//--></script>
+<script type="text/javascript" src="icsp_files/show_ads.js">
+</script><iframe name="google_ads_frame" src="icsp_files/ads_009.htm" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" width="160" frameborder="0" height="600"></iframe>
+</div>
+</div></div>
+</div>
+<!-- spacer for skins that want sidebar and main to be the same height-->
+<div class="clear">&nbsp;</div>
+</div>
+<!-- end content-wrapper -->
+<div id="footer-wrapper">
+<div class="footer section" id="footer"><div class="widget Text" id="Text1">
+<div class="widget-content">
+<center>Copyright © 2008 <a href="http://carlos-rosa.com/">Carlos Alberto Rosa</a> - São Paulo - Brasil - <a href="http://sitemap.carlos-rosa.com/">Site Map</a></center>
+</div>
+<div class="clear"></div>
+<span class="widget-item-control">
+<span class="item-control blog-admin">
+<a class="quickedit" href="http://www.blogger.com/rearrange?blogID=4122542794788558771&amp;widgetType=Text&amp;widgetId=Text1&amp;action=editWidget" onclick='return _WidgetManager._PopupConfig(document.getElementById("Text1"));' target="configText1" title="Editar">
+<img alt="" src="icsp_files/icon18_wrench_allbkg.png">
+</a>
+</span>
+</span>
+<div class="clear"></div>
+</div></div>
+</div>
+</div></div>
+<!-- end outer-wrapper -->
+<script type="text/javascript" src="icsp_files/3999149722-widgets.js"></script>
+<script type="text/javascript">
+_WidgetManager._Init('http://www.blogger.com/rearrange?blogID=4122542794788558771', 'http://pic-rosa.blogspot.com/2007/09/icsp.html','4122542794788558771');
+_WidgetManager._SetPageActionUrl('http://www.blogger.com/display?blogID=4122542794788558771', 'DOSJC9n0Gvs-tdnusiosHCq-e-A:1212114653588');
+_WidgetManager._SetDataContext([{'name': 'blog', 'data': {'title': 'PIC - Programmable Integrated Circuits', 'pageType': 'item', 'url': 'http://pic-rosa.blogspot.com/2007/09/icsp.html', 'homepageUrl': 'http://pic-rosa.blogspot.com/', 'pageName': 'Programando o PIC usando ICSP e ICPROG', 'pageTitle': 'PIC - Programmable Integrated Circuits: Programando o PIC usando ICSP e ICPROG', 'encoding': 'UTF-8', 'isPrivate': false, 'languageDirection': 'ltr', 'feedLinks': '\74link rel\75\42alternate\42 type\75\42application/atom+xml\42 title\75\42PIC - Programmable Integrated Circuits - Atom\42 href\75\42http://pic-rosa.blogspot.com/feeds/posts/default\42 /\76\n\74link rel\75\42alternate\42 type\75\42application/rss+xml\42 title\75\42PIC - Programmable Integrated Circuits - RSS\42 href\75\42http://pic-rosa.blogspot.com/feeds/posts/default?alt\75rss\42 /\76\n\74link rel\75\42service.post\42 type\75\42application/atom+xml\42 title\75\42PIC - Programmable Integrated Circuits - Atom\42 href\75\42http://www.blogger.com/feeds/4122542794788558771/posts/default\42 /\76\n\74link rel\75\42EditURI\42 type\75\42application/rsd+xml\42 title\75\42RSD\42 href\75\42http://www.blogger.com/rsd.g?blogID\0754122542794788558771\42 /\76\n\74link rel\75\42alternate\42 type\75\42application/atom+xml\42 title\75\42PIC - Programmable Integrated Circuits - Atom\42 href\75\42http://pic-rosa.blogspot.com/feeds/4079975355934456379/comments/default\42 /\76\n', 'meTag': '', 'openIdOpTag': ''}}]);
+_WidgetManager._SetSystemMarkup({'layout': {'varName': '', 'template': '\74div class\75\47widget-wrap1\47\76\n\74div class\75\47widget-wrap2\47\76\n\74div class\75\47widget-wrap3\47\76\n\74div class\75\47widget-content\47\76\n\74div class\75\47layout-title\47\76\74data:layout-title\76\74/data:layout-title\76\74/div\76\n\74a class\75\47editlink\47 expr:href\75\47data:widget.quickEditUrl\47 expr:onclick\75\47\46quot;return _WidgetManager._PopupConfig(document.getElementById(\\\46quot;\46quot; +       data:widget.instanceId + \46quot;\\\46quot;));\46quot;\47 target\75\47chooseWidget\47\76\74data:edit-link\76\74/data:edit-link\76\74/a\76\n\74/div\76\n\74/div\76\n\74/div\76\n\74/div\076'}, 'quickedit': {'varName': '', 'template': '\74div class\75\47clear\47\76\74/div\76\n\74span class\75\47widget-item-control\47\76\n\74span class\75\47item-control blog-admin\47\76\n\74a class\75\47quickedit\47 expr:href\75\47data:widget.quickEditUrl\47 expr:onclick\75\47\46quot;return _WidgetManager._PopupConfig(document.getElementById(\\\46quot;\46quot; +       data:widget.instanceId + \46quot;\\\46quot;));\46quot;\47 expr:target\75\47\46quot;config\46quot; + data:widget.instanceId\47 expr:title\75\47data:edit-link\47\76\n\74img alt\75\47\47 src\75\47http://www.blogger.com/img/icon18_wrench_allbkg.png\47/\76\n\74/a\76\n\74/span\76\n\74/span\76\n\74div class\75\47clear\47\76\74/div\076'}, 'all-head-content': {'varName': 'page', 'template': '\74meta expr:content\75\47\46quot;text/html; charset\75\46quot; + data:page.encoding\47 http-equiv\75\47Content-Type\47/\76\n\74meta content\75\47true\47 name\75\47MSSmartTagsPreventParsing\47/\76\n\74meta content\75\47blogger\47 name\75\47generator\47/\76\n\74data:blog.feedLinks\76\74/data:blog.feedLinks\76\n\74data:blog.meTag\76\74/data:blog.meTag\76\n\74data:blog.openIdOpTag\76\74/data:blog.openIdOpTag\76\n\74b:if cond\75\47data:page.isPrivate\47\76\n\74meta content\75\47NOINDEX,NOFOLLOW\47 name\75\47robots\47/\76\n\74/b:if\076'}});
+_WidgetManager._RegisterWidget('_TextView', new _WidgetInfo('Text1', 'footer',{'main': {'varName': '', 'template': '\74b:if cond\75\47data:title !\75 \46quot;\46quot;\47\76\n\74h2 class\75\47title\47\76\74data:title\76\74/data:title\76\74/h2\76\n\74/b:if\76\n\74div class\75\47widget-content\47\76\n\74data:content\76\74/data:content\76\n\74/div\76\n\74b:include name\75\47quickedit\47\76\74/b:include\076'}}, document.getElementById('Text1'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_TextView', new _WidgetInfo('Text2', 'sidebar',{'main': {'varName': '', 'template': '\74b:if cond\75\47data:title !\75 \46quot;\46quot;\47\76\n\74h2 class\75\47title\47\76\74data:title\76\74/data:title\76\74/h2\76\n\74/b:if\76\n\74div class\75\47widget-content\47\76\n\74data:content\76\74/data:content\76\n\74/div\76\n\74b:include name\75\47quickedit\47\76\74/b:include\076'}}, document.getElementById('Text2'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_ProfileView', new _WidgetInfo('Profile1', 'sidebar',{'main': {'varName': '', 'template': '\74b:if cond\75\47data:title !\75 \46quot;\46quot;\47\76\n\74h2\76\74data:title\76\74/data:title\76\74/h2\76\n\74/b:if\76\n\74div class\75\47widget-content\47\76\n\74b:if cond\75\47data:team \75\75 \46quot;true\46quot;\47\76\n\74ul\76\n\74b:loop values\75\47data:authors\47 var\75\47i\47\76\n\74li\76\74a expr:href\75\47data:i.userUrl\47\76\74data:i.display-name\76\74/data:i.display-name\76\74/a\76\74/li\76\n\74/b:loop\76\n\74/ul\76\n\74b:else\76\74/b:else\76\n\74b:if cond\75\47data:photo.url !\75 \46quot;\46quot;\47\76\n\74a expr:href\75\47data:userUrl\47\76\74img class\75\47profile-img\47 expr:alt\75\47data:photo.alt\47 expr:height\75\47data:photo.height\47 expr:src\75\47data:photo.url\47 expr:width\75\47data:photo.width\47/\76\74/a\76\n\74/b:if\76\n\74dl class\75\47profile-datablock\47\76\n\74dt class\75\47profile-data\47\76\74data:displayname\76\74/data:displayname\76\74/dt\76\n\74b:if cond\75\47data:showlocation \75\75 \46quot;true\46quot;\47\76\n\74dd class\75\47profile-data\47\76\74data:location\76\74/data:location\76\74/dd\76\n\74/b:if\76\n\74b:if cond\75\47data:aboutme !\75 \46quot;\46quot;\47\76\74dd class\75\47profile-textblock\47\76\74data:aboutme\76\74/data:aboutme\76\74/dd\76\74/b:if\76\n\74/dl\76\n\74a class\75\47profile-link\47 expr:href\75\47data:userUrl\47\76\74data:viewProfileMsg\76\74/data:viewProfileMsg\76\74/a\76\n\74/b:if\76\n\74b:include name\75\47quickedit\47\76\74/b:include\76\n\74/div\076'}}, document.getElementById('Profile1'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_LinkListView', new _WidgetInfo('LinkList2', 'sidebar',{'main': {'varName': '', 'template': '\74b:if cond\75\47data:title\47\76\74h2\76\74data:title\76\74/data:title\76\74/h2\76\74/b:if\76\n\74div class\75\47widget-content\47\76\n\74ul\76\n\74b:loop values\75\47data:links\47 var\75\47link\47\76\n\74li\76\74a expr:href\75\47data:link.target\47\76\74data:link.name\76\74/data:link.name\76\74/a\76\74/li\76\n\74/b:loop\76\n\74/ul\76\n\74b:include name\75\47quickedit\47\76\74/b:include\76\n\74/div\076'}}, document.getElementById('LinkList2'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_LinkListView', new _WidgetInfo('LinkList8', 'sidebar',{'main': {'varName': '', 'template': '\74b:if cond\75\47data:title\47\76\74h2\76\74data:title\76\74/data:title\76\74/h2\76\74/b:if\76\n\74div class\75\47widget-content\47\76\n\74ul\76\n\74b:loop values\75\47data:links\47 var\75\47link\47\76\n\74li\76\74a expr:href\75\47data:link.target\47\76\74data:link.name\76\74/data:link.name\76\74/a\76\74/li\76\n\74/b:loop\76\n\74/ul\76\n\74b:include name\75\47quickedit\47\76\74/b:include\76\n\74/div\076'}}, document.getElementById('LinkList8'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_LinkListView', new _WidgetInfo('LinkList7', 'sidebar',{'main': {'varName': '', 'template': '\74b:if cond\75\47data:title\47\76\74h2\76\74data:title\76\74/data:title\76\74/h2\76\74/b:if\76\n\74div class\75\47widget-content\47\76\n\74ul\76\n\74b:loop values\75\47data:links\47 var\75\47link\47\76\n\74li\76\74a expr:href\75\47data:link.target\47\76\74data:link.name\76\74/data:link.name\76\74/a\76\74/li\76\n\74/b:loop\76\n\74/ul\76\n\74b:include name\75\47quickedit\47\76\74/b:include\76\n\74/div\076'}}, document.getElementById('LinkList7'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_LinkListView', new _WidgetInfo('LinkList6', 'sidebar',{'main': {'varName': '', 'template': '\74b:if cond\75\47data:title\47\76\74h2\76\74data:title\76\74/data:title\76\74/h2\76\74/b:if\76\n\74div class\75\47widget-content\47\76\n\74ul\76\n\74b:loop values\75\47data:links\47 var\75\47link\47\76\n\74li\76\74a expr:href\75\47data:link.target\47\76\74data:link.name\76\74/data:link.name\76\74/a\76\74/li\76\n\74/b:loop\76\n\74/ul\76\n\74b:include name\75\47quickedit\47\76\74/b:include\76\n\74/div\076'}}, document.getElementById('LinkList6'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_LinkListView', new _WidgetInfo('LinkList5', 'sidebar',{'main': {'varName': '', 'template': '\74b:if cond\75\47data:title\47\76\74h2\76\74data:title\76\74/data:title\76\74/h2\76\74/b:if\76\n\74div class\75\47widget-content\47\76\n\74ul\76\n\74b:loop values\75\47data:links\47 var\75\47link\47\76\n\74li\76\74a expr:href\75\47data:link.target\47\76\74data:link.name\76\74/data:link.name\76\74/a\76\74/li\76\n\74/b:loop\76\n\74/ul\76\n\74b:include name\75\47quickedit\47\76\74/b:include\76\n\74/div\076'}}, document.getElementById('LinkList5'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_LinkListView', new _WidgetInfo('LinkList1', 'sidebar',{'main': {'varName': '', 'template': '\74b:if cond\75\47data:title\47\76\74h2\76\74data:title\76\74/data:title\76\74/h2\76\74/b:if\76\n\74div class\75\47widget-content\47\76\n\74ul\76\n\74b:loop values\75\47data:links\47 var\75\47link\47\76\n\74li\76\74a expr:href\75\47data:link.target\47\76\74data:link.name\76\74/data:link.name\76\74/a\76\74/li\76\n\74/b:loop\76\n\74/ul\76\n\74b:include name\75\47quickedit\47\76\74/b:include\76\n\74/div\076'}}, document.getElementById('LinkList1'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_LinkListView', new _WidgetInfo('LinkList4', 'sidebar',{'main': {'varName': '', 'template': '\74b:if cond\75\47data:title\47\76\74h2\76\74data:title\76\74/data:title\76\74/h2\76\74/b:if\76\n\74div class\75\47widget-content\47\76\n\74ul\76\n\74b:loop values\75\47data:links\47 var\75\47link\47\76\n\74li\76\74a expr:href\75\47data:link.target\47\76\74data:link.name\76\74/data:link.name\76\74/a\76\74/li\76\n\74/b:loop\76\n\74/ul\76\n\74b:include name\75\47quickedit\47\76\74/b:include\76\n\74/div\076'}}, document.getElementById('LinkList4'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_LinkListView', new _WidgetInfo('LinkList3', 'sidebar',{'main': {'varName': '', 'template': '\74b:if cond\75\47data:title\47\76\74h2\76\74data:title\76\74/data:title\76\74/h2\76\74/b:if\76\n\74div class\75\47widget-content\47\76\n\74ul\76\n\74b:loop values\75\47data:links\47 var\75\47link\47\76\n\74li\76\74a expr:href\75\47data:link.target\47\76\74data:link.name\76\74/data:link.name\76\74/a\76\74/li\76\n\74/b:loop\76\n\74/ul\76\n\74b:include name\75\47quickedit\47\76\74/b:include\76\n\74/div\076'}}, document.getElementById('LinkList3'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_LabelView', new _WidgetInfo('Label1', 'sidebar',{'main': {'varName': '', 'template': '\74b:if cond\75\47data:title\47\76\n\74h2\76\74data:title\76\74/data:title\76\74/h2\76\n\74/b:if\76\n\74div class\75\47widget-content\47\76\n\74ul\76\n\74b:loop values\75\47data:labels\47 var\75\47label\47\76\n\74li\76\n\74b:if cond\75\47data:blog.url \75\75 data:label.url\47\76\n\74span expr:dir\75\47data:blog.languageDirection\47\76\n\74data:label.name\76\74/data:label.name\76\n\74/span\76\n\74b:else\76\74/b:else\76\n\74a expr:dir\75\47data:blog.languageDirection\47 expr:href\75\47data:label.url\47\76\n\74data:label.name\76\74/data:label.name\76\n\74/a\76\n\74/b:if\76\n\74span dir\75\47ltr\47\76(\74data:label.count\76\74/data:label.count\76)\74/span\76\n\74/li\76\n\74/b:loop\76\n\74/ul\76\n\74b:include name\75\47quickedit\47\76\74/b:include\76\n\74/div\076'}}, document.getElementById('Label1'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_AdSenseView', new _WidgetInfo('AdSense3', 'sidebar',{'main': {'varName': '', 'template': '\74div class\75\47widget-content\47\76\n\74data:adCode\76\74/data:adCode\76\n\74/div\076'}}, document.getElementById('AdSense3'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_AdSenseView', new _WidgetInfo('AdSense5', 'sidebar',{'main': {'varName': '', 'template': '\74div class\75\47widget-content\47\76\n\74data:adCode\76\74/data:adCode\76\n\74/div\076'}}, document.getElementById('AdSense5'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_HeaderView', new _WidgetInfo('Header1', 'header'));
+_WidgetManager._RegisterWidget('_NavbarView', new _WidgetInfo('Navbar1', 'navbar'));
+_WidgetManager._RegisterWidget('_AdSenseView', new _WidgetInfo('AdSense2', 'main',{'main': {'varName': '', 'template': '\74div class\75\47widget-content\47\76\n\74data:adCode\76\74/data:adCode\76\n\74/div\076'}}, document.getElementById('AdSense2'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_BlogView', new _WidgetInfo('Blog1', 'main',{'main': {'varName': 'top', 'template': '\74div class\75\47blog-posts hfeed\47\76\n\74b:include data\75\47top\47 name\75\47status-message\47\76\74/b:include\76\n\74data:adStart\76\74/data:adStart\76\n\74b:loop values\75\47data:posts\47 var\75\47post\47\76\n\74b:if cond\75\47data:post.dateHeader\47\76\n\74h2 class\75\47date-header\47\76\74data:post.dateHeader\76\74/data:post.dateHeader\76\74/h2\76\n\74/b:if\76\n\74b:include data\75\47post\47 name\75\47post\47\76\74/b:include\76\n\74b:if cond\75\47data:blog.pageType \75\75 \46quot;item\46quot;\47\76\n\74b:include data\75\47post\47 name\75\47comments\47\76\74/b:include\76\n\74/b:if\76\n\74b:if cond\75\47data:post.includeAd\47\76\n\74data:adEnd\76\74/data:adEnd\76\n\74data:adCode\76\74/data:adCode\76\n\74data:adStart\76\74/data:adStart\76\n\74/b:if\76\n\74/b:loop\76\n\74data:adEnd\76\74/data:adEnd\76\n\74/div\76\n\74b:include name\75\47nextprev\47\76\74/b:include\76\n\74b:include name\75\47feedLinks\47\76\74/b:include\76\n\74b:if cond\75\47data:top.showStars\47\76\n\74script src\75\47http://www.google.com/jsapi\47 type\75\47text/javascript\47\76\74/script\76\n\74script type\75\47text/javascript\47\76\n      google.load(\46quot;annotations\46quot;, \46quot;1\46quot;);\n      function initialize() {\n        google.annotations.createAll();\n        google.annotations.fetch();\n      }\n      google.setOnLoadCallback(initialize);\n    \74/script\76\n\74/b:if\076'}, 'nextprev': {'varName': '', 'template': '\74div class\75\47blog-pager\47 id\75\47blog-pager\47\76\n\74b:if cond\75\47data:newerPageUrl\47\76\n\74span id\75\47blog-pager-newer-link\47\76\n\74a class\75\47blog-pager-newer-link\47 expr:href\75\47data:newerPageUrl\47 expr:id\75\47data:widget.instanceId + \46quot;_blog-pager-newer-link\46quot;\47 expr:title\75\47data:newerPageTitle\47\76\74data:newerPageTitle\76\74/data:newerPageTitle\76\74/a\76\n\74/span\76\n\74/b:if\76\n\74b:if cond\75\47data:olderPageUrl\47\76\n\74span id\75\47blog-pager-older-link\47\76\n\74a class\75\47blog-pager-older-link\47 expr:href\75\47data:olderPageUrl\47 expr:id\75\47data:widget.instanceId + \46quot;_blog-pager-older-link\46quot;\47 expr:title\75\47data:olderPageTitle\47\76\74data:olderPageTitle\76\74/data:olderPageTitle\76\74/a\76\n\74/span\76\n\74/b:if\76\n\74b:if cond\75\47data:blog.homepageUrl !\75 data:blog.url\47\76\n\74a class\75\47home-link\47 expr:href\75\47data:blog.homepageUrl\47\76\74data:homeMsg\76\74/data:homeMsg\76\74/a\76\n\74b:else\76\74/b:else\76\n\74b:if cond\75\47data:newerPageUrl\47\76\n\74a class\75\47home-link\47 expr:href\75\47data:blog.homepageUrl\47\76\74data:homeMsg\76\74/data:homeMsg\76\74/a\76\n\74/b:if\76\n\74/b:if\76\n\74/div\76\n\74div class\75\47clear\47\76\74/div\076'}, 'post': {'varName': 'post', 'template': '\74div class\75\47post hentry\47\76\n\74a expr:name\75\47data:post.id\47\76\74/a\76\n\74b:if cond\75\47data:post.title\47\76\n\74h3 class\75\47post-title entry-title\47\76\n\74b:if cond\75\47data:post.link\47\76\n\74a expr:href\75\47data:post.link\47\76\74data:post.title\76\74/data:post.title\76\74/a\76\n\74b:else\76\74/b:else\76\n\74b:if cond\75\47data:post.url\47\76\n\74a expr:href\75\47data:post.url\47\76\74data:post.title\76\74/data:post.title\76\74/a\76\n\74b:else\76\74/b:else\76\n\74data:post.title\76\74/data:post.title\76\n\74/b:if\76\n\74/b:if\76\n\74/h3\76\n\74/b:if\76\n\74div class\75\47post-header-line-1\47\76\74/div\76\n\74div class\75\47post-body entry-content\47\76\n\74p\76\74data:post.body\76\74/data:post.body\76\74/p\76\n\74div style\75\47clear: both;\47\76\74/div\76\n\74/div\76\n\74div class\75\47post-footer\47\76\n\74div class\75\47post-footer-line post-footer-line-1\47\76\74span class\75\47post-icons\47\76\n\74b:if cond\75\47data:post.emailPostUrl\47\76\n\74span class\75\47item-action\47\76\n\74a expr:href\75\47data:post.emailPostUrl\47 expr:title\75\47data:top.emailPostMsg\47\76\n\74img alt\75\47\47 class\75\47icon-action\47 src\75\47http://www.blogger.com/img/icon18_email.gif\47/\76\n\74/a\76\n\74/span\76\n\74/b:if\76\n\74b:include data\75\47post\47 name\75\47postQuickEdit\47\76\74/b:include\76\n\74/span\76\n\74/div\76\n\74div class\75\47post-footer-line post-footer-line-2\47\76\74/div\76\n\74div class\75\47post-footer-line post-footer-line-3\47\76\74/div\76\n\74/div\76\n\74/div\076'}, 'postQuickEdit': {'varName': 'post', 'template': '\74b:if cond\75\47data:post.editUrl\47\76\n\74span expr:class\75\47\46quot;item-control \46quot; + data:post.adminClass\47\76\n\74a expr:href\75\47data:post.editUrl\47 expr:title\75\47data:top.editPostMsg\47\76\n\74img alt\75\47\47 class\75\47icon-action\47 src\75\47http://www.blogger.com/img/icon18_edit_allbkg.gif\47/\76\n\74/a\76\n\74/span\76\n\74/b:if\076'}, 'commentDeleteIcon': {'varName': 'comment', 'template': '\74span expr:class\75\47\46quot;item-control \46quot; + data:comment.adminClass\47\76\n\74a expr:href\75\47data:comment.deleteUrl\47 expr:title\75\47data:top.deleteCommentMsg\47\76\n\74img src\75\47http://www.blogger.com/img/icon_delete13.gif\47/\76\n\74/a\76\n\74/span\076'}, 'backlinkDeleteIcon': {'varName': 'backlink', 'template': '\74span expr:class\75\47\46quot;item-control \46quot; + data:backlink.adminClass\47\76\n\74a expr:href\75\47data:backlink.deleteUrl\47 expr:title\75\47data:top.deleteBacklinkMsg\47\76\n\74img src\75\47http://www.blogger.com/img/icon_delete13.gif\47/\76\n\74/a\76\n\74/span\076'}, 'comments': {'varName': 'post', 'template': '\74div class\75\47comments\47 id\75\47comments\47\76\n\74a name\75\47comments\47\76\74/a\76\n\74b:if cond\75\47data:post.allowComments\47\76\n\74h4\76\n\74b:if cond\75\47data:post.numComments \75\75 1\47\76\n          1 \74data:commentLabel\76\74/data:commentLabel\76:\n        \74b:else\76\74/b:else\76\n\74data:post.numComments\76\74/data:post.numComments\76\n\74data:commentLabelPlural\76\74/data:commentLabelPlural\76:\n        \74/b:if\76\n\74/h4\76\n\74b:if cond\75\47data:post.commentPagingRequired\47\76\n\74span class\75\47paging-control-container\47\76\n\74a expr:class\75\47data:post.oldLinkClass\47 expr:href\75\47data:post.oldestLinkUrl\47\76\74data:post.oldestLinkText\76\74/data:post.oldestLinkText\76\74/a\76\n          \46#160;\n          \74a expr:class\75\47data:post.oldLinkClass\47 expr:href\75\47data:post.olderLinkUrl\47\76\74data:post.olderLinkText\76\74/data:post.olderLinkText\76\74/a\76\n          \46#160;\n          \74data:post.commentRangeText\76\74/data:post.commentRangeText\76\n          \46#160;\n          \74a expr:class\75\47data:post.newLinkClass\47 expr:href\75\47data:post.newerLinkUrl\47\76\74data:post.newerLinkText\76\74/data:post.newerLinkText\76\74/a\76\n          \46#160;\n          \74a expr:class\75\47data:post.newLinkClass\47 expr:href\75\47data:post.newestLinkUrl\47\76\74data:post.newestLinkText\76\74/data:post.newestLinkText\76\74/a\76\n\74/span\76\n\74/b:if\76\n\74dl id\75\47comments-block\47\76\n\74b:loop values\75\47data:post.comments\47 var\75\47comment\47\76\n\74dt expr:class\75\47\46quot;comment-author \46quot; + data:comment.authorClass\47 expr:id\75\47data:comment.anchorName\47\76\n\74a expr:name\75\47data:comment.anchorName\47\76\74/a\76\n\74b:if cond\75\47data:comment.authorUrl\47\76\n\74a expr:href\75\47data:comment.authorUrl\47 rel\75\47nofollow\47\76\74data:comment.author\76\74/data:comment.author\76\74/a\76\n\74b:else\76\74/b:else\76\n\74data:comment.author\76\74/data:comment.author\76\n\74/b:if\76\n\74data:commentPostedByMsg\76\74/data:commentPostedByMsg\76\n\74/dt\76\n\74dd class\75\47comment-body\47\76\n\74b:if cond\75\47data:comment.isDeleted\47\76\n\74span class\75\47deleted-comment\47\76\74data:comment.body\76\74/data:comment.body\76\74/span\76\n\74b:else\76\74/b:else\76\n\74p\76\74data:comment.body\76\74/data:comment.body\76\74/p\76\n\74/b:if\76\n\74/dd\76\n\74dd class\75\47comment-footer\47\76\n\74span class\75\47comment-timestamp\47\76\n\74a expr:href\75\47data:comment.url\47 title\75\47comment permalink\47\76\n\74data:comment.timestamp\76\74/data:comment.timestamp\76\n\74/a\76\n\74b:include data\75\47comment\47 name\75\47commentDeleteIcon\47\76\74/b:include\76\n\74/span\76\n\74/dd\76\n\74/b:loop\76\n\74/dl\76\n\74b:if cond\75\47data:post.commentPagingRequired\47\76\n\74span class\75\47paging-control-container\47\76\n\74a expr:class\75\47data:post.oldLinkClass\47 expr:href\75\47data:post.oldestLinkUrl\47\76\n\74data:post.oldestLinkText\76\74/data:post.oldestLinkText\76\n\74/a\76\n\74a expr:class\75\47data:post.oldLinkClass\47 expr:href\75\47data:post.olderLinkUrl\47\76\n\74data:post.olderLinkText\76\74/data:post.olderLinkText\76\n\74/a\76\n          \46#160;\n          \74data:post.commentRangeText\76\74/data:post.commentRangeText\76\n          \46#160;\n          \74a expr:class\75\47data:post.newLinkClass\47 expr:href\75\47data:post.newerLinkUrl\47\76\n\74data:post.newerLinkText\76\74/data:post.newerLinkText\76\n\74/a\76\n\74a expr:class\75\47data:post.newLinkClass\47 expr:href\75\47data:post.newestLinkUrl\47\76\n\74data:post.newestLinkText\76\74/data:post.newestLinkText\76\n\74/a\76\n\74/span\76\n\74/b:if\76\n\74p class\75\47comment-footer\47\76\n\74a expr:href\75\47data:post.addCommentUrl\47 expr:onclick\75\47data:post.addCommentOnclick\47\76\74data:postCommentMsg\76\74/data:postCommentMsg\76\74/a\76\n\74/p\76\n\74/b:if\76\n\74div id\75\47backlinks-container\47\76\n\74div expr:id\75\47data:widget.instanceId + \46quot;_backlinks-container\46quot;\47\76\n\74b:if cond\75\47data:post.showBacklinks\47\76\n\74b:include data\75\47post\47 name\75\47backlinks\47\76\74/b:include\76\n\74/b:if\76\n\74/div\76\n\74/div\76\n\74/div\076'}, 'backlinks': {'varName': 'post', 'template': '\74a name\75\47links\47\76\74/a\76\74h4\76\74data:post.backlinksLabel\76\74/data:post.backlinksLabel\76\74/h4\76\n\74b:if cond\75\47data:post.numBacklinks !\75 0\47\76\n\74dl class\75\47comments-block\47 id\75\47comments-block\47\76\n\74b:loop values\75\47data:post.backlinks\47 var\75\47backlink\47\76\n\74div class\75\47collapsed-backlink backlink-control\47\76\n\74dt class\75\47comment-title\47\76\n\74span class\75\47backlink-toggle-zippy\47\76\46#160;\74/span\76\n\74a expr:href\75\47data:backlink.url\47 rel\75\47nofollow\47\76\74data:backlink.title\76\74/data:backlink.title\76\74/a\76\n\74b:include data\75\47backlink\47 name\75\47backlinkDeleteIcon\47\76\74/b:include\76\n\74/dt\76\n\74dd class\75\47comment-body collapseable\47\76\n\74data:backlink.snippet\76\74/data:backlink.snippet\76\n\74/dd\76\n\74dd class\75\47comment-footer collapseable\47\76\n\74span class\75\47comment-author\47\76\74data:post.authorLabel\76\74/data:post.authorLabel\76\n\74data:backlink.author\76\74/data:backlink.author\76\74/span\76\n\74span class\75\47comment-timestamp\47\76\74data:post.timestampLabel\76\74/data:post.timestampLabel\76\n\74data:backlink.timestamp\76\74/data:backlink.timestamp\76\74/span\76\n\74/dd\76\n\74/div\76\n\74/b:loop\76\n\74/dl\76\n\74/b:if\76\n\74p class\75\47comment-footer\47\76\n\74a class\75\47comment-link\47 expr:href\75\47data:post.createLinkUrl\47 expr:id\75\47data:widget.instanceId + \46quot;_backlinks-create-link\46quot;\47 target\75\47_blank\47\76\74data:post.createLinkLabel\76\74/data:post.createLinkLabel\76\74/a\76\n\74/p\076'}, 'feedLinks': {'varName': '', 'template': '\74b:if cond\75\47data:blog.pageType !\75 \46quot;item\46quot;\47\76\n\74b:if cond\75\47data:feedLinks\47\76\n\74div class\75\47blog-feeds\47\76\n\74b:include data\75\47feedLinks\47 name\75\47feedLinksBody\47\76\74/b:include\76\n\74/div\76\n\74/b:if\76\n\74b:else\76\74/b:else\76\n\74div class\75\47post-feeds\47\76\n\74b:loop values\75\47data:posts\47 var\75\47post\47\76\n\74b:if cond\75\47data:post.allowComments\47\76\n\74b:if cond\75\47data:post.feedLinks\47\76\n\74b:include data\75\47post.feedLinks\47 name\75\47feedLinksBody\47\76\74/b:include\76\n\74/b:if\76\n\74/b:if\76\n\74/b:loop\76\n\74/div\76\n\74/b:if\076'}, 'feedLinksBody': {'varName': 'links', 'template': '\74div class\75\47feed-links\47\76\n\74data:feedLinksMsg\76\74/data:feedLinksMsg\76\n\74b:loop values\75\47data:links\47 var\75\47f\47\76\n\74a class\75\47feed-link\47 expr:href\75\47data:f.url\47 expr:type\75\47data:f.mimeType\47 target\75\47_blank\47\76\74data:f.name\76\74/data:f.name\76 (\74data:f.feedType\76\74/data:f.feedType\76)\74/a\76\n\74/b:loop\76\n\74/div\076'}, 'status-message': {'varName': '', 'template': '\74b:if cond\75\47data:navMessage\47\76\n\74div class\75\47status-msg-wrap\47\76\n\74div class\75\47status-msg-body\47\76\n\74data:navMessage\76\74/data:navMessage\76\n\74/div\76\n\74div class\75\47status-msg-border\47\76\n\74div class\75\47status-msg-bg\47\76\n\74div class\75\47status-msg-hidden\47\76\74data:navMessage\76\74/data:navMessage\76\74/div\76\n\74/div\76\n\74/div\76\n\74/div\76\n\74div style\75\47clear: both;\47\76\74/div\76\n\74/b:if\076'}}, document.getElementById('Blog1'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_AdSenseView', new _WidgetInfo('AdSense1', 'main',{'main': {'varName': '', 'template': '\74div class\75\47widget-content\47\76\n\74data:adCode\76\74/data:adCode\76\n\74/div\076'}}, document.getElementById('AdSense1'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_AdSenseView', new _WidgetInfo('AdSense4', 'main',{'main': {'varName': '', 'template': '\74div class\75\47widget-content\47\76\n\74data:adCode\76\74/data:adCode\76\n\74/div\076'}}, document.getElementById('AdSense4'), {}, 'displayModeFull'));
+</script>
+</body></html>

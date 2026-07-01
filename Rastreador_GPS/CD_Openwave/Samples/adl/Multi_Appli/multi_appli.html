@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="../../../WebResources/OpenAT.css"/>
+    <title>
+Wavecom Open AT 3.02 sample - Multi Application</title>
+  </head>
+  <body><h1><a href="http://www.wavecom.com/home/index.php"><img border="0" width="250" height="23" src="../../../WebResources/logo.gif"/></a><a href="../../../readme.html" class="LinkH1">
+    Open AT 3.02
+</a>sample - Multi Application</h1><ul><li><a href="&#10;    #Changes" class="&#10;    IndexTable&#10;    ">Changes</a></li><li><a href="&#10;    #Dependencies" class="&#10;    IndexTable&#10;    ">Dependencies</a></li><li><a href="&#10;    #Application Description" class="&#10;    IndexTable&#10;    ">Application Description</a></li></ul><a name="Changes"><h2>Changes</h2></a><ul><li>V2.00 : Initial revision</li><li>V2.10 : Include <a href="&#10;../Secured_Control/secured_control.html&#10;">Secured_Control</a> sample</li><li>V3.00 : Multi-Uart support ;<br/>
+<a href="&#10;../Libraries/MultiApp/multiapp.html&#10;">MultiApp</a> library support ;<br/>
+Include <a href="&#10;../External_Storage/extstorage.html&#10;">External_Storage</a>, <a href="&#10;../Gps/gps.html&#10;">Gps</a>, Wap and <a href="&#10;../Dtmf_Keyboard/dtmf_keyboard.html&#10;">Dtmf_Keyboard</a> samples</li><li>V3.02 : Wap sample removed</li></ul><a name="Dependencies"><h2>Dependencies</h2></a>
+<p>
+This sample depends on the following libraries :
+<ul><li><a href="../Libraries/MultiApp/multiapp.html">MultiApp</a><br/>
+This MultiApp sample library provides start/stop mechanism to handle several running ADL applications. <br/>&nbsp;</li><li><a href="../Libraries/Drivers/drivers.html">Drivers</a><br/>
+This Drivers sample ADL Library allows applications to use directly some
+specefic devices, plugged on SPI, I2C or Parallel bus. <br/>&nbsp;</li><li><a href="../Libraries/Draw/draw.html">Draw</a><br/>
+This Draw sample ADL Library provides to ADL applications APIs to draw and
+move sprites on a graphical LCD. The used SPI LCD in this sample is the Samsung KS 0719. <br/>&nbsp;</li><li><a href="../Libraries/IPConnect/ipconnect.html">IPConnect</a><br/>
+This IP Connect sample ADL Library provides TCPIP library configuration
+commands, and APIs to connect and process FTP tranfers. <br/>&nbsp;</li><li><a href="../Libraries/Keyboard/keyboard.html">Keyboard</a><br/>
+This Keyboard sample ADL Library allows ADL applications to receive
+keyboard events. <br/>&nbsp;</li><li>TCPIP v3.02 Add-on<br/>&nbsp;</li></ul>
+</p>
+<p>
+This sample links together the following samples :
+<ul><li><a href="../Call_Monitoring/call_monitoring.html">Call_Monitoring</a><br/>
+This application provides unsolicited responses in 
+                        order to inform the external application of the current
+                        call operations. <br/>&nbsp;</li><li><a href="../Duplex_Data/full_duplex_data.html">Duplex_Data</a><br/>
+This application provides a specific &quot;AT+DATA&quot; command
+                        that has been defined to initialize a data call between
+                        one product, considered as Master, and another one 
+                        considered as Slave. Data transfer then occurs,
+                        according to selected mode. <br/>&nbsp;</li><li><a href="../External_Storage/extstorage.html">External_Storage</a><br/>
+This application uses the M93CX6 driver to access an external E2P chip. <br/>&nbsp;</li><li><a href="../Sms_Automaton/sms_automaton.html">Sms_Automaton</a><br/>
+This application provides unsolicited indications to
+                        inform the external application that a formatted SMS
+                        has been received. <br/>&nbsp;</li><li><a href="../Telemetry/telemetry.html">Telemetry</a><br/>
+This application checks the state of requested GPIOs
+                        every 3 seconds. On a change, it sends a SMS report to
+                        the number set by the application. <br/>&nbsp;</li><li><a href="../Temperature/temperature.html">Temperature</a><br/>
+This application monitors a SPI temperature sensor to 
+                        display temperature indications. <br/>&nbsp;</li><li><a href="../LCD_Clock/lcd_clock.html">LCD_Clock</a><br/>
+This application automaticaly gets the current time
+                        from the SMS service center, and displays it on a LCD,
+                        using the bus API for I2C, SPI and parallel bus, and
+                        the LCD drivers of the Drivers library. <br/>&nbsp;</li><li><a href="../LCD_Game/lcdgame.html">LCD_Game</a><br/>
+This application provides a game, running with LCD and
+                        keyboards interfaces. <br/>&nbsp;</li><li><a href="../Application_Download/application_download.html">Application_Download</a><br/>
+This application uses the download sample library to
+                        perform 1K XMODEM download and upload operations,
+                        through the serial link/the GSM data link/a remote FTP server, in a
+                        RAM buffer, or in a flash cell to install a
+                        new application. <br/>&nbsp;</li><li><a href="../Secured_Control/secured_control.html">Secured_Control</a><br/>
+This application protects AT+WDWL and AT+WOPEN commands
+                        with a password. <br/>&nbsp;</li><li><a href="../Dtmf_Keyboard/dtmf_keyboard.html">Dtmf_Keyboard</a><br/>
+This application plays DTMF tones on keyboard events. <br/>&nbsp;</li><li><a href="../Gps/gps.html">Gps</a><br/>
+This application allows to retrieve Q2501 module GPS chip position data. <br/>&nbsp;</li></ul>
+</p>
+<a name="Application Description"><h2>Application Description</h2></a>
+<p>
+This sample is holding the samples listed above.
+It doesn't recompile the samples but gets their .obj file in their respective
+out directory. So to understand how each of the samples work please refer
+to their readme file in their respective directory.
+</p>
+
+<br/><p class="update">
+Updated : Mon Jun 13 08:58:42 CEST 2005
+</p></body>
+</html>

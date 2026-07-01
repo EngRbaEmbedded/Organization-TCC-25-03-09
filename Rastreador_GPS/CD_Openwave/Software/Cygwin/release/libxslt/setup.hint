@@ -1,0 +1,9 @@
+sdesc: "The XSLT C library."
+ldesc: "Libxslt is the XSLT C library developed for the Gnome project. XSLT
+itself is a an XML language to define transformation for XML. Libxslt
+is based on libxml2 the XML C library developed for the Gnome
+project. It also implements most of the EXSLT set of processor-
+portable extensions functions and some of Saxon's evaluate and
+expressions extensions."
+category: Doc Libs Text Devel Interpreters
+requires: cygwin libxml2 libiconv2 zlib

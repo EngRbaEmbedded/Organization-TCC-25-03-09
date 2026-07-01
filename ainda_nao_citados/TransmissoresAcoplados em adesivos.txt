@@ -1,0 +1,23 @@
+http://www.mundogeo.com.br/noticias-diarias.php?id_noticia=6189
+visitado em 12/06/2006
+
+NotíciasPublicidade
+GNSS e Serviços de Localização
+Transmissores GPS acoplados a adesivos são usados no combate ao crime nos EUA
+12/06/2006
+
+O departamento de polícia de Los Angeles, Califórnia, está testando uma nova arma contra carros em fuga. O sistema foi batizado Star Chase. 
+
+Alguns carros de patrulha serão munidos de uma espingarda de ar comprimido que dispara bolas de adesivo contendo um transmissor de GPS. 
+
+A idéia é que o adesivo grude o aparelho no veículo suspeito, enviando um sinal de rádio para as autoridades.
+ 
+Oficiais de polícia que observarem violações das leis de tráfego ou um carro suspeito podem alvejá-lo. 
+
+Com o carro rastreado, o policial pode, além de evitar uma perseguição, dispor de mais tempo para seguir os passos do motorista.
+ 
+"A grande vantagem do Star Chase é que o equipamento não nos obriga mais a perseguir o carro a 100 ou 120 km/h pois o rastreamento é iniciado imediatamente e logo sabemos sua localização exata" afirmou William Bratton, chefe de polícia de Los Angeles. 
+
+
+Leia mais sobre: GIS
+

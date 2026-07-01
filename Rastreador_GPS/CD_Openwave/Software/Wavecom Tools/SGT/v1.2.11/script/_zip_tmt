@@ -1,0 +1,244 @@
+#!/bin/sh
+
+#-------------------------------------#
+#  SGT (Software Generation Toolkit)  #
+#-------------------------------------#
+#                                     #
+#      Make an archive file           #
+#      for TMT application            #
+#                                     #
+#  GDE 14/04/2004 v2.1                #
+#       add sys_ftr.ho in archive     #
+#       for Open AT compatibility     #
+#                                     #
+#  GDE 17/12/2003 v2.0                #
+#       remove crypted function       #
+#                                     #
+#  GDE 03/07/2003 v1.6                #
+#       Add remtrace_stack file       #
+#       to archive                    #
+#                                     #
+#  GDE 22/04/2003 v1.5                #
+#       Update the file to archive    #
+#                                     #
+#  GDE 25/02/2003 v1.4                #
+#       Add comment in archive        #
+#                                     #
+#  GDE 09/12/2002 v1.3                #
+#       Add somes files to archive    #
+#                                     #
+#  GDE 17/10/2002 v1.2                #
+#       Do not archive tree           #
+#                                     #
+#  GDE 26/08/2002 v1.1                #
+#       Test some files before        #
+#       zip them                      #
+#                                     #
+#  GDE 06/05/2002 v1.0                #
+#       creation                      #
+#                                     #
+#-------------------------------------#
+# $1: full tool path                  #
+# $2: output archive path             #
+# $3: archive file                    #
+# $4: comment text in file            #
+# $5: Log file                        #
+#-------------------------------------#
+
+
+
+#-------------------------------------#
+# Script informations
+#-------------------------------------#
+export SCRIPT_SGT_VER=2.1
+export SCRIPT_SGT_DATE=14/04/2004
+export SCRIPT_SGT_USER=GDE
+export SCRIPT_SGT_NAME=_zip_tmt
+export SCRIPT_SGT_USAGE="Make an archive file for TMT application"
+#-------------------------------------#
+
+
+
+echo " "
+
+
+
+
+#-------------------------------------#
+# Parameters section
+#-------------------------------------#
+#---------------------
+# Parameter 5 -> log file
+#---------------------
+if [ ! -z $5 ]
+then
+	export STATUS_FILE=$5
+else
+	# The log file is not defined
+	export MSG_ERROR_SCRIPT=1
+	export CMD_SCRIPT=Error
+fi
+
+#---------------------
+# Parameter 4 -> comment text in file
+#---------------------
+if [ ! -z $4 ]
+then
+	export ZIP_COMMENT_FILE=$4
+else
+	# The comment zip file is not valid
+	export MSG_ERROR_SCRIPT=2
+	export CMD_SCRIPT=Error
+fi
+
+
+#-------------------
+# get other ZIP parameters
+#-------------------
+if [ ! -z $1 ] && [ ! -z $2 ] && [ ! -z $3 ]
+then
+	export ZIP_TOOL=$1
+	export ZIP_OUT_PATH=$2
+	export ZIP_FILE=$ZIP_OUT_PATH/$3
+fi
+
+
+#-------------------------------------#
+# Parameters section
+#-------------------------------------#
+#---------------------
+# Parameter 1 -> full tool path / specific option
+#---------------------
+if [ ! -z $1 ]
+then
+	if [ $1 = -v ]
+	then
+		export CMD_SCRIPT=Version
+	else
+		if [ $1 = -h ]
+		then
+			export CMD_SCRIPT=Help
+		else
+			if [ $1 = -u ]
+			then
+				export CMD_SCRIPT=Usage
+			fi
+		fi
+	fi
+fi
+
+
+
+#-------------------------------------#
+# Process section
+#-------------------------------------#
+#-------------------
+# Build tmt archive files
+#-------------------
+if [ ! -z $1 ] && [ ! -z $2 ] && [ ! -z $3 ] && [ -z $CMD_SCRIPT ] && [ ! -z $ZIP_COMMENT_FILE ] && [ ! -z $STATUS_FILE ]
+then
+	echo "    $SCRIPT_SGT_USAGE"
+	echo " "
+	
+	$ZIP_TOOL -j $ZIP_FILE $ZIP_OUT_PATH/e2p_csn.cso -z < $ZIP_COMMENT_FILE > $STATUS_FILE
+	$ZIP_TOOL -j $ZIP_FILE $ZIP_OUT_PATH/backtraces.axf -z < $ZIP_COMMENT_FILE >> $STATUS_FILE
+	$ZIP_TOOL -j $ZIP_FILE $ZIP_OUT_PATH/backtraces64k.axf -z < $ZIP_COMMENT_FILE >> $STATUS_FILE
+	if [ -f $ZIP_OUT_PATH/register.ini ]
+	then
+		$ZIP_TOOL -j $ZIP_FILE $ZIP_OUT_PATH/register.ini -z < $ZIP_COMMENT_FILE >> $STATUS_FILE
+	fi
+	if [ -f $ZIP_OUT_PATH/sys_ftr.ho ]
+	then
+		$ZIP_TOOL -j $ZIP_FILE $ZIP_OUT_PATH/sys_ftr.ho -z < $ZIP_COMMENT_FILE >> $STATUS_FILE
+	fi
+	if [ -f $ZIP_OUT_PATH/wm_ftr.ho ]
+	then
+		$ZIP_TOOL -j $ZIP_FILE $ZIP_OUT_PATH/wm_ftr.ho -z < $ZIP_COMMENT_FILE >> $STATUS_FILE
+	fi
+	$ZIP_TOOL -j $ZIP_FILE $ZIP_OUT_PATH/symbolfiles/s -z < $ZIP_COMMENT_FILE >> $STATUS_FILE
+	$ZIP_TOOL -j $ZIP_FILE $ZIP_OUT_PATH/symbolfiles/s64k -z < $ZIP_COMMENT_FILE >> $STATUS_FILE
+	$ZIP_TOOL -j $ZIP_FILE $ZIP_OUT_PATH/symbolfiles/e2p.h -z < $ZIP_COMMENT_FILE >> $STATUS_FILE
+	$ZIP_TOOL -j $ZIP_FILE $ZIP_OUT_PATH/config/DiagnoseTips.ini -z < $ZIP_COMMENT_FILE >> $STATUS_FILE
+	$ZIP_TOOL -j $ZIP_FILE $ZIP_OUT_PATH/config/MokaWatches.ini -z < $ZIP_COMMENT_FILE >> $STATUS_FILE
+	$ZIP_TOOL -j $ZIP_FILE $ZIP_OUT_PATH/config/RemoteDefs.ini -z < $ZIP_COMMENT_FILE >> $STATUS_FILE
+	if [ -f $ZIP_OUT_PATH/remtrace.csv ]
+	then
+		$ZIP_TOOL -j $ZIP_FILE $ZIP_OUT_PATH/remtrace.csv -z < $ZIP_COMMENT_FILE >> $STATUS_FILE
+	fi
+	if [ -f $ZIP_OUT_PATH/remtrace_stack.csv ]
+	then
+		$ZIP_TOOL -j $ZIP_FILE $ZIP_OUT_PATH/remtrace_stack.csv -z < $ZIP_COMMENT_FILE >> $STATUS_FILE
+	fi
+	if [ -f $ZIP_OUT_PATH/remtrace_full.csv ]
+	then
+		$ZIP_TOOL -j $ZIP_FILE $ZIP_OUT_PATH/remtrace_full.csv -z < $ZIP_COMMENT_FILE >> $STATUS_FILE
+	fi
+	exit
+fi
+
+
+
+#-------------------------------------#
+# Help script section
+#-------------------------------------#
+if [ -z $CMD_SCRIPT ]
+then
+	export CMD_SCRIPT=Version
+fi
+
+#---------------------
+# Usage
+#---------------------
+if [ $CMD_SCRIPT = Usage ]
+then
+	echo "  $SCRIPT_SGT_NAME    $SCRIPT_SGT_USAGE"
+	exit
+fi
+
+#---------------------
+# Version
+#---------------------
+echo "-------------------------------------"
+echo " '$SCRIPT_SGT_NAME' (release "$SCRIPT_SGT_VER") for SGT "$SGT_VER". Last update by "$SCRIPT_SGT_USER" on "$SCRIPT_SGT_DATE
+echo "  $SCRIPT_SGT_USAGE"
+if [ $CMD_SCRIPT = Version ]
+then
+	exit
+fi
+
+#---------------------
+# Simple help
+#---------------------
+if [ $CMD_SCRIPT = Help ]
+then
+	echo "-------------------------------------"
+	echo " $SCRIPT_SGT_NAME [ZIP_TOOL] [ZIP_OUT_PATH] [ARCHIVE_NAME] [ZIP_COMMENT_FILE] [LOG_FILE]"
+	echo " "
+	echo "  -h  Display this help "
+	echo "  -u  Display mini help "
+	echo "  -v  Display the version of the current script"
+fi
+
+
+
+#-------------------------------------#
+# Error messages section
+#-------------------------------------#
+if [ $CMD_SCRIPT = Error ]
+then
+	if [ $MSG_ERROR_SCRIPT = 1 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : The log file is not defined !"
+	fi
+	if [ $MSG_ERROR_SCRIPT = 2 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : $4 is not a valid file !"
+	fi
+	echo " "
+	echo " Check your command line or see help section -> $SCRIPT_SGT_NAME -h"
+fi
+

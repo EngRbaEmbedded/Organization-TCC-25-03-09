@@ -1,0 +1,13 @@
+category: Mingw
+requires: 
+sdesc: "(mingw version) of the zlib compression and decompression library"
+ldesc: "This is NOT a cygwin library.  It is for use with
+gcc -mno-cygwin, and installs into /usr/include/mingw/ and
+/usr/lib/mingw.
+
+The zlib compression library provides in-memory compression and
+decompression functions, including integrity checks of the uncompressed
+data.  This version of the library supports only one compression method
+(deflation), but other algorithms may be added later, which will have
+the same stream interface.  The zlib library is used by many different
+system programs."

@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="WebResources/OpenAT.css"/>
+    <title>
+Wavecom Open AT 3.02  - General Introduction</title>
+  </head>
+  <body><h1><a href="http://www.wavecom.com/home/index.php"><img border="0" width="250" height="23" src="WebResources/logo.gif"/></a><a href="readme.html" class="LinkH1">
+    Open AT 3.02
+</a> - General Introduction</h1><ul><li><a href="&#10;    #CDROM content" class="&#10;    IndexTable&#10;    ">CDROM content</a></li><li><a href="&#10;    #Open AT Samples" class="&#10;    IndexTable&#10;    ">Open AT Samples</a></li><li><a href="&#10;    #Open AT Development Tools" class="&#10;    IndexTable&#10;    ">Open AT Development Tools</a></li></ul><a name="CDROM content"><h2>CDROM content</h2></a>
+<p>
+This CDROM includes :
+<ul><li>The Open AT 3.02 libraries and header files<br/>&nbsp;</li><li>The compatible Wavecom AT Firmwares<br/>&nbsp;</li><li>The <a href="Documentation/readme.html">Documentation</a> in PDF files<br/>&nbsp;</li><li>The <a href="&#10;#Open AT Samples">Open AT Samples</a><br/>&nbsp;</li><li>The <a href="&#10;#Open AT Development Tools">Open AT Development Tools</a><br/>&nbsp;</li></ul>
+</p>
+<a name="Open AT Samples"><h2>Open AT Samples</h2></a>
+<p>&nbsp;</p><h3>&nbsp;&nbsp;&nbsp;&nbsp;
+Open AT ADL Samples</h3>
+<ul><li><a href="Samples/adl/Application_Download/application_download.html">Application_Download</a><br/>
+This application uses the download sample library to
+                        perform 1K XMODEM download and upload operations,
+                        through the serial link/the GSM data link/a remote FTP server, in a
+                        RAM buffer, or in a flash cell to install a
+                        new application. <br/>&nbsp;</li><li><a href="Samples/adl/Call_Monitoring/call_monitoring.html">Call_Monitoring</a><br/>
+This application provides unsolicited responses in 
+                        order to inform the external application of the current
+                        call operations. <br/>&nbsp;</li><li><a href="Samples/adl/Dtmf_Keyboard/dtmf_keyboard.html">Dtmf_Keyboard</a><br/>
+This application plays DTMF tones on keyboard events. <br/>&nbsp;</li><li><a href="Samples/adl/Duplex_Data/full_duplex_data.html">Duplex_Data</a><br/>
+This application provides a specific &quot;AT+DATA&quot; command
+                        that has been defined to initialize a data call between
+                        one product, considered as Master, and another one 
+                        considered as Slave. Data transfer then occurs,
+                        according to selected mode. <br/>&nbsp;</li><li><a href="Samples/adl/External_Storage/extstorage.html">External_Storage</a><br/>
+This application uses the M93CX6 driver to access an external E2P chip. <br/>&nbsp;</li><li><a href="Samples/adl/FTP/ftp.html">FTP</a><br/>
+This application allows to get or put a text file on a
+                        remote FTP server. <br/>&nbsp;</li><li><a href="Samples/adl/Gps/gps.html">Gps</a><br/>
+This application allows to retrieve Q2501 module GPS chip position data. <br/>&nbsp;</li><li><a href="Samples/adl/Hello_World/hello_world.html">Hello_World</a><br/>
+Basic &quot;Hello World&quot; application. <br/>&nbsp;</li><li><a href="Samples/adl/LCD_Clock/lcd_clock.html">LCD_Clock</a><br/>
+This application automaticaly gets the current time
+                        from the SMS service center, and displays it on a LCD,
+                        using the bus API for I2C, SPI and parallel bus, and
+                        the LCD drivers of the Drivers library. <br/>&nbsp;</li><li><a href="Samples/adl/LCD_Game/lcdgame.html">LCD_Game</a><br/>
+This application provides a game, running with LCD and
+                        keyboards interfaces. <br/>&nbsp;</li><li><a href="Samples/adl/Multi_Appli/multi_appli.html">Multi_Appli</a><br/>
+This application links together some other ADL samples. <br/>&nbsp;</li><li><a href="Samples/adl/New_Project/new_project.html">New_Project</a><br/>
+ADL application skeleton file. <br/>&nbsp;</li><li><a href="Samples/adl/Ping_GPRS/ping_gprs.html">Ping_GPRS</a><br/>
+This application manages a GPRS session and sends ping packets to an IP address. <br/>&nbsp;</li><li><a href="Samples/adl/Secured_Control/secured_control.html">Secured_Control</a><br/>
+This application protects AT+WDWL and AT+WOPEN commands
+                        with a password. <br/>&nbsp;</li><li><a href="Samples/adl/Sms_Automaton/sms_automaton.html">Sms_Automaton</a><br/>
+This application provides unsolicited indications to
+                        inform the external application that a formatted SMS
+                        has been received. <br/>&nbsp;</li><li><a href="Samples/adl/Socket/socket.html">Socket</a><br/>
+This application uses the TCPIP Add-on library to open a socket in listening mode.
+If HTTP requests are received on this socket, the application replies with an &quot;Hello World&quot; HTML page. <br/>&nbsp;</li><li><a href="Samples/adl/Telemetry/telemetry.html">Telemetry</a><br/>
+This application checks the state of requested GPIOs
+                        every 3 seconds. On a change, it sends a SMS report to
+                        the number set by the application. <br/>&nbsp;</li><li><a href="Samples/adl/Temperature/temperature.html">Temperature</a><br/>
+This application monitors a SPI temperature sensor to 
+                        display temperature indications. <br/>&nbsp;</li></ul>
+<p>&nbsp;</p><h3>&nbsp;&nbsp;&nbsp;&nbsp;
+Open AT ADL Sample Libraries</h3>
+<ul><li><a href="Samples/adl/Libraries/Download/download.html">Download</a><br/>
+This library provides an API usable to handle 1K XModem and FTP download and upload processes. <br/>&nbsp;</li><li><a href="Samples/adl/Libraries/Draw/draw.html">Draw</a><br/>
+This Draw sample ADL Library provides to ADL applications APIs to draw and
+move sprites on a graphical LCD. The used SPI LCD in this sample is the Samsung KS 0719. <br/>&nbsp;</li><li><a href="Samples/adl/Libraries/Drivers/drivers.html">Drivers</a><br/>
+This Drivers sample ADL Library allows applications to use directly some
+specefic devices, plugged on SPI, I2C or Parallel bus. <br/>&nbsp;</li><li><a href="Samples/adl/Libraries/IPConnect/ipconnect.html">IPConnect</a><br/>
+This IP Connect sample ADL Library provides TCPIP library configuration
+commands, and APIs to connect and process FTP tranfers. <br/>&nbsp;</li><li><a href="Samples/adl/Libraries/Keyboard/keyboard.html">Keyboard</a><br/>
+This Keyboard sample ADL Library allows ADL applications to receive
+keyboard events. <br/>&nbsp;</li><li><a href="Samples/adl/Libraries/MultiApp/multiapp.html">MultiApp</a><br/>
+This MultiApp sample library provides start/stop mechanism to handle several running ADL applications. <br/>&nbsp;</li></ul>
+<a name="Open AT Development Tools"><h2>Open AT Development Tools</h2></a>
+<ul><li><b>Target Monitoring Tool</b> :<br/>Monitoring tool usable to display debug traces sent by an Open AT application.<br/>&nbsp;</li><li><b>Terminal Emulator</b> :<br/>AT commands serial link terminal.<br/>&nbsp;</li><li><b>Remote Task Environment</b> :<br/>Tool allowing the execution of an Open AT application from a PC, while communicating with the Target software through a serial link.<br/>&nbsp;</li><li><b>Software Generation Toolkit</b> :<br/>The Wavecom Software Generation Tool, which is used to build target application binaries. This tool runs under Cygwin environment.<br/>&nbsp;</li></ul>
+<br/><p class="update">
+Updated : Mon Jun 13 08:58:42 CEST 2005
+</p></body>
+</html>

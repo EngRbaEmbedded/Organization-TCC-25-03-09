@@ -1,0 +1,144 @@
+<?xml version="1.0"?>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="../../../../WebResources/OpenAT.css"/>
+    <title>
+Wavecom Open AT 3.02 sample - Draw Library</title>
+  </head>
+  <body><h1><a href="http://www.wavecom.com/home/index.php"><img border="0" width="250" height="23" src="../../../../WebResources/logo.gif"/></a><a href="../../../../readme.html" class="LinkH1">
+    Open AT 3.02
+</a>sample - Draw Library</h1><ul><li><a href="&#10;    #Changes" class="&#10;    IndexTable&#10;    ">Changes</a></li><li><a href="&#10;    #Dependencies" class="&#10;    IndexTable&#10;    ">Dependencies</a></li><li><a href="&#10;    #Library Description" class="&#10;    IndexTable&#10;    ">Library Description</a></li><li><a href="&#10;    #Library API" class="&#10;    IndexTable&#10;    ">Library API</a></li></ul><a name="Changes"><h2>Changes</h2></a><ul><li>V2.10 : Initial revision</li><li>V3.00 : New <a href="#drw_DeleteAllSprites">drw_DeleteAllSprites</a> API</li></ul><a name="Dependencies"><h2>Dependencies</h2></a>
+<p>
+This sample depends on the following libraries :
+<ul><li><a href="../Drivers/drivers.html">Drivers</a><br/>
+This Drivers sample ADL Library allows applications to use directly some
+specefic devices, plugged on SPI, I2C or Parallel bus. <br/>&nbsp;</li></ul>
+</p>
+<a name="Library Description"><h2>Library Description</h2></a>
+
+<p>
+This Draw sample ADL Library provides to ADL applications APIs to draw and
+move sprites on a graphical LCD.
+</p><p>
+ The used SPI LCD in this sample is the Samsung KS 0719.
+</p>
+
+<a name="Library API"><h2>Library API</h2></a>
+<p>
+ All constants and APIs are defined by the <span class="code">draw.h</span> header file, which must
+be included by any application to allows it to use the Draw Library.
+</p><p>
+ The library will need the global variable bellow on link operation, to define
+the trace level on which will be displayed the Draw traces :
+ </p><p>
+ <ul class="code">
+    <span class="keyw">extern</span> <span class="type">u8</span>  <span class="code">drw_TraceLevel</span>;<br/>
+ </ul>
+ </p><p>
+ Any application which links with the Draw Library must also use the <a href="&#10;../Drivers/drivers.html&#10;">Drivers</a>
+Library. The application must subscribe to the KS0719 driver before creating
+the first sprite.
+ </p><p>
+ The Draw APIs are defined bellow :
+</p>
+<a name="drw_CreateSprite">
+        &nbsp;
+    </a><span class="cmdtitle">drw_CreateSprite</span><br/>
+    &nbsp;<span class="apidescr">This API creates and draw a sprite at it first position.</span><ul class="code"><span class="type">u8</span>&nbsp;
+                <span class="code">drw_CreateSprite</span>
+        (
+        <span class="type">ascii *</span>&nbsp;
+            <span class="code">sSprite</span>,&nbsp;<span class="type">u8</span>&nbsp;
+            <span class="code">iXInit</span>,&nbsp;<span class="type">u8</span>&nbsp;
+            <span class="code">iYInit</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>sSprite</b></td><td width="600">Sprite template.</td></tr><tr><td width="100"><b>iXInit</b></td><td width="600">X init position.</td></tr><tr><td width="100"><b>iYInit</b></td><td width="600">Y init position.</td></tr></table></ul>
+<a name="drw_MoveSprite">
+        &nbsp;
+    </a><span class="cmdtitle">drw_MoveSprite</span><br/>
+    &nbsp;<span class="apidescr">This API moves a sprite with offset.</span><ul class="code"><span class="type">bool</span>&nbsp;
+                <span class="code">drw_MoveSprite</span>
+        (
+        <span class="type">u8</span>&nbsp;
+            <span class="code">iSpriteID</span>,&nbsp;<span class="type">s8</span>&nbsp;
+            <span class="code">XOffset</span>,&nbsp;<span class="type">s8</span>&nbsp;
+            <span class="code">YOffset</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>iSpriteID</b></td><td width="600">The sprite to process.</td></tr><tr><td width="100"><b>XOffset</b></td><td width="600">X Offset.</td></tr><tr><td width="100"><b>YOffset</b></td><td width="600">Y Offset.</td></tr></table></ul>
+<a name="drw_MoveSpriteTo">
+        &nbsp;
+    </a><span class="cmdtitle">drw_MoveSpriteTo</span><br/>
+    &nbsp;<span class="apidescr">This API moves a sprite to a new position.</span><ul class="code"><span class="type">bool</span>&nbsp;
+                <span class="code">drw_MoveSpriteTo</span>
+        (
+        <span class="type">u8</span>&nbsp;
+            <span class="code">iSpriteID</span>,&nbsp;<span class="type">u8</span>&nbsp;
+            <span class="code">iXInit</span>,&nbsp;<span class="type">u8</span>&nbsp;
+            <span class="code">iYInit</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>iSpriteID</b></td><td width="600">The sprite to process.</td></tr><tr><td width="100"><b>iXInit</b></td><td width="600">X new position.</td></tr><tr><td width="100"><b>iYInit</b></td><td width="600">Y new position.</td></tr></table></ul>
+<a name="drw_GetSpritePos">
+        &nbsp;
+    </a><span class="cmdtitle">drw_GetSpritePos</span><br/>
+    &nbsp;<span class="apidescr">This API gets the sprite current position.</span><ul class="code"><span class="type">void</span>&nbsp;
+                <span class="code">drw_GetSpritePos</span>
+        (
+        <span class="type">u8</span>&nbsp;
+            <span class="code">iSpriteID</span>,&nbsp;<span class="type">u8 *</span>&nbsp;
+            <span class="code">iCurrentX</span>,&nbsp;<span class="type">u8 *</span>&nbsp;
+            <span class="code">iCurrentY</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>iSpriteID</b></td><td width="600">The sprite to process.</td></tr><tr><td width="100"><b>iCurrentX</b></td><td width="600">X position.</td></tr><tr><td width="100"><b>iCurrentY</b></td><td width="600">Y position.</td></tr></table></ul>
+<a name="drw_GetSpriteDim">
+        &nbsp;
+    </a><span class="cmdtitle">drw_GetSpriteDim</span><br/>
+    &nbsp;<span class="apidescr">This API gets the sprite dimensions.</span><ul class="code"><span class="type">void</span>&nbsp;
+                <span class="code">drw_GetSpriteDim</span>
+        (
+        <span class="type">u8</span>&nbsp;
+            <span class="code">iSpriteID</span>,&nbsp;<span class="type">u8 *</span>&nbsp;
+            <span class="code">iWidth</span>,&nbsp;<span class="type">u8 *</span>&nbsp;
+            <span class="code">iHeight</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>iSpriteID</b></td><td width="600">The sprite to process.</td></tr><tr><td width="100"><b>iWidth</b></td><td width="600">Sprite width.</td></tr><tr><td width="100"><b>iHeight</b></td><td width="600">Sprite height.</td></tr></table></ul>
+<a name="drw_HideSprite">
+        &nbsp;
+    </a><span class="cmdtitle">drw_HideSprite</span><br/>
+    &nbsp;<span class="apidescr">This API hides the sprite from screen.</span><ul class="code"><span class="type">void</span>&nbsp;
+                <span class="code">drw_HideSprite</span>
+        (
+        <span class="type">u8</span>&nbsp;
+            <span class="code">iSpriteID</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>iSpriteID</b></td><td width="600">The sprite to process.</td></tr></table></ul>
+<a name="drw_RefreshSprite">
+        &nbsp;
+    </a><span class="cmdtitle">drw_RefreshSprite</span><br/>
+    &nbsp;<span class="apidescr">This API redraws the sprite on the screen.</span><ul class="code"><span class="type">void</span>&nbsp;
+                <span class="code">drw_RefreshSprite</span>
+        (
+        <span class="type">u8</span>&nbsp;
+            <span class="code">iSpriteID</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>iSpriteID</b></td><td width="600">The sprite to process.</td></tr></table></ul>
+<a name="drw_DeleteAllSprites">
+        &nbsp;
+    </a><span class="cmdtitle">drw_DeleteAllSprites</span><br/>
+    &nbsp;<span class="apidescr">This API deletes all sprites from Library memory.</span><ul class="code"><span class="type">void</span>&nbsp;
+                <span class="code">drw_DeleteAllSprites</span>
+        (
+        <span class="type">void</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/></ul>
+<br/><p class="update">
+Updated : Mon Jun 13 08:58:42 CEST 2005
+</p></body>
+</html>

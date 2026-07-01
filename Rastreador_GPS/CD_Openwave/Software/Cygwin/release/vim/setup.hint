@@ -1,0 +1,3 @@
+sdesc: "Vi IMproved - enhanced vi editor"
+category: Editors
+requires: cygwin terminfo libncurses7 libiconv2

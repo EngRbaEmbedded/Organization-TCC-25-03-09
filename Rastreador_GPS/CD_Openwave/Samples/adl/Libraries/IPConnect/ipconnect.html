@@ -1,0 +1,297 @@
+<?xml version="1.0"?>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="../../../../WebResources/OpenAT.css"/>
+    <title>
+Wavecom Open AT 3.02 sample - IPConnect Library</title>
+  </head>
+  <body><h1><a href="http://www.wavecom.com/home/index.php"><img border="0" width="250" height="23" src="../../../../WebResources/logo.gif"/></a><a href="../../../../readme.html" class="LinkH1">
+    Open AT 3.02
+</a>sample - IPConnect Library</h1><ul><li><a href="&#10;    #Changes" class="&#10;    IndexTable&#10;    ">Changes</a></li><li><a href="&#10;    #Dependencies" class="&#10;    IndexTable&#10;    ">Dependencies</a></li><li><a href="&#10;    #Library Description" class="&#10;    IndexTable&#10;    ">Library Description</a></li><li><a href="&#10;    #Library API" class="&#10;    IndexTable&#10;    ">Library API</a></li></ul><a name="Changes"><h2>Changes</h2></a><ul><li>V2.10 : Initial revision</li><li>V2.10b : Get Connection State mode added</li><li>V3.00 : Multi-Uart support for AT commands set</li><li>V3.01 : TCPIP Add-on v3.00 interface changes</li></ul><a name="Dependencies"><h2>Dependencies</h2></a>
+<p>
+This sample depends on the following libraries :
+<ul><li>TCPIP v3.02 Add-on<br/>&nbsp;</li></ul>
+</p>
+<a name="Library Description"><h2>Library Description</h2></a>
+
+<p>
+This IP Connect sample ADL Library provides TCPIP library configuration
+commands, and APIs to connect and process FTP tranfers.
+</p><p>
+ AT commands parameters are stored in FLASH memory. For more details on
+parameters, please refer to the TCPIP library documentation.
+</p><p> 
+ The commands are defined below :
+</p>
+<p>&nbsp;</p><a name="+IPGPRS">
+        &nbsp;
+    </a><span class="cmdtitle">AT+IPGPRS (GPRS parameters for IP connection setup)</span><table border="1" bgcolor="#F5F9FC"><tr><td width="350" class="title">Command</td><td width="350" class="title">Answers</td></tr><tr><td width="350"><b>AT+IPGPRS?</b></td><td width="350">+IPGPRS: 
+                        
+                                &lt;Cid&gt;
+                            ,
+                                &lt;APN&gt;
+                            ,
+                                &lt;UN&gt;
+                            ,
+                                &lt;PW&gt;
+                            <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+IPGPRS=?</b></td><td width="350">+IPGPRS: 
+                            
+                                    (1-4)
+                                ,
+                                    (100)
+                                ,
+                                    (50)
+                                ,
+                                    (50)
+                                <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+IPGPRS=
+                                &lt;Cid&gt;
+                                ,
+                                &lt;APN&gt;
+                                ,
+                                &lt;UN&gt;
+                                ,
+                                &lt;PW&gt;
+                                </b></td><td width="350">+CME ERROR: 3<br/>
+                            or<br/>
+                            OK
+                        </td></tr></table>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="100" class="title">Values range</td><td width="400" class="title">Description</td><td width="100" class="title">Default value</td></tr><tr><td width="100"><b>Cid</b></td><td width="100">1-4</td><td width="400">Context ID</td><td width="100">1</td></tr><tr><td width="100"><b>APN</b></td><td width="100">100</td><td width="400">Operator APN</td><td width="100">NA</td></tr><tr><td width="100"><b>UN</b></td><td width="100">50</td><td width="400">User Name</td><td width="100">NA</td></tr><tr><td width="100"><b>PW</b></td><td width="100">50</td><td width="400">Password</td><td width="100">NA</td></tr></table>
+<p>&nbsp;</p><a name="+IPGSM">
+        &nbsp;
+    </a><span class="cmdtitle">AT+IPGSM (GSM parameters for IP connection setup)</span><table border="1" bgcolor="#F5F9FC"><tr><td width="350" class="title">Command</td><td width="350" class="title">Answers</td></tr><tr><td width="350"><b>AT+IPGSM?</b></td><td width="350">+IPGSM: 
+                        
+                                &lt;DialNB&gt;
+                            ,
+                                &lt;DialNB1&gt;
+                            ,
+                                &lt;DialNB2&gt;
+                            ,
+                                &lt;UN&gt;
+                            ,
+                                &lt;PW&gt;
+                            ,
+                                &lt;RedialCount&gt;
+                            ,
+                                &lt;RedialDelay&gt;
+                            ,
+                                &lt;Timeout&gt;
+                            <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+IPGSM=?</b></td><td width="350">+IPGSM: 
+                            
+                                    (1-2)
+                                ,
+                                    (64)
+                                ,
+                                    (64)
+                                ,
+                                    (64)
+                                ,
+                                    (64)
+                                ,
+                                    (0-255)
+                                ,
+                                    (0-255)
+                                ,
+                                    (0-255)
+                                <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+IPGSM=
+                                &lt;DialNB&gt;
+                                ,
+                                &lt;DialNB1&gt;
+                                ,
+                                &lt;DialNB2&gt;
+                                ,
+                                &lt;UN&gt;
+                                ,
+                                &lt;PW&gt;
+                                ,
+                                &lt;RedialCount&gt;
+                                ,
+                                &lt;RedialDelay&gt;
+                                ,
+                                &lt;Timeout&gt;
+                                </b></td><td width="350">+CME ERROR: 3<br/>
+                            or<br/>
+                            OK
+                        </td></tr></table>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="100" class="title">Values range</td><td width="400" class="title">Description</td><td width="100" class="title">Default value</td></tr><tr><td width="100"><b>DialNB</b></td><td width="100">1-2</td><td width="400">Used dial number</td><td width="100">NA</td></tr><tr><td width="100"><b>DialNB1</b></td><td width="100">64</td><td width="400">Dial Number 1</td><td width="100">NA</td></tr><tr><td width="100"><b>DialNB2</b></td><td width="100">64</td><td width="400">Dial Number 2</td><td width="100">NA</td></tr><tr><td width="100"><b>UN</b></td><td width="100">64</td><td width="400">User Name</td><td width="100">NA</td></tr><tr><td width="100"><b>PW</b></td><td width="100">64</td><td width="400">Password</td><td width="100">NA</td></tr><tr><td width="100"><b>RedialCount</b></td><td width="100">0-255</td><td width="400">Redial tries</td><td width="100">NA</td></tr><tr><td width="100"><b>RedialDelay</b></td><td width="100">0-255</td><td width="400">Delay between redials</td><td width="100">NA</td></tr><tr><td width="100"><b>Timeout</b></td><td width="100">0-255</td><td width="400">Connection inactivity timeout</td><td width="100">NA</td></tr></table>
+<p>&nbsp;</p><a name="+IPFTP">
+        &nbsp;
+    </a><span class="cmdtitle">AT+IPFTP (FTP server parameters setup)</span><table border="1" bgcolor="#F5F9FC"><tr><td width="350" class="title">Command</td><td width="350" class="title">Answers</td></tr><tr><td width="350"><b>AT+IPFTP?</b></td><td width="350">+IPFTP: 
+                        
+                                &lt;Port&gt;
+                            ,
+                                &lt;Type&gt;
+                            ,
+                                &lt;Server&gt;
+                            ,
+                                &lt;UN&gt;
+                            ,
+                                &lt;PW&gt;
+                            <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+IPFTP=?</b></td><td width="350">+IPFTP: 
+                            
+                                    (0-65535)
+                                ,
+                                    (&quot;A&quot;,&quot;I&quot;)
+                                ,
+                                    (120)
+                                ,
+                                    (64)
+                                ,
+                                    (64)
+                                <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+IPFTP=
+                                &lt;Port&gt;
+                                ,
+                                &lt;Type&gt;
+                                ,
+                                &lt;Server&gt;
+                                ,
+                                &lt;UN&gt;
+                                ,
+                                &lt;PW&gt;
+                                </b></td><td width="350">+CME ERROR: 3<br/>
+                            or<br/>
+                            OK
+                        </td></tr></table>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="100" class="title">Values range</td><td width="400" class="title">Description</td><td width="100" class="title">Default value</td></tr><tr><td width="100"><b>Port</b></td><td width="100">0-65535</td><td width="400">TCP Port on server</td><td width="100">NA</td></tr><tr><td width="100"><b>Type</b></td><td width="100">&quot;A&quot;,&quot;I&quot;</td><td width="400">Text or binary type</td><td width="100">NA</td></tr><tr><td width="100"><b>Server</b></td><td width="100">120</td><td width="400">Server address</td><td width="100">NA</td></tr><tr><td width="100"><b>UN</b></td><td width="100">64</td><td width="400">User Name</td><td width="100">NA</td></tr><tr><td width="100"><b>PW</b></td><td width="100">64</td><td width="400">Password</td><td width="100">NA</td></tr></table>
+<p>&nbsp;</p><a name="+IPCONNECT">
+        &nbsp;
+    </a><span class="cmdtitle">AT+IPCONNECT (Connection start/stop command)</span><table border="1" bgcolor="#F5F9FC"><tr><td width="350" class="title">Command</td><td width="350" class="title">Answers</td></tr><tr><td width="350"><b>AT+IPCONNECT?</b></td><td width="350">+IPCONNECT: 
+                        
+                                &lt;Bearer&gt;
+                            ,
+                                &lt;Connect&gt;
+                            <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+IPCONNECT=?</b></td><td width="350">+IPCONNECT: 
+                            
+                                    (0-1)
+                                ,
+                                    (0-1)
+                                <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+IPCONNECT=
+                                &lt;Bearer&gt;
+                                ,
+                                &lt;Connect&gt;
+                                </b></td><td width="350">+CME ERROR: 3<br/>
+                            or<br/>
+                            OK
+                        </td></tr></table>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="100" class="title">Values range</td><td width="400" class="title">Description</td><td width="100" class="title">Default value</td></tr><tr><td width="100"><b>Bearer</b></td><td width="100">0-1</td><td width="400">0 for GSM bearer<br/>
+               1 for GPRS bearer</td><td width="100">NA</td></tr><tr><td width="100"><b>Connect</b></td><td width="100">0-1</td><td width="400">0 to stop connection<br/>
+                1 to start connection</td><td width="100">NA</td></tr></table>
+<p>&nbsp;</p>
+<a name="Library API"><h2>Library API</h2></a>
+<p>
+ All constants and APIs are defined by the <span class="code">ipconnect.h</span> header file, which must
+be included by any application to allows it to use the IPConnect Library.
+</p><p>
+ The library will need the global variable bellow on link operation, to define
+the trace level on which will be displayed the IPConnect traces :
+ </p><p>
+ <ul class="code">
+    <span class="keyw">extern</span> <span class="type">u8</span>  <span class="code">ip_TraceLevel</span>;<br/>
+ </ul>
+ </p><p>
+ Any application which links with the IPConnect Library have to use the TCPIP Add-on
+Library.
+</p><p>
+ The IPConnect APIs are defined bellow :
+</p>
+<a name="ip_Subscribe">
+        &nbsp;
+    </a><span class="cmdtitle">ip_Subscribe</span><br/>
+    &nbsp;<span class="apidescr">This API can be used to subscribe to IPConnect library.</span><ul class="code"><span class="type">s8</span>&nbsp;
+                <span class="code">ip_Subscribe</span>
+        (
+        <span class="type">ip_ConnectHdlr_f</span>&nbsp;
+            <span class="code">CHandler</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>CHandler</b></td><td width="600">connection handler, to reveive connection events.</td></tr></table></ul>
+<a name="ip_Unsubscribe">
+        &nbsp;
+    </a><span class="cmdtitle">ip_Unsubscribe</span><br/>
+    &nbsp;<span class="apidescr">This API can be used to unsubscribe from IPConnect library.</span><ul class="code"><span class="type">void</span>&nbsp;
+                <span class="code">ip_Unsubscribe</span>
+        (
+        <span class="type">void</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/></ul>
+<a name="ip_Connect">
+        &nbsp;
+    </a><span class="cmdtitle">ip_Connect</span><br/>
+    &nbsp;<span class="apidescr">This API can be used to start/stop IP connection.</span><ul class="code"><span class="type">s8</span>&nbsp;
+                <span class="code">ip_Connect</span>
+        (
+        <span class="type">u8</span>&nbsp;
+            <span class="code">Bearer</span>,&nbsp;<span class="type">u8</span>&nbsp;
+            <span class="code">Mode</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>Bearer</b></td><td width="600">Used bearer (<b>IP_BEARER_GSM</b> or <b>IP_BEARER_GPRS</b>)</td></tr><tr><td width="100"><b>Mode</b></td><td width="600">uses modes defined below :<br/>
+                <b>IP_MODE_DISCONNECT</b><br/>
+                <b>IP_MODE_CONNECT</b><br/>
+                <b>IP_MODE_DISCONNECTING</b>   (Read only)<br/>
+                <b>IP_MODE_CONNECTING</b>      (Read only)<br/>
+                <b>IP_MODE_SET_BEARER</b><br/>
+                <b>IP_MODE_GET_STATE</b></td></tr></table></ul>
+<a name="ip_FTPSet">
+        &nbsp;
+    </a><span class="cmdtitle">ip_FTPSet</span><br/>
+    &nbsp;<span class="apidescr">This API can be used to set the FTP server parameters.</span><ul class="code"><span class="type">s8</span>&nbsp;
+                <span class="code">ip_FTPSet</span>
+        (
+        <span class="type">ascii *</span>&nbsp;
+            <span class="code">FtpPort</span>,&nbsp;<span class="type">ascii *</span>&nbsp;
+            <span class="code">FtpType</span>,&nbsp;<span class="type">ascii *</span>&nbsp;
+            <span class="code">FtpServ</span>,&nbsp;<span class="type">ascii *</span>&nbsp;
+            <span class="code">FtpUn</span>,&nbsp;<span class="type">ascii *</span>&nbsp;
+            <span class="code">FtpPw</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>FtpPort</b></td><td width="600">FTP server TCP port</td></tr><tr><td width="100"><b>FtpType</b></td><td width="600">A or I transfer type</td></tr><tr><td width="100"><b>FtpServ</b></td><td width="600">FTP server address</td></tr><tr><td width="100"><b>FtpUn</b></td><td width="600">User name</td></tr><tr><td width="100"><b>FtpPw</b></td><td width="600">Password</td></tr></table></ul>
+<a name="ip_FTPGet">
+        &nbsp;
+    </a><span class="cmdtitle">ip_FTPGet</span><br/>
+    &nbsp;<span class="apidescr">This API can be used to get a file from the FTP server.</span><ul class="code"><span class="type">s8</span>&nbsp;
+                <span class="code">ip_FTPGet</span>
+        (
+        <span class="type">ascii *</span>&nbsp;
+            <span class="code">FilePath</span>,&nbsp;<span class="type">ascii *</span>&nbsp;
+            <span class="code">FileName</span>,&nbsp;<span class="type">ip_ConnectHdlr_f</span>&nbsp;
+            <span class="code">CtrlHdlr</span>,&nbsp;<span class="type">ip_DataHdlr_f</span>&nbsp;
+            <span class="code">DataHdlr</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>FilePath</b></td><td width="600">File path on the server</td></tr><tr><td width="100"><b>FileName</b></td><td width="600">File name on the server</td></tr><tr><td width="100"><b>CtrlHdlr</b></td><td width="600">Event handler</td></tr><tr><td width="100"><b>DataHdlr</b></td><td width="600">Data handler</td></tr></table></ul>
+<a name="ip_FTPPut">
+        &nbsp;
+    </a><span class="cmdtitle">ip_FTPPut</span><br/>
+    &nbsp;<span class="apidescr">This API can be used to put a file on the FTP server.</span><ul class="code"><span class="type">s8</span>&nbsp;
+                <span class="code">ip_FTPPut</span>
+        (
+        <span class="type">ascii *</span>&nbsp;
+            <span class="code">FilePath</span>,&nbsp;<span class="type">ascii *</span>&nbsp;
+            <span class="code">FileName</span>,&nbsp;<span class="type">ip_ConnectHdlr_f</span>&nbsp;
+            <span class="code">CtrlHdlr</span>,&nbsp;<span class="type">ip_DataReqHdlr_f</span>&nbsp;
+            <span class="code">DataHdlr</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>FilePath</b></td><td width="600">File path on the server</td></tr><tr><td width="100"><b>FileName</b></td><td width="600">File name on the server</td></tr><tr><td width="100"><b>CtrlHdlr</b></td><td width="600">Event handler</td></tr><tr><td width="100"><b>DataHdlr</b></td><td width="600">Data handler</td></tr></table></ul>
+<br/><p class="update">
+Updated : Mon Jun 13 08:58:42 CEST 2005
+</p></body>
+</html>

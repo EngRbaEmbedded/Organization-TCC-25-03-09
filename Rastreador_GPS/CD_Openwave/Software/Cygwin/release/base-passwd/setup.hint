@@ -1,0 +1,5 @@
+sdesc: "A script to set up initial passwords and groups"
+requires: cygwin ash
+category: base
+test: 2.0-1
+curr: 1.1-1

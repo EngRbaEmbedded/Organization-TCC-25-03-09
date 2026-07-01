@@ -1,0 +1,36 @@
+===============================================================================
+                                W A V E C O M
+===============================================================================
+
+OPEN AT V2.00
+Updated : December 19th, 2002
+
+===============================================================================
+
+(To print this file : use Notepad and remove all margins and default header.)
+
+                       ---------------------------------
+                              Content of this file
+                       ---------------------------------
+
+Hello World sample application description
+
+I.      Changes
+II.     Application description
+
+
+
+   
+I - Changes
+===========
+
+* 02/12/19  -   V2.00
+  Initial revision.
+
+
+II - Application description
+============================
+
+ This application starts a 1s cyclic timer on its entry point.
+ On each timer expiry, it will display a debug trace in Target Monitoring Tool,
+and an unsolicited string on the serial link.

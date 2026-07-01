@@ -1,0 +1,104 @@
+<?xml version="1.0"?>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="../../../../WebResources/OpenAT.css"/>
+    <title>
+Wavecom Open AT 3.02 sample - Drivers Library</title>
+  </head>
+  <body><h1><a href="http://www.wavecom.com/home/index.php"><img border="0" width="250" height="23" src="../../../../WebResources/logo.gif"/></a><a href="../../../../readme.html" class="LinkH1">
+    Open AT 3.02
+</a>sample - Drivers Library</h1><ul><li><a href="&#10;    #Changes" class="&#10;    IndexTable&#10;    ">Changes</a></li><li><a href="&#10;    #Library Description" class="&#10;    IndexTable&#10;    ">Library Description</a></li><li><a href="&#10;    #Library API" class="&#10;    IndexTable&#10;    ">Library API</a></li></ul><a name="Changes"><h2>Changes</h2></a><ul><li>V2.00 : Initial revision</li><li>V3.00 : New M93CX6 SPI E2P driver</li></ul><a name="Library Description"><h2>Library Description</h2></a>
+
+<p>
+This Driver sample ADL Library allows applications to use directly some
+specefic devices, plugged on SPI, I2C or Parallel bus. The available drivers
+are listed bellow :
+<ul><li> <b>MAXIM MAX 6662 Temperature Sensor (SPI)</b><br/>
+ 
+    This driver allows to read the current temperature from the MAX6662 device.<br/>&nbsp;</li><li>  <b>Samsung KS0719 graphical LCD (SPI)</b><br/>
+ 
+    This driver allows to draw points and to write characters on this graphical
+    display.<br/>&nbsp;</li><li>  <b>ST M93CX6 E2P Memory (SPI)</b><br/>
+ 
+    This driver allows to write/read bytes to/from a M93CX6 external memory.<br/>&nbsp;</li><li>  <b>Philips PCF8574 remote 8 bits I/O expander (I2C)</b><br/>
+ 
+    This driver allows to read/write from/on this IO expander.<br/>&nbsp;</li><li>  <b>Parallel LCD plugged on PCF8574 remote 8 bits I/O expander (I2C)</b><br/>
+ 
+    This driver allows to write characters on a Parallel standard LCD, plugged
+    on the PCF8574 I/O expander.<br/>&nbsp;</li><li>  <b>Parallel standard LCD</b><br/>
+ 
+    This driver allows to write characters an standard LCD plugged on the
+    Parallel bus (Wismo Pac only).<br/>&nbsp;</li></ul>
+</p>
+
+<a name="Library API"><h2>Library API</h2></a>
+<p>
+ All constants and APIs are defined by the <span class="code">drv_global.h</span> header file, which must
+be included by any application to allows it to use the Drivers Library.
+</p><p>
+ The library will need the global variable bellow on link operation, to define
+the trace level on which will be displayed the Drivers traces :
+ </p><p>
+ <ul class="code">
+    <span class="keyw">extern</span> <span class="type">u8</span>  <span class="code">drv_TraceLevel</span>;<br/>
+ </ul>
+ </p><p>
+ The Drivers APIs are defined bellow :
+</p>
+<a name="drv_Subscribe">
+        &nbsp;
+    </a><span class="cmdtitle">drv_Subscribe</span><br/>
+    &nbsp;<span class="apidescr">This API can be used to subscribe to a specific device driver.</span><ul class="code"><span class="type">bool</span>&nbsp;
+                <span class="code">drv_Subscribe</span>
+        (
+        <span class="type">drv_ID_t</span>&nbsp;
+            <span class="code">ID</span>,&nbsp;<span class="type">drv_Settings_t *</span>&nbsp;
+            <span class="code">pSettings</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>ID</b></td><td width="600">driver ID, defined in the <b>drv_ID_t</b> enum.</td></tr><tr><td width="100"><b>pSettings</b></td><td width="600">settings structure, defined as <b>drv_Settings_t</b> union
+                          please refer to each driver header file for more
+                          informations.</td></tr></table></ul>
+<a name="drv_Unsubscribe">
+        &nbsp;
+    </a><span class="cmdtitle">drv_Unsubscribe</span><br/>
+    &nbsp;<span class="apidescr">This API can be used to unsubscribe from the requested driver.</span><ul class="code"><span class="type">bool</span>&nbsp;
+                <span class="code">drv_Unsubscribe</span>
+        (
+        <span class="type">drv_ID_t</span>&nbsp;
+            <span class="code">ID</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>ID</b></td><td width="600">driver ID, defined in the <b>drv_ID_t</b> enum.</td></tr></table></ul>
+<a name="drv_Write">
+        &nbsp;
+    </a><span class="cmdtitle">drv_Write</span><br/>
+    &nbsp;<span class="apidescr">This API can be used to write on the required device.</span><ul class="code"><span class="type">bool</span>&nbsp;
+                <span class="code">drv_Write</span>
+        (
+        <span class="type">drv_ID_t</span>&nbsp;
+            <span class="code">ID</span>,&nbsp;<span class="type">drv_Write_t *</span>&nbsp;
+            <span class="code">pWriteBuffer</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>ID</b></td><td width="600">driver ID, defined in the <b>drv_ID_t</b> enum.</td></tr><tr><td width="100"><b>pWriteBuffer</b></td><td width="600">write structure, defined as <b>drv_Write_t</b> union
+                             please refer to each driver header file for more
+                             informations.</td></tr></table></ul>
+<a name="drv_Read">
+        &nbsp;
+    </a><span class="cmdtitle">drv_Read</span><br/>
+    &nbsp;<span class="apidescr">This API can be used to read from the required device.</span><ul class="code"><span class="type">bool</span>&nbsp;
+                <span class="code">drv_Read</span>
+        (
+        <span class="type">drv_ID_t</span>&nbsp;
+            <span class="code">ID</span>,&nbsp;<span class="type">drv_Read_t *</span>&nbsp;
+            <span class="code">pReadBuffer</span>
+        );
+    &nbsp;<br/>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="600" class="title">Description</td></tr><tr><td width="100"><b>ID</b></td><td width="600">driver ID, defined in the <b>drv_ID_t</b> enum.</td></tr><tr><td width="100"><b>pReadBuffer</b></td><td width="600">read structure, defined as <b>drv_Read_t</b> union
+                             please refer to each driver header file for more
+                             informations.</td></tr></table></ul>
+<br/><p class="update">
+Updated : Mon Jun 13 08:58:42 CEST 2005
+</p></body>
+</html>

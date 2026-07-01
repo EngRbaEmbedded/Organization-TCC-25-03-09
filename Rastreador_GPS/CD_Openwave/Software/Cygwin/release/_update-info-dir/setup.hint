@@ -1,0 +1,6 @@
+sdesc: "Generate info/dir file automatically"
+category: _PostInstallLast
+requires: texinfo ash
+autodep: usr/info/.*
+incver_ifdep: yes
+# verpat: (_update_info)(dir-\d+-\d+)(.*)

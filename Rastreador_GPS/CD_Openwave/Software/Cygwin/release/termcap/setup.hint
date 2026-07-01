@@ -1,0 +1,3 @@
+sdesc: "Compatibility package for old termcap-based programs"
+category: Base Libs
+requires: cygwin

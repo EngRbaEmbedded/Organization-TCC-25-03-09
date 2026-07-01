@@ -1,0 +1,7 @@
+sdesc: "GNU character set conversion library and utilities - runtime (2)""
+ldesc: "The GNU libiconv package provides an iconv() 
+implementation, for use on systems which don't have one, 
+or whose implementation cannot convert from/to Unicode."
+category: Libs 
+requires: cygwin
+external-source: libiconv

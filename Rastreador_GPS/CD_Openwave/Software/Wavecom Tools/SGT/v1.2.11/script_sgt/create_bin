@@ -1,0 +1,473 @@
+#!/bin/sh
+
+#-------------------------------------#
+#  SGT (Software Generation Toolkit)  #
+#-------------------------------------#
+#                                     #
+#      Build the binary files         #
+#                                     #
+#  GDE 20/04/2004 v4.5                #
+#       Improve -fdwl and             #
+#       -wpb options                  #
+#                                     #
+#  GDE 17/09/2003 v4.4                #
+#       add -fdwl and -wpb options    #
+#                                     #
+#  GDE 03/07/2003 v4.3                #
+#       check \MAK subdirectory       #
+#       add -dwl2 option and          #
+#       update -dwl option for        #
+#       OPEN AT functionalities       #
+#                                     #
+#  GDE 28/02/2003 v4.2                #
+#       update help section           #
+#                                     #
+#  GDE 22/01/2003 v4.1                #
+#       fixes "dwl" option            #
+#                                     #
+#  GDE 17/12/2002 v4.0                #
+#       add TARGET as a parameter     #
+#                                     #
+#  GDE 14/10/2002 v3.0                #
+#       add -nlib option (do          #
+#       not copy all library)         #
+#                                     #
+#  GDE 19/09/2002 v2.1                #
+#       update for SGT 1.1.4          #
+#                                     #
+#  GDE 26/08/2002 v2.0                #
+#       modify binary managing        #
+#                                     #
+#  GDE 13/05/2002 v1.3                #
+#       update for SGT 1.1.1          #
+#       update parameters             #
+#                                     #
+#  GDE 07/05/2002 v1.2                #
+#       update for SGT 1.1.0          #
+#                                     #
+#  GDE 25/03/2002 v1.1                #
+#       update the version            #
+#        and help sections            #
+#                                     #
+#  GDE 20/12/2001 v1.0                #
+#       creation                      #
+#                                     #
+#-------------------------------------#
+# $1: specific option                 #
+#-------------------------------------#
+
+
+
+#-------------------------------------#
+# Script informations
+#-------------------------------------#
+export SCRIPT_SGT_VER=4.5
+export SCRIPT_SGT_DATE=20/04/2004
+export SCRIPT_SGT_USER=GDE
+export SCRIPT_SGT_NAME=create_bin
+export SCRIPT_SGT_USAGE="Build the current binary file"
+#-------------------------------------#
+
+
+
+#---------------------
+# Create and go to output directory
+#---------------------
+if [ -d mak ]
+then
+	mkdir -p -m775 out
+	cd out
+else
+	export MSG_ERROR_SCRIPT=0
+	export CMD_SCRIPT=Error
+fi
+#---------------------
+
+
+
+#-------------------------------------#
+# Parameters section
+#-------------------------------------#
+#-------------------------------------#
+# Default parameters
+#-------------------------------------#
+export COPY_LIB=on
+
+export GENBIN_OR_WZPACKER_PARAM1=
+export GENBIN_OR_WZPACKER_PARAM2=
+
+export GENBIN_HEADER=
+export GENBIN_ADDRESS=
+
+export WZPACKER_ADDRESS=0
+export WZPACKER_KEY=any
+export WZPACKER_NOFOOTER=
+
+
+#---------------------
+# Parameter 5 -> disable footer parameter for -wpb option
+#---------------------
+if [ ! -z $5 ] && [ -z $CMD_SCRIPT ]
+then
+	if [ $5 = -f ]
+	then
+	    export WZPACKER_NOFOOTER=-f
+	fi
+fi
+
+
+#---------------------
+# Parameter 4 -> Sets the target of the binary for -wpb option
+#             -> start download address        for -fdwl option
+#---------------------
+if [ ! -z $4 ] && [ -z $CMD_SCRIPT ]
+then
+    export GENBIN_OR_WZPACKER_PARAM2=$4
+fi
+
+
+#---------------------
+# Parameter 3 -> Do not copy libraries to output directory before generate the binary
+#             -> Sets the base address in memory of the binary   for -wpb option
+#             -> Sets the HEADER file for the binary             for -fdwl option
+#---------------------
+if [ ! -z $3 ] && [ -z $CMD_SCRIPT ]
+then
+	if [ $3 = -nlib ]
+	then
+		export COPY_LIB=off
+	else
+		export GENBIN_OR_WZPACKER_PARAM1=$3
+	fi
+fi
+
+
+#---------------------
+# Parameter 2 -> specific option or input file (for -fdwl and -wpb options)
+#---------------------
+if [ ! -z $2 ] && [ -z $CMD_SCRIPT ]
+then
+	if [ $2 = -all ] || [ $2 = -bin ] || [ $2 = -bin2 ] || [ $2 = -dwl ] || [ $2 = -dwl2 ]
+	then
+		export PROCESS_SGT_BIN=$2
+	else
+		if [ -f ../out/$2 ]
+		then
+			export INPUT_FILE=$2
+		else
+			export MSG_ERROR_SCRIPT=2
+			export CMD_SCRIPT=Error
+		fi
+	fi
+fi
+
+
+#---------------------
+# Parameter 1 -> target file / specific option
+#---------------------
+if [ ! -z $1 ] && [ -z $CMD_SCRIPT ]
+then
+	if [ $1 = -v ]
+	then
+		export CMD_SCRIPT=Version
+	else
+		if [ $1 = -h ]
+		then
+			export CMD_SCRIPT=Help
+		else
+			if [ $1 = --help ]
+			then
+				export CMD_SCRIPT=Help
+			else
+				if [ $1 = -hm ]
+				then
+					export CMD_SCRIPT=More
+				else
+					if [ $1 = -u ]
+					then
+						export CMD_SCRIPT=Usage
+					else
+						if [ $1 = -fdwl ] || [ $1 = -wpb ]
+						then
+							export PROCESS_SGT_BIN=$1
+						else
+							if [ -f ../mak/$1.mak ]
+							then
+								export TARGET_BIN=$1
+							else
+								export MSG_ERROR_SCRIPT=1
+								export CMD_SCRIPT=Error
+							fi
+						fi
+					fi
+				fi
+			fi
+		fi
+	fi
+fi
+
+
+#-------------------------------------#
+# if no option is defined, display help
+#-------------------------------------#
+if [ $# -eq 0 ] && [ -z $CMD_SCRIPT ]
+then
+	export CMD_SCRIPT=Help
+fi
+
+#-------------------------------------#
+# Process section
+#-------------------------------------#
+#---------------------
+# Build binary files : 'pro-dwl.bin' and/or 'pro-lib.bin'
+#---------------------
+if [ -z $CMD_SCRIPT ] && [ ! -z $PROCESS_SGT_BIN ]
+then
+	#---------------------
+	# Build 'pro-lib.bin', 'pro-dwl.bin' and 'pro-lib.dwl'
+	#---------------------
+	if [ $PROCESS_SGT_BIN = -all ] && [ ! -z $TARGET_BIN ]
+	then
+		echo " "
+		echo "    $SCRIPT_SGT_USAGE"
+		echo " "
+		if [ $COPY_LIB = on ]
+		then
+			make -f ../mak/gen.mak TARGET=$TARGET_BIN copy_lib
+		fi
+		make -f ../mak/gen.mak TARGET=$TARGET_BIN make_all_bin
+		if [ -f w.dwl ]
+		then
+			make -f ../mak/gen.mak TARGET=$TARGET_BIN make_bin_to_dwl
+		else
+			echo "WARNING : w.dwl is needed to create '$TARGET_BIN.dwl'"
+			echo "Please, use 'create_e2p' command to create w.dwl."
+		fi
+		exit
+	fi
+
+	#---------------------
+	# Build '$TARGET_BIN.bin'
+	#---------------------
+	if [ $PROCESS_SGT_BIN = -bin ] && [ ! -z $TARGET_BIN ]
+	then
+		echo " "
+		echo "    Just build '$TARGET_BIN.bin'.(binary single)"
+		echo " "
+		if [ $COPY_LIB = on ]
+		then
+			make -f ../mak/gen.mak TARGET=$TARGET_BIN copy_lib
+		fi
+		make -f ../mak/gen.mak TARGET=$TARGET_BIN make_single_bin
+		exit
+	fi
+
+	#---------------------
+	# Build 'pro-dwl.bin'
+	#---------------------
+	if [ $PROCESS_SGT_BIN = -bin2 ] && [ ! -z $TARGET_BIN ]
+	then
+		echo " "
+		echo "    Just build 'pro-dwl.bin'(binary and downloader)"
+		echo " "
+		if [ $COPY_LIB = on ]
+		then
+			make -f ../mak/gen.mak TARGET=$TARGET_BIN copy_lib
+		fi
+		make -f ../mak/gen.mak TARGET=$TARGET_BIN make_bin_with_dwl
+		exit
+	fi
+
+	#---------------------
+	# Build '$TARGET_BIN.dwl'
+	#---------------------
+	if [ $PROCESS_SGT_BIN = -dwl ] && [ ! -z $TARGET_BIN ]
+	then
+		echo " "
+		echo "    Just build '$TARGET_BIN.dwl'.(derived from '$TARGET_BIN.bin')"
+		echo " "
+		if [ $COPY_LIB = on ]
+		then
+			make -f ../mak/gen.mak TARGET=$TARGET_BIN copy_lib
+		fi
+		make -f ../mak/gen.mak TARGET=$TARGET_BIN make_single_bin
+		make -f ../mak/gen.mak TARGET=$TARGET_BIN make_bin_to_dwl_from_target MAKE_DWL_FROM_TARGET=ON
+		exit
+	fi
+
+	#---------------------
+	# Build '$TARGET_BIN.dwl'
+	#---------------------
+	if [ $PROCESS_SGT_BIN = -dwl2 ] && [ ! -z $TARGET_BIN ]
+	then
+		echo " "
+		echo "    Just build '$TARGET_BIN.dwl'.(derived from 'pro-64k.bin')"
+		echo " "
+		if [ -f w.dwl ]
+		then
+			if [ $COPY_LIB = on ]
+			then
+				make -f ../mak/gen.mak TARGET=$TARGET_BIN copy_lib
+			fi
+			make -f ../mak/gen.mak TARGET=$TARGET_BIN make_bin_to_dwl_from_pro64k
+		else
+			echo "WARNING : w.dwl is needed to create '$TARGET_BIN.dwl'"
+			echo "Please, use 'create_e2p' command to create w.dwl."
+		fi
+		exit
+	fi
+
+	#---------------------
+	# Build '$TARGET.dwl' with command line
+	#---------------------
+	if [ $PROCESS_SGT_BIN = -fdwl ]
+	then
+		if [ ! -z $INPUT_FILE ]
+		then
+
+            export GENBIN_HEADER=$GENBIN_OR_WZPACKER_PARAM1
+		    export GENBIN_ADDRESS=$GENBIN_OR_WZPACKER_PARAM2
+
+			echo " "
+			echo "    Build an X-MODEM binary  : '$INPUT_FILE.dwl'"
+			echo " "
+			make -f ../mak/gen.mak TARGET=misc USE_TARGET_FILE=OFF make_bin_to_dwl_from_any_file GENBIN_DWL_FILE=$INPUT_FILE GENBIN_DWL_HEADER=$GENBIN_HEADER GENBIN_DWL_ADDRESS=$GENBIN_ADDRESS PROCESS=bin
+			exit
+		else
+			export MSG_ERROR_SCRIPT=3
+			export CMD_SCRIPT=Error
+		fi
+	fi
+
+	#---------------------
+	# Build '$TARGET.wpb' from '$TARGET'
+	#---------------------
+	if [ $PROCESS_SGT_BIN = -wpb ]
+	then
+		if [ ! -z $INPUT_FILE ]
+		then
+
+            export WZPACKER_ADDRESS=$GENBIN_OR_WZPACKER_PARAM1
+            export WZPACKER_KEY=$GENBIN_OR_WZPACKER_PARAM2
+
+			echo " "
+			echo "    Create an archive file in WAVECOM format (*.wpb)"
+			echo " "
+			make -f ../mak/gen.mak TARGET=misc USE_TARGET_FILE=OFF PACK_BIN_FILE=$INPUT_FILE PACK_BIN_BASE=$WZPACKER_ADDRESS PACK_BIN_KEY=$WZPACKER_KEY PACK_BIN_NOFOOTER=$WZPACKER_NOFOOTER make_wpb_from_file PROCESS=bin
+			exit
+		else
+			export MSG_ERROR_SCRIPT=3
+			export CMD_SCRIPT=Error
+		fi
+	fi
+
+fi
+
+
+#-------------------------------------#
+# Help script section
+#-------------------------------------#
+if [ -z $CMD_SCRIPT ]
+then
+	export CMD_SCRIPT=Version
+fi
+
+
+#---------------------
+# Usage
+#---------------------
+if [ $CMD_SCRIPT = Usage ]
+then
+	echo "  $SCRIPT_SGT_NAME	$SCRIPT_SGT_USAGE"
+	exit
+fi
+
+#---------------------
+# Version
+#---------------------
+echo " "
+echo "-------------------------------------"
+echo " '$SCRIPT_SGT_NAME' (release "$SCRIPT_SGT_VER") for SGT "$SGT_VER". Last update by "$SCRIPT_SGT_USER" on "$SCRIPT_SGT_DATE
+echo "  $SCRIPT_SGT_USAGE"
+if [ $CMD_SCRIPT = Version ]
+then
+	exit
+fi
+
+#---------------------
+# Simple help
+#---------------------
+if [ $CMD_SCRIPT = Help ]
+then
+	echo "-------------------------------------"
+	echo " $SCRIPT_SGT_NAME [TARGET] [-OPTIONS]  [-ADVANCED_OPTIONS]"
+	echo " "
+	echo "  -all  Build 'TARGET.bin', 'pro-dwl.bin' and 'TARGET.dwl' from 'pro-64k.bin'"
+	echo " "
+	echo "  -bin  Just build 'TARGET.bin'.(binary single)"
+	echo "  -bin2 Just build 'pro-dwl.bin'(binary with downloader)"
+	echo "  -dwl  Just build 'TARGET.dwl'.(derived from 'TARGET.bin')"
+	echo "  -dwl2 Just build 'TARGET.dwl'.(derived from 'pro-64k.bin')"
+	echo " "
+	echo "  -fdwl FILE [HEADER [ADDRESS]]"
+	echo "        Create an X-MODEM file starting to download at ADDRESS."
+	echo "        The default HEADER file is BINARY and 0x00010000 for ADDRESS"
+	echo " "
+	echo "  -wpb  FILE [ADDRESS] [KEY] [NO_FOOTER]"
+	echo "        Create an archive file in WAVECOM format (*.wpb)"
+	echo "        ADDRESS Sets the base address in memory of the binary. Set '0' if not used"
+	echo "        KEY     Sets the target of the binary.                 Set 'any' if not used"
+	echo "        NO_FOOTER  Inhibe to create a footer with the date and size."
+	echo "                   Sets '-f' if the file is not a GSM stack"
+	echo " "
+	echo "  [ADVANCED_OPTIONS]"
+	echo "  -nlib : do not copy library in output directory. Use already existing lib."
+	echo " "
+	echo "  -h | --help  Display this help "
+	echo "  -hm          Display more help about SGT" $SGT_VER
+	echo "  -v           Display the version of the current script"
+fi
+
+#---------------------
+# More help
+#---------------------
+if [ $CMD_SCRIPT = More ]
+then
+	make -f ../mak/gen.mak help USE_TARGET_FILE=OFF
+fi
+
+
+
+#-------------------------------------#
+# Error messages section
+#-------------------------------------#
+
+if [ $CMD_SCRIPT = Error ]
+then
+	if [ $MSG_ERROR_SCRIPT = 0 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : The root path is not a valid SGT directory. Please check for the \MAK sub-directory"
+	fi
+	if [ $MSG_ERROR_SCRIPT = 1 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : mak/$1.mak doesn't exist !"
+	fi
+	if [ $MSG_ERROR_SCRIPT = 2 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : out/$2 doesn't exist !"
+	fi
+	if [ $MSG_ERROR_SCRIPT = 3 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : The input filename is not set!"
+	fi
+	echo " "
+	echo " Check your command line or see help section -> $SCRIPT_SGT_NAME -h"
+fi

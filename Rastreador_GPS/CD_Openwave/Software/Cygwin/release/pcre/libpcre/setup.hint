@@ -1,0 +1,4 @@
+sdesc: "Perl-Compatible Regular Expressions library - pre-libtool version"
+ldesc: "Please use libpcre0 unless you need libpcre as a dependency of another  package"
+requires: cygwin
+category: Libs

@@ -1,0 +1,196 @@
+#!/bin/sh
+
+#-------------------------------------#
+#  SGT (Software Generation Toolkit)  #
+#-------------------------------------#
+#                                     #
+#      Get archives files             #
+#      from PVCS database             #
+#                                     #
+#  GDE 06/02/2004 v2.0                #
+#       Add option to get files       #
+#       with all subdirectories       #
+#                                     #
+#  GDE 06/05/2002 v1.0                #
+#       creation                      #
+#                                     #
+#-------------------------------------#
+# $1: PCLI script                     #
+# $2: Pathname of the PVCS base       #
+# $3: Project name                    #
+# $4: PVCS label                      #
+# $5: Own login                       #
+# $6: Output directory                #
+# $7: Directory mode                  #
+#-------------------------------------#
+
+
+
+#-------------------------------------#
+# Script informations
+#-------------------------------------#
+export SCRIPT_SGT_VER=2.0
+export SCRIPT_SGT_DATE=06/02/2004
+export SCRIPT_SGT_USER=GDE
+export SCRIPT_SGT_NAME=_pvcs_get
+export SCRIPT_SGT_USAGE="Get archives files from PVCS database"
+#-------------------------------------#
+
+
+
+echo " "
+
+
+
+# Default value :
+export GET_SUBDIRECTORY=off
+
+#-------------------------------------#
+# specific variable(s) section
+#-------------------------------------#
+#-------------------
+# define PVCS variables
+#-------------------
+if [ ! -z $2 ] && [ ! -z $3 ] && [ ! -z $4 ] && [ ! -z $5 ] && [ ! -z $6 ]
+then
+	export PVCS_BASE=$2
+	export PVCS_PROJECT=$3
+	export PVCS_LABEL=$4
+	export PVCS_LOGIN=$5
+	export PVCS_OUT_DIR=$6
+fi
+
+
+if [ ! -z $7 ]
+then
+	if [ $7 = ON ]
+	then
+		export GET_SUBDIRECTORY=on
+	else
+		if [ $7 = OFF ]
+		then
+			export GET_SUBDIRECTORY=off
+		else
+			export MSG_ERROR_SCRIPT=1
+			export CMD_SCRIPT=Error
+		fi
+	fi
+fi
+
+
+#-------------------------------------#
+# Parameters section
+#-------------------------------------#
+#---------------------
+# Parameter 1 -> PCLI script / specific option
+#---------------------
+if [ ! -z $1 ]
+then
+	if [ $1 = -v ]
+	then
+		export CMD_SCRIPT=Version
+	else
+		if [ $1 = -h ]
+		then
+			export CMD_SCRIPT=Help
+		else
+			if [ $1 = -u ]
+			then
+				export CMD_SCRIPT=Usage
+			fi
+		fi
+	fi
+fi
+
+
+
+#-------------------------------------#
+# Process section
+#-------------------------------------#
+#-------------------
+# Extract PVCS files
+#-------------------
+
+if [ ! -z $1 ] && [ ! -z $2 ] && [ ! -z $3 ] && [ ! -z $4 ] && [ ! -z $5 ] && [ ! -z $6 ] && [ -z $CMD_SCRIPT ]
+then
+	echo "    $SCRIPT_SGT_USAGE"
+	echo " "
+	cd $PVCS_OUT_DIR
+	rm -f files.txt
+	rm -f err_get.txt
+	#-------------------
+	# 'run' option
+	# -s Executes PCLI commands contained in a script file.
+	#-------------------
+	if [ $GET_SUBDIRECTORY = off ]
+	then
+		# Get all files in a single directories
+		pcli run -s$1 $PVCS_BASE $PVCS_PROJECT $PVCS_LABEL $PVCS_LOGIN
+	else
+		# Get all files with subdirectories
+		pcli get -z -v"$PVCS_LABEL" -pr"$PVCS_BASE" -pp"/" -a"$PVCS_OUT_DIR" -bp"/" -o "$PVCS_PROJECT" >& err_get.txt
+	fi
+	exit
+fi
+
+
+
+#-------------------------------------#
+# Help script section
+#-------------------------------------#
+if [ -z $CMD_SCRIPT ]
+then
+	export CMD_SCRIPT=Version
+fi
+
+#---------------------
+# Usage
+#---------------------
+if [ $CMD_SCRIPT = Usage ]
+then
+	echo "  $SCRIPT_SGT_NAME    $SCRIPT_SGT_USAGE"
+	exit
+fi
+
+#---------------------
+# Version
+#---------------------
+echo "-------------------------------------"
+echo " '$SCRIPT_SGT_NAME' (release "$SCRIPT_SGT_VER") for SGT "$SGT_VER". Last update by "$SCRIPT_SGT_USER" on "$SCRIPT_SGT_DATE
+echo "  $SCRIPT_SGT_USAGE"
+if [ $CMD_SCRIPT = Version ]
+then
+	exit
+fi
+
+#---------------------
+# Simple help
+#---------------------
+if [ $CMD_SCRIPT = Help ]
+then
+	echo "-------------------------------------"
+	echo " $SCRIPT_SGT_NAME [PCLI_SCRIPT | -OPTION] [BASE] [PROJECT] [LABEL] [LOGIN] [OUTPUT_DIR] [SUBDIRECTORY_MODE]"
+	echo " "
+	echo "  -h  Display this help "
+	echo "  -u  Display mini help "
+	echo "  -v  Display the version of the current script"
+fi
+
+
+
+#-------------------------------------#
+# Error messages section
+#-------------------------------------#
+
+if [ $CMD_SCRIPT = Error ]
+then
+	if [ $MSG_ERROR_SCRIPT = 1 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : unknown option. Check syntax use !"
+		echo " "
+	fi
+	echo " "
+	echo " Check your command line or see help section -> $SCRIPT_SGT_NAME -h"
+fi

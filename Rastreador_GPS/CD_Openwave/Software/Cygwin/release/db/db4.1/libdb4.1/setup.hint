@@ -1,0 +1,7 @@
+category: Database
+requires: cygwin
+external-source: db4.1
+sdesc: "The Sleepycat Berkeley DB Library v4.1 - runtime"
+ldesc: "High performance database library supporting B+trees, Hash
+trees, transactional capabilities and more. More details are available
+at sleepycat.com"

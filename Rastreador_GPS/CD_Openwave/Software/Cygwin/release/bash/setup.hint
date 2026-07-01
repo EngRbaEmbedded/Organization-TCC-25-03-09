@@ -1,0 +1,5 @@
+sdesc: "The GNU Bourne Again SHell"
+ldesc: "Bash is an sh-compatible shell that incorporates useful features from 
+the Korn shell (ksh) and C shell (csh)."
+category: Base Shells
+requires: cygwin termcap _update-info-dir

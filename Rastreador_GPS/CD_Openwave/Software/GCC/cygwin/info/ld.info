@@ -1,0 +1,91 @@
+This is ld.info, produced by makeinfo version 4.0 from
+/cygdrive/u/projet/mmi/int/dpo/GccOpenAT/gcc_cygwin/Cross_gcc_build/binutils-2.12/ld/ld.texinfo.
+
+START-INFO-DIR-ENTRY
+* Ld: (ld).                       The GNU linker.
+END-INFO-DIR-ENTRY
+
+   This file documents the GNU linker LD version 2.12.
+
+   Copyright (C) 1991, 92, 93, 94, 95, 96, 97, 98, 99, 2000, 2001, 2002
+Free Software Foundation, Inc.
+
+
+Indirect:
+ld.info-1: 404
+ld.info-2: 2689
+ld.info-3: 63356
+ld.info-4: 112310
+ld.info-5: 159338
+ld.info-6: 194866
+
+Tag Table:
+(Indirect)
+Node: Top404
+Node: Overview1169
+Node: Invocation2282
+Node: Options2689
+Node: Environment63356
+Node: Scripts65111
+Node: Basic Script Concepts66844
+Node: Script Format69546
+Node: Simple Example70404
+Node: Simple Commands73494
+Node: Entry Point73940
+Node: File Commands74690
+Node: Format Commands77743
+Node: Miscellaneous Commands79699
+Node: Assignments81920
+Node: Simple Assignments82252
+Node: PROVIDE83948
+Node: SECTIONS85121
+Node: Output Section Description87007
+Node: Output Section Name87992
+Node: Output Section Address88859
+Node: Input Section90493
+Node: Input Section Basics91285
+Node: Input Section Wildcards93620
+Node: Input Section Common96427
+Node: Input Section Keep97896
+Node: Input Section Example98365
+Node: Output Section Data99322
+Node: Output Section Keywords102078
+Node: Output Section Discarding105510
+Node: Output Section Attributes106455
+Node: Output Section Type107289
+Node: Output Section LMA108430
+Node: Output Section Region110534
+Node: Output Section Phdr110947
+Node: Output Section Fill111598
+Node: Overlay Description112310
+Node: MEMORY116549
+Node: PHDRS120626
+Node: VERSION125665
+Node: Expressions132601
+Node: Constants133435
+Node: Symbols133991
+Node: Location Counter134723
+Node: Operators137036
+Node: Evaluation137947
+Node: Expression Section139301
+Node: Builtin Functions140777
+Node: Implicit Linker Scripts145779
+Node: Machine Dependent146547
+Node: H8/300147134
+Node: i960147930
+Node: ARM149610
+Node: HPPA ELF32150764
+Node: MMIX152382
+Node: TI COFF153593
+Node: BFD154095
+Node: BFD outline155549
+Node: BFD information loss156830
+Node: Canonical format159338
+Node: Reporting Bugs163684
+Node: Bug Criteria164377
+Node: Bug Reporting165071
+Node: MRI171831
+Node: GNU Free Documentation License176455
+Node: Index194866
+
+End Tag Table

@@ -1,0 +1,9 @@
+category: Base Libs
+requires: cygwin terminfo
+external-source: ncurses
+sdesc: "libraries for terminal handling (runtime)"
+ldesc: "The curses library routines are a terminal-independent method 
+of updating character screens with reasonalble optimization. The 
+ncurses (new curses) library is a freely distributable replacement
+for the discontinued 4.4BSD classic curses library.  This package 
+contains the runtime DLL's."

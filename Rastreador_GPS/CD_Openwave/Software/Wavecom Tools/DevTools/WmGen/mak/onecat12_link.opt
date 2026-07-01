@@ -1,0 +1,7 @@
+-elf
+-first opec_asm.o(AAA_Startcustom)
+-info sizes
+-info unused
+-xref
+-verbose
+-noremove

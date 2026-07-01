@@ -1,0 +1,4 @@
+sdesc: "A Bourne Shell (/bin/sh) workalike"
+ldesc: "A Bourne Shell (/bin/sh) workalike"
+category: Base Shells
+requires: cygwin

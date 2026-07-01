@@ -1,0 +1,9 @@
+# PCRE - Perl-Compatible Regular Expressions by Philip Hazel
+sdesc: "Perl-Compatible Regular Expressions programs"
+ldesc: "Programs to test Perl-Compatible regular expressions and to
+use them in a grep-like tool"
+# NOTE: we don't actually need libpcre, but some programs list pcre as
+# dependency (which was right before version 4.2) and because DLL filenames
+# have changed in libpcre0, they need libpcre in stead
+requires: cygwin pcre-doc libpcre0 libpcre
+category: Devel Utils

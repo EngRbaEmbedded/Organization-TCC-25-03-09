@@ -1,0 +1,30 @@
+16F876.H ------------> arquivo de include para o PIC16F876
+16F877.H ------------> arquivo de include para o PIC16F877 OU PIC16F877A
+16F873.H ------------> arquivo de include para o PIC16F873
+
+LCD.C ---------------> include para usar LCD
+
+cusco.c -------------> Arquivo para include. Contem rotinas de teclado e periféricos. Usado pelo teste_geral
+teste estavel.c -----> Programa pra testar a estabiliade. Fica acionando os reles. Presssionar D0 quando iniciar.
+teste_geral.c -------> Programa fonte - testa tudo. So funciona com LCD
+
+DISPLAY.c -----------> Programa fonte - exemplo para teste do LCD
+RELES.c -------------> Programa fonte - exemplo para teste dos RELES
+AD.c ----------------> Programa fonte - exemplo de uso da entrada analógica
+teclado.c -----------> Programa fonte - exemplo de uso do teclado
+buzzer.c ------------> Programa fonte - exemplo de uso do buzzer
+PWM.c ---------------> Programa fonte - exemplo de uso do PWM
+speaker.c -----------> Programa fonte - exemplo de uso de um speaker normal no lugar do buzzer
+loger.c -------------> Programa fonte - exemplo de uso de gravação / resgate de dados da EEPROM
+
+================ arquivos HEX dos programas fontes acima
+
+buzzer.HEX
+RELES.HEX
+AD.HEX
+teclado.HEX
+PWM.HEX
+DISPLAY.HEX
+teste_geral.HEX
+speaker.HEX
+loger.HEX

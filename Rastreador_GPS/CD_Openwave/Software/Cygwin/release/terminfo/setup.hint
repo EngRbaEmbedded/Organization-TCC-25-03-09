@@ -1,0 +1,5 @@
+category: Base
+requires: 
+sdesc: "database for ncurses-style terminal handling"
+ldesc: "This database provides the terminal descriptions necessary 
+for proper operation of programs based on the ncurses library"

@@ -1,0 +1,146 @@
+/**************** Body *********************/
+*{margin:0;padding:0;}
+body{background: #003366 ;color:#333;font-family: verdana, Arial, Helvetica, sans-serif;
+	font-size: 13px;margin-bottom:20px; line-height:20px;}
+#wrapper{background:#fff;margin:20px auto;padding:10px;  width:900px;}
+#header {margin:0;padding:0; width:900px;display:block;background:url(images/header_aqua.png) no-repeat left;height:160px;}
+#logo h1{font:300% "Lucida Sans Unicode","Lucida Grande",Arial,sans-serif; letter-spacing:-3px; font-weight:normal; padding-top:100px;padding-left:20px;}
+#logo h1 a {color:#fff;}
+#logo h1 a:hover{color: #F3F3F3; text-decoration:none;}
+h2 a:link,h2 a:visited{ font-size:22px; color: #666666; text-decoration:none; font-weight: lighter;}
+h2 a:hover{color: #000000;}
+
+/**************** Entry *********************/
+.entry{ float:left;margin-bottom:10px;width:540px;}
+/*.entry div ul li{list-style:none;}*/
+.entry h2{padding-bottom:6px; color:black;}
+.entry p{padding:0 0 10px 0;}
+.entry a:link{color:blue;}
+.post{padding:20px;text-align:justify; margin-bottom:20px; background:url(images/postee.gif) repeat-x top;}
+.excerpt{padding:10px;margin-bottom:10px; background:url(images/stripe.png); height:120px; border:1px solid #CCCCCC; font-size:80%;}
+html>body .entry ul { margin-left: 0px; padding: 0 0 0 30px; list-style: none; padding-left: 10px; text-indent: -10px; } 
+html>body .entry li { margin: 7px 0 8px 10px; }
+.entry ul li:before{ content: "\00BB \0020";}
+.entry ol { padding: 0 0 0 35px; margin: 0; }
+.entry ol li { margin: 0; padding: 0; }
+.line{width:500px;float:left;margin:0 0 10px;padding:0 0 5px 2px; border-bottom:#e2e2e0 1px solid;}
+.left {float:left; width:220px; padding-right:10px;padding-left:20px; color: #333; font:11px;}
+.left a:link, .left a:visited {font:14px Arial, Helvetica, sans-serif; color:#333333;}
+.left a:hover {background-color:#333333; color:#FFFFFF;}
+.right {float:left;padding-right:20px;width:220px; color:#333; font:11px;}
+.right a:link, .right a:visited {font:14px Arial, Helvetica, sans-serif;color:#333333;}
+.right a:hover {background-color:#333333; color:#FFFFFF;}
+.post a:link {color:#0066CC;}
+.post h2 {padding-top:20px;padding-bottom:20px;border-bottom:1px solid #ccc;}
+.post h3 {padding-top:20px;padding-bottom:20px;border-bottom:1px solid #ccc;}
+.post h4 {padding-top:20px;padding-bottom:20px;border-bottom:1px solid #ccc;}
+
+
+.post ul {
+list-style-type: none;
+padding: 0em;
+margin: 0em;
+}
+
+.post ul li {
+background-image: url('http://www.safiratec.net/wp-content/themes/xplosivereloaded/images/bullet.gif');
+background-repeat: no-repeat;
+background-position: 0em 0.4em;
+padding-left: 2.5em;
+}
+
+
+/**************** Links *********************/
+a:link, a:visited{color: #000000;text-decoration:none;}
+a:hover{color:#000000;text-decoration:underline;}
+
+/**************** CSS Style Switches *********************/
+
+#switches li{display:inline;list-style-type:none;}
+#rss {padding:5px;background-color:#333333;}
+
+/**************** Navigation *********************/
+#navigation{height:40px;background-color:#333333;}
+#menu{background-color:#333333;padding:10px; }
+#menu li{display:inline;list-style:none;background-color:#333333;}
+.page_item a:link, .page_item a:visited{color: #FFFFFF; padding:10px;}
+.page_item a:hover { background-color: #666666; text-decoration:none;}
+.current_page_item a:link, .current_page_item a:visited{background-color: #666666;color:#ffffff;text-decoration:none;padding:10px;}
+.current_page_item a:hover { background-color: #444444; text-decoration:none;}
+
+/**************** Sidebars *********************/
+#topbar {background:#FFFFFF url(images/sidee.gif) top repeat-x; float:right; width:358px;}
+
+#sidebar1{ width:160px; float:left; border-right:1px solid #CCCCCC; padding-right:10px;}
+#sidebar1 h2{font-weight:bold; color:#0066CC; font-size:12px;}
+#sidebar1 ul{list-style-type:none; font-size:11px;}
+#sidebar1 ul li{margin-left:10px; margin-top:5px;}
+#sidebar1 ul li ul{font-style:normal;margin-top:2px;}
+#sidebar1 ul li ul li{border:0;border-bottom:1px solid #ccc;list-style:none;padding:5px; padding-left:0; margin-left:0;}
+#sidebar1 p{padding:0 5px;}
+
+#sidebar2{ width:160px; float:left;}
+#sidebar2 h2{font-weight:bold; color:#0066CC;font-size:12px;}
+#sidebar2 ul{list-style-type:none;font-size:11px;}
+#sidebar2 ul li{list-style-type:none;margin-left:10px; margin-top:5px;}
+#sidebar2 ul li ul{font-style:normal;list-style-type:none;}
+#sidebar2 ul li ul li{border:0;border-bottom:1px solid #ccc;list-style:none;padding:5px; padding-left:0; margin-left:0;}
+#sidebar2 p{padding:0 5px;}
+
+/**************** Search *********************/
+#topsearch{ background-color: #333333; padding:10px; background:url(images/search.jpg);}
+#topsearch input[type="text"]{ border:1px solid  #FFFFFF; width:16em; color: #333333;font:1em Trebuchet MS, Arial, sans-serif;padding:2px;}
+h2.search {font-weight:lighter;}
+
+/**************** Comments *********************/
+#comments {font-weight:lighter; padding-top:10px; border-top:1px solid #CCCCCC; margin-top:10px;}
+.commentlist{padding:20px;}
+#author, #email, #url {color:#666;width:40%;border:1px solid #999999;margin-bottom:0.6em;background:#fcfcfc;margin-top:1px;padding:3px;}
+#submit{font:bold 1em Tahoma;margin-bottom:15px;margin-top:5px;padding:2px;}
+#respond{padding-top:20px;padding-bottom:10px; font-weight:lighter;}
+#comment{width:70%;border:1px solid #999999;}
+.smallies a:link, .smallies a:visited{font-size:11px;}
+.smallies a:hover {background-color:#333333; color:#FFFFFF; text-decoration:none; padding:0 3px 0 3px;}
+
+/**************** Footer *********************/
+#footer{text-align:center; color:#ffffff; background:url(images/header_aqua.png) no-repeat left;padding:10px;}
+#footer a:link, #footer a:visited{color: #FFFFFF;}
+
+/**************** Misc *********************/
+acronym, abbr, span.caps { cursor: help; }
+acronym, abbr { border-bottom: 1px dashed #999; }
+blockquote { margin: 15px 30px 0 10px; padding-left: 20px; border-left: 5px solid #ddd; }
+blockquote cite { margin: 5px 0 0; display: block; }
+.center { text-align: center; }
+hr { display: none; }
+a img { border: none; }
+.alignright{float:right;padding-right:30px;}
+.alignleft{float:left; padding-left:40px;}
+img.centered{display:block;margin-left:auto;margin-right:auto;}
+img.alignright{display:inline;margin:0 0 2px 7px;padding:4px;}
+img.alignleft{display:inline;margin:0 7px 2px 0;padding:4px;}
+pre {border: solid 1px #9a9a9a;color: blue;margin: 10px;padding:10px;background: #f3f2ed}
+code {font-size:1.0em;color: #000}
+
+/**************** Kwicks *********************/
+#kwicks_container ul li {list-style-type:none;}
+#kwicks {position: relative;}
+ #kwicks .kwick {float: left;display: block;width: 84px;height: 20px; padding-right:1px; border-bottom:2px solid #000000;}
+#kwick_red {background:url(images/red.gif) repeat-x;}
+#kwick_orange {background:url(images/orange.gif) repeat-x;}
+#kwick_blue {background:url(images/blue.gif) repeat-x;}
+#kwick_green {background:url(images/green.gif) repeat-x; border-right:2px solid #000000;}
+
+#creative {
+	text-align: center;
+	color: white;
+	font-weight: bold;
+}
+
+#creative a {
+	text-align: center;
+	color: white;
+	font-weight: bold;
+}
+
+

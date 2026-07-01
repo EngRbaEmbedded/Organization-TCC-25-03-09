@@ -1,0 +1,243 @@
+#!/bin/sh
+
+#-------------------------------------#
+#  SGT (Software Generation Toolkit)  #
+#-------------------------------------#
+#                                     #
+#    Make in lower case some files    #
+#                                     #
+#  GDE 02/04/2004 v2.0                #
+#       Add recursive mode : -r       #
+#                                     #
+#  GDE 17/03/2004 v1.5                #
+#       Fix OS detection              #
+#                                     #
+#  GDE 03/07/2003 v1.4                #
+#       Check \MAK subdirectory       #
+#                                     #
+#  GDE 22/04/2003 v1.3                #
+#       Correction of tolower path    #
+#                                     #
+#  GDE 11/09/2002 v1.2                #
+#       Correction of tolower path    #
+#                                     #
+#  GDE 07/05/2002 v1.1                #
+#       update for SGT 1.1.0          #
+#                                     #
+#  GDE 12/04/2002 v1.0                #
+#       creation                      #
+#                                     #
+#-------------------------------------#
+# $1: specific option / pvcs path     #
+#-------------------------------------#
+
+
+
+#-------------------------------------#
+# Script informations
+#-------------------------------------#
+export SCRIPT_SGT_VER=2.0
+export SCRIPT_SGT_DATE=02/04/2004
+export SCRIPT_SGT_USER=GDE
+export SCRIPT_SGT_NAME=setlower
+export SCRIPT_SGT_USAGE="Make in lower case some files"
+#-------------------------------------#
+
+
+
+#---------------------
+# Check the validity of current directory
+#---------------------
+if [ ! -d mak ]
+then
+	export MSG_ERROR_SCRIPT=0
+	export CMD_SCRIPT=Error
+fi
+#---------------------
+
+
+
+#-------------------------------------#
+# Parameters section
+#-------------------------------------#
+
+
+# Default value :
+export RECURSIVITY=off
+
+#---------------------
+# Parameter 2 -> other options
+#---------------------
+if [ ! -z $2 ] && [ -z $CMD_SCRIPT ]
+then
+	if [ $2 = -r ]
+	then
+		export RECURSIVITY=on
+	else
+		export MSG_ERROR_SCRIPT=2
+		export CMD_SCRIPT=Error
+    fi
+fi
+
+#---------------------
+# Parameter 1 -> target file / specific option
+#---------------------
+if [ ! -z $1 ]
+then
+	if [ $1 = -v ]
+	then
+		export CMD_SCRIPT=Version
+	else
+		if [ $1 = -h ]
+		then
+			export CMD_SCRIPT=Help
+		else
+			if [ $1 = --help ]
+			then
+				export CMD_SCRIPT=Help
+			else
+				if [ $1 = -hm ]
+				then
+					export CMD_SCRIPT=More
+				else
+					if [ $1 = -u ]
+					then
+						export CMD_SCRIPT=Usage
+					else
+						if [ -d $1 ]
+						then
+							export TARGET_PATH=$1
+						else
+							# The log path doesn't exist
+							export MSG_ERROR_SCRIPT=1
+							export CMD_SCRIPT=Error
+						fi
+					fi
+				fi
+			fi
+		fi
+	fi
+fi
+
+
+#-------------------------------------#
+# if no option is defined, display help
+#-------------------------------------#
+if [ $# -eq 0 ]
+then
+	export CMD_SCRIPT=Help
+fi
+
+
+#-------------------------------------#
+# Process section
+#-------------------------------------#
+
+if [ -z $CMD_SCRIPT ] && [ ! -z $TARGET_PATH ]
+then
+	echo " "
+	echo "    $SCRIPT_SGT_USAGE"
+	echo " "
+	if [ $TERM = cygwin ]
+	then
+		if [ $RECURSIVITY = on ]
+		then
+			$SGT_DIR/tools/cygwin/tolower.exe -r -p $TARGET_PATH > $TARGET_PATH/tolower_status.log
+		else
+			$SGT_DIR/tools/cygwin/tolower.exe -p $TARGET_PATH > $TARGET_PATH/tolower_status.log
+		fi
+	else
+		if [ $RECURSIVITY = on ]
+		then
+			tolower -r $TARGET_PATH > $TARGET_PATH/tolower_status.log
+		else
+			tolower $TARGET_PATH/* > $TARGET_PATH/tolower_status.log
+		fi
+	fi
+	echo " "
+	exit
+fi
+
+
+
+#-------------------------------------#
+# Help script section
+#-------------------------------------#
+if [ -z $CMD_SCRIPT ]
+then
+	export CMD_SCRIPT=Version
+fi
+
+
+#---------------------
+# Usage
+#---------------------
+if [ $CMD_SCRIPT = Usage ]
+then
+	echo "  $SCRIPT_SGT_NAME	$SCRIPT_SGT_USAGE"
+	exit
+fi
+
+#---------------------
+# Version
+#---------------------
+echo " "
+echo "-------------------------------------"
+echo " '$SCRIPT_SGT_NAME' (release "$SCRIPT_SGT_VER") for SGT "$SGT_VER". Last update by "$SCRIPT_SGT_USER" on "$SCRIPT_SGT_DATE
+echo "  $SCRIPT_SGT_USAGE"
+if [ $CMD_SCRIPT = Version ]
+then
+	exit
+fi
+
+#---------------------
+# Simple help
+#---------------------
+if [ $CMD_SCRIPT = Help ]
+then
+	echo "-------------------------------------"
+	echo " $SCRIPT_SGT_NAME [PATH | -OPTION]"
+	echo " "
+	echo "  -r           Recursive mode"
+	echo " "
+	echo "  -h | --help  Display this help "
+	echo "  -hm          Display more help about SGT" $SGT_VER
+	echo "  -v           Display the version of the current script"
+fi
+
+#---------------------
+# More help
+#---------------------
+if [ $CMD_SCRIPT = More ]
+then
+	#---------------------
+	# Create and go to output directory
+	#---------------------
+	mkdir -p -m775 out
+	cd out
+	#---------------------
+	make -f ../mak/gen.mak help USE_TARGET_FILE=OFF
+fi
+
+
+
+#-------------------------------------#
+# Error messages section
+#-------------------------------------#
+if [ $CMD_SCRIPT = Error ]
+then
+	if [ $MSG_ERROR_SCRIPT = 0 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : The root path is not a valid SGT directory. Please check for the \MAK sub-directory"
+	fi
+	if [ $MSG_ERROR_SCRIPT = 1 ]
+	then
+		echo "-------------------------------------"
+		echo " "
+		echo "ERROR : The defined path doesn't exist"
+	fi
+	echo " "
+	echo " Check your command line or see help section -> $SCRIPT_SGT_NAME -h"
+fi

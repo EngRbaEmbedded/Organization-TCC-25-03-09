@@ -1,0 +1,242 @@
+collect2 version 3.0.4 (ARM/ELF non-Linux)
+/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/bin/ld -X -o gcc_AVL_32.elf -L/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork -L/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4 -L/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib -L/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork -L/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib -L/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../.. --script /cygdrive/c/OpenAT/V302/TgtGen/WmGen/mak/openatlinkscript_32 -v --print-map --nmagic --verbose --trace -Map m opec_asm.o appli.o -( /cygdrive/C/OpenAT/Tools/GCC/arm-elf/lib/thumb/interwork/libm.a gcc_eDLib_302.lib gcc_wmadl_302.b03.lib -) -lgcc -lg -lc -lgcc
+GNU ld version 2.12
+GNU ld version 2.12
+  Supported emulations:
+   armelf
+using external linker script:
+==================================================
+/* The linker command script */
+
+/* Set the entry point */
+ENTRY    (TaskEntryPoint)   
+
+
+/* Set the memory mapping */
+MEMORY
+{
+    ROM_MAP (rx)   : ORIGIN = 0x00210000, LENGTH = 512k
+    RAM_MAP (!rx)  : ORIGIN = 0x0105F800, LENGTH = 128k
+}
+
+SECTIONS
+{
+   .text :
+   {
+      /* define the value of the begin of code section */
+      PROVIDE(Image$$RO$$Base = .);
+      *( .text ) 
+      *( .rodata )
+      /* define the value of the end of code section */
+      PROVIDE(Image$$RO$$Limit = .);
+      _etext = .;
+   } > ROM_MAP
+
+  .data : AT (_etext)
+   {
+      /* define the value of the begin of data initialised section */
+      PROVIDE(Image$$RW$$Base = .);
+      *( .data ) 
+      /* define the value of the end of data initialised section */
+      PROVIDE(Image$$RW$$Limit = .);
+   } > RAM_MAP
+
+   .bss :
+   { 
+      /* define the value of the begin of data zero initialised section */
+      PROVIDE(Image$$ZI$$Base = .);
+      *( .bss ) 
+      *( COMMON ) 
+      /* define the value of the end of data zero initialised section */
+      PROVIDE(Image$$ZI$$Limit = .);
+      PROVIDE(end = .);
+   } > RAM_MAP
+   
+   . = ALIGN(4);
+}
+
+
+==================================================
+/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/bin/ld: mode armelf
+attempt to open opec_asm.o succeeded
+opec_asm.o
+attempt to open appli.o succeeded
+appli.o
+attempt to open /cygdrive/C/OpenAT/Tools/GCC/arm-elf/lib/thumb/interwork/libm.a succeeded
+(/cygdrive/C/OpenAT/Tools/GCC/arm-elf/lib/thumb/interwork/libm.a)s_atan.o
+(/cygdrive/C/OpenAT/Tools/GCC/arm-elf/lib/thumb/interwork/libm.a)s_cos.o
+(/cygdrive/C/OpenAT/Tools/GCC/arm-elf/lib/thumb/interwork/libm.a)s_fabs.o
+(/cygdrive/C/OpenAT/Tools/GCC/arm-elf/lib/thumb/interwork/libm.a)s_sin.o
+(/cygdrive/C/OpenAT/Tools/GCC/arm-elf/lib/thumb/interwork/libm.a)w_acos.o
+(/cygdrive/C/OpenAT/Tools/GCC/arm-elf/lib/thumb/interwork/libm.a)e_acos.o
+(/cygdrive/C/OpenAT/Tools/GCC/arm-elf/lib/thumb/interwork/libm.a)e_rem_pio2.o
+(/cygdrive/C/OpenAT/Tools/GCC/arm-elf/lib/thumb/interwork/libm.a)e_sqrt.o
+(/cygdrive/C/OpenAT/Tools/GCC/arm-elf/lib/thumb/interwork/libm.a)k_cos.o
+(/cygdrive/C/OpenAT/Tools/GCC/arm-elf/lib/thumb/interwork/libm.a)k_rem_pio2.o
+(/cygdrive/C/OpenAT/Tools/GCC/arm-elf/lib/thumb/interwork/libm.a)k_sin.o
+(/cygdrive/C/OpenAT/Tools/GCC/arm-elf/lib/thumb/interwork/libm.a)s_floor.o
+(/cygdrive/C/OpenAT/Tools/GCC/arm-elf/lib/thumb/interwork/libm.a)s_isnan.o
+(/cygdrive/C/OpenAT/Tools/GCC/arm-elf/lib/thumb/interwork/libm.a)s_lib_ver.o
+(/cygdrive/C/OpenAT/Tools/GCC/arm-elf/lib/thumb/interwork/libm.a)s_matherr.o
+(/cygdrive/C/OpenAT/Tools/GCC/arm-elf/lib/thumb/interwork/libm.a)s_scalbn.o
+(/cygdrive/C/OpenAT/Tools/GCC/arm-elf/lib/thumb/interwork/libm.a)s_copysign.o
+attempt to open gcc_eDLib_302.lib succeeded
+(gcc_eDLib_302.lib)ed_shared.o
+(gcc_eDLib_302.lib)ed_sim.o
+(gcc_eDLib_302.lib)frameARM.o
+(gcc_eDLib_302.lib)import.o
+(gcc_eDLib_302.lib)pppARM.o
+(gcc_eDLib_302.lib)stackARM.o
+(gcc_eDLib_302.lib)udpsockarm.o
+(gcc_eDLib_302.lib)utiARM.o
+(gcc_eDLib_302.lib)WmConnection.o
+(gcc_eDLib_302.lib)WmFtp.o
+(gcc_eDLib_302.lib)WmGprs.o
+(gcc_eDLib_302.lib)WmGSM.o
+(gcc_eDLib_302.lib)WmIncoming.o
+(gcc_eDLib_302.lib)WmOs.o
+(gcc_eDLib_302.lib)WmPing.o
+(gcc_eDLib_302.lib)WmPop3.o
+(gcc_eDLib_302.lib)WmQueue.o
+(gcc_eDLib_302.lib)WmSmtp.o
+(gcc_eDLib_302.lib)WmSocket.o
+(gcc_eDLib_302.lib)wmudpsocket.o
+(gcc_eDLib_302.lib)ahdlcARM.o
+(gcc_eDLib_302.lib)dnsARM.o
+(gcc_eDLib_302.lib)ftpARM.o
+(gcc_eDLib_302.lib)icmpARM.o
+(gcc_eDLib_302.lib)ipARM.o
+(gcc_eDLib_302.lib)lay2ARM.o
+(gcc_eDLib_302.lib)md5ARM.o
+(gcc_eDLib_302.lib)PhyARM.o
+(gcc_eDLib_302.lib)pop3ARM.o
+(gcc_eDLib_302.lib)smtpARM.o
+(gcc_eDLib_302.lib)SockARM.o
+(gcc_eDLib_302.lib)tcpARM.o
+(gcc_eDLib_302.lib)udpARM.o
+(gcc_eDLib_302.lib)WmFlowData.o
+attempt to open gcc_wmadl_302.b03.lib succeeded
+(gcc_wmadl_302.b03.lib)opec_cus.o
+(gcc_wmadl_302.b03.lib)opec_os.o
+(gcc_wmadl_302.b03.lib)opec_std.o
+(gcc_wmadl_302.b03.lib)opec_fcm.o
+(gcc_wmadl_302.b03.lib)opec_fcmtable.o
+(gcc_wmadl_302.b03.lib)opec_lst.o
+(gcc_wmadl_302.b03.lib)opec_ftr.o
+(gcc_wmadl_302.b03.lib)adl_memory.o
+(gcc_wmadl_302.b03.lib)adl_error.o
+(gcc_wmadl_302.b03.lib)adl_flash.o
+(gcc_wmadl_302.b03.lib)adl_fcm.o
+(gcc_wmadl_302.b03.lib)adl_AppliInit.o
+(gcc_wmadl_302.b03.lib)adl_EventMachine.o
+(gcc_wmadl_302.b03.lib)adl_UnSoHandler.o
+(gcc_wmadl_302.b03.lib)adl_RspHandler.o
+(gcc_wmadl_302.b03.lib)adl_CmdHandler.o
+(gcc_wmadl_302.b03.lib)adl_CmdStackHandler.o
+(gcc_wmadl_302.b03.lib)adl_TimerHandler.o
+(gcc_wmadl_302.b03.lib)adl_sim.o
+(gcc_wmadl_302.b03.lib)adl_sms.o
+(gcc_wmadl_302.b03.lib)adl_call.o
+(gcc_wmadl_302.b03.lib)adl_gprs.o
+(gcc_wmadl_302.b03.lib)adl_str.o
+(gcc_wmadl_302.b03.lib)adl_ad.o
+(gcc_wmadl_302.b03.lib)adl_CmdProcessor.o
+(gcc_wmadl_302.b03.lib)adl_gps.o
+(gcc_wmadl_302.b03.lib)opec_at.o
+(gcc_wmadl_302.b03.lib)opec_io.o
+(gcc_wmadl_302.b03.lib)opec_gpr.o
+(gcc_wmadl_302.b03.lib)opec_ad.o
+(gcc_wmadl_302.b03.lib)opec_gps.o
+(gcc_wmadl_302.b03.lib)adl_traces.o
+(gcc_wmadl_302.b03.lib)adl_gpio.o
+(gcc_wmadl_302.b03.lib)adl_bus.o
+(gcc_wmadl_302.b03.lib)opec_bus.o
+attempt to open /cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a succeeded
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_udivsi3.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_divsi3.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_umodsi3.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_dvmd_tls.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_call_via_rX.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_addsub_sf.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_div_sf.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_si_to_sf.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_sf_to_df.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_thenan_sf.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_addsub_df.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_mul_df.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_div_df.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_eq_df.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_gt_df.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_ge_df.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_si_to_df.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_df_to_si.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_negate_df.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_make_df.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_thenan_df.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_muldi3.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_lshrdi3.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_pack_sf.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_unpack_sf.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_pack_df.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_unpack_df.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_fpcmp_parts_df.o
+attempt to open /cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libg.a failed
+attempt to open /cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/libg.a failed
+attempt to open /cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/libg.a failed
+attempt to open /cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a succeeded
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)atoi.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)ctype_.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)errno.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)impure.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)locale.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)memcmp.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)memcpy.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)memset.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)sprintf.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)strcat.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)strcmp.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)strcpy.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)strlen.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)strncmp.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)strncpy.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)strtol.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)vfprintf.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)wsetup.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)dtoa.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)fflush.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)findfp.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)freer.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)fvwrite.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)fwalk.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)makebuf.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)mallocr.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)mbtowc_r.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)memchr.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)memmove.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)mlock.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)mprec.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)s_isinf.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)sbrkr.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)stdio.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)syscalls.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)writer.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)callocr.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)closer.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)fstatr.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)libcfunc.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)lseekr.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)readr.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libg.a)reent.o
+attempt to open /cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libc.a failed
+attempt to open /cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/libc.a failed
+attempt to open /cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/libc.a failed
+attempt to open /cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/../../../../arm-elf/lib/thumb/interwork/libc.a succeeded
+attempt to open /cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a succeeded
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_modsi3.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_ne_df.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_lt_df.o
+(/cygdrive/c/OpenAT/Tools/GCC/bin/../lib/gcc-lib/arm-elf/3.0.4/thumb/interwork/libgcc.a)_le_df.o
+ 
+---------------------------------------
+ Generation done with SGT v1.2.11
+---------------------------------------

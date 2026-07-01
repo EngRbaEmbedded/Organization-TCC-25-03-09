@@ -1,0 +1,110 @@
+<?xml version="1.0"?>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="../../../WebResources/OpenAT.css"/>
+    <title>
+Wavecom Open AT 3.02 sample - Ping GPRS</title>
+  </head>
+  <body><h1><a href="http://www.wavecom.com/home/index.php"><img border="0" width="250" height="23" src="../../../WebResources/logo.gif"/></a><a href="../../../readme.html" class="LinkH1">
+    Open AT 3.02
+</a>sample - Ping GPRS</h1><ul><li><a href="&#10;    #Changes" class="&#10;    IndexTable&#10;    ">Changes</a></li><li><a href="&#10;    #Application Description" class="&#10;    IndexTable&#10;    ">Application Description</a></li></ul><a name="Changes"><h2>Changes</h2></a><ul><li>V2.00 : Initial revision</li><li>V2.10 : New <a href="&#10;#+GSET">+GSET</a> command to set APN parameters ; 
+  New <a href="&#10;#+PING">+PING</a> parameter to set the destination IP address</li><li>V3.00 : Multi-Uart support</li><li>V3.02 : Additional parameters for the <a href="&#10;#+PING">+PING</a> Command</li></ul><a name="Application Description"><h2>Application Description</h2></a>
+<p>
+This application uses the ADL GPRS service to setup the GPRS bearer, open
+the session and the FCM flows with the ADL GPRS service.<br/>
+The <a href="&#10;#+GSET">+GSET</a> command has to be used to set-up the GPRS connection.
+These command parameters are saved in non volatile memory.<br/>
+Then, with the <a href="&#10;#+PING">+PING</a> command, it sends ping requests to an IP addr and waits the reception of the
+answers.
+</p>
+<p>&nbsp;</p><a name="+GSET">
+        &nbsp;
+    </a><span class="cmdtitle">AT+GSET (GPRS settings command)</span><table border="1" bgcolor="#F5F9FC"><tr><td width="350" class="title">Command</td><td width="350" class="title">Answers</td></tr><tr><td width="350"><b>AT+GSET?</b></td><td width="350">+GSET: 
+                        
+                                &lt;APN&gt;
+                            ,
+                                &lt;UN&gt;
+                            ,
+                                &lt;PW&gt;
+                            ,
+                                &lt;Fixed IP&gt;
+                            <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+GSET=?</b></td><td width="350">+GSET: 
+                            
+                                    (100)
+                                ,
+                                    (50)
+                                ,
+                                    (50)
+                                ,
+                                    (15)
+                                <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+GSET=
+                                &lt;APN&gt;
+                                ,[
+                                &lt;UN&gt;
+                                ],[
+                                &lt;PW&gt;
+                                ],[
+                                &lt;Fixed IP&gt;
+                                ]</b></td><td width="350">+CME ERROR: 3<br/>
+                            or<br/>
+                            OK
+                        </td></tr></table>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="100" class="title">Values range</td><td width="400" class="title">Description</td><td width="100" class="title">Default value</td></tr><tr><td width="100"><b>APN</b></td><td width="100">100</td><td width="400">GPRS APN</td><td width="100">&quot;&quot;</td></tr><tr><td width="100"><b>UN</b></td><td width="100">50</td><td width="400">User Name</td><td width="100">&quot;&quot;</td></tr><tr><td width="100"><b>PW</b></td><td width="100">50</td><td width="400">Password</td><td width="100">&quot;&quot;</td></tr><tr><td width="100"><b>Fixed IP</b></td><td width="100">15</td><td width="400">Fixed IP</td><td width="100">&quot;&quot;</td></tr></table>
+<p>&nbsp;</p><a name="+PING">
+        &nbsp;
+    </a><span class="cmdtitle">AT+PING (PING process command)</span><table border="1" bgcolor="#F5F9FC"><tr><td width="350" class="title">Command</td><td width="350" class="title">Answers</td></tr><tr><td width="350"><b>AT+PING=?</b></td><td width="350">+PING: 
+                            
+                                    (0-2)
+                                ,
+                                    (15)
+                                ,
+                                    (28-u32)
+                                ,
+                                    (28-1500)
+                                ,
+                                    (1-255)
+                                <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+PING?</b></td><td width="350">+PING: 
+                        
+                                &lt;SentNb&gt;
+                            ,
+                                &lt;IP&gt;
+                            ,
+                                &lt;t_size&gt;
+                            ,
+                                &lt;p_size&gt;
+                            ,
+                                &lt;time&gt;
+                            <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+PING=
+                                &lt;mode&gt;
+                                ,[
+                                &lt;IP&gt;
+                                ],[
+                                &lt;t_size&gt;
+                                ],[
+                                &lt;p_size&gt;
+                                ],[
+                                &lt;time&gt;
+                                ]</b></td><td width="350">+CME ERROR: 3<br/>
+                            or<br/>
+                            OK
+                        </td></tr></table>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="100" class="title">Values range</td><td width="400" class="title">Description</td><td width="100" class="title">Default value</td></tr><tr><td width="100"><b>mode</b></td><td width="100">0-2</td><td width="400">0 - disables GPRS session and closes FCM flows.<br/>
+             1 - process the session activation, opens the FCM flow, and 
+                 sends ping packets to the destination address.<br/>
+             2 - restart the ping packets sending.<br/>
+             3 - just process the session activation.</td><td width="100">mandatory</td></tr><tr><td width="100"><b>SentNb</b></td><td width="100">u16</td><td width="400">Number of sent packets on the last data transfer</td><td width="100">NA</td></tr><tr><td width="100"><b>IP</b></td><td width="100">15</td><td width="400">Destination IP address</td><td width="100">&quot;&quot;</td></tr><tr><td width="100"><b>t_size</b></td><td width="100">28-u32</td><td width="400">Total data size to send to the remote host</td><td width="100">400</td></tr><tr><td width="100"><b>p_size</b></td><td width="100">28-1500</td><td width="400">Ping packets size (including the header size)<br/>
+    The number of packets to send is t_size / p_size <br/>
+    The last packet size is t_size % p_size <br/>
+    (with a minimum 28 bytes header size)</td><td width="100">100</td></tr><tr><td width="100"><b>time</b></td><td width="100">1-255</td><td width="400">Time (in 100ms steps) to wait before sending the next packet.</td><td width="100">10</td></tr></table>
+<br/><p class="update">
+Updated : Mon Jun 13 08:58:42 CEST 2005
+</p></body>
+</html>

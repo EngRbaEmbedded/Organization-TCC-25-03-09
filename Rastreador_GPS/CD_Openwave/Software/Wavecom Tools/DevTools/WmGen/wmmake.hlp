@@ -1,0 +1,23 @@
+Usage: wmmake PROJECTNAME [OPTION]...
+Launchs an Open-AT application/library project compilation, according to following options
+
+  -h                Displays this help.
+
+  -c                Cleans previous compilation output before compiling again.
+  all_clean         Just cleans the compilation output.
+
+  -n                Does not browse for libraries dependencies on compilation process.
+
+  -arm              Uses the ARM compiler for code generation
+  -gcc              Uses the GCC compiler for code generation
+
+  -16               Links the application binary for 16 Mbits Flash size based products (A Memory)
+  -32               Links the application binary for 32 Mbits Flash size based products (B Memory)
+  -32W              Links the application binary for P51 based products (B Memory)
+
+  -fulldebug        Defines the __DEBUG_APP__ & __DEBUG_FULL__ flags at compilation time
+  -debug            Defines just the __DEBUG_APP__ flag at compilation time (default)
+  -release          Does not define any debug flag at compilation time
+
+Note that without any option, wmmake launchs the compilation with the default compiler & memory size
+defined in Open-AT Settings Application.

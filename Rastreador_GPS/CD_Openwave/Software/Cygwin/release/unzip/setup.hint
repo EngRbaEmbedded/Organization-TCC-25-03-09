@@ -1,0 +1,9 @@
+category: Archive
+requires: cygwin
+sdesc: "A utility for unpacking zip files"
+ldesc: "unzip will list, test, or extract files from a ZIP archive, commonly
+found on MS-DOS systems.  A companion program, zip, creates ZIP
+archives; both programs are compatible with archives created by
+PKWARE's PKZIP and PKUNZIP for MS-DOS, but in many cases the program
+options or default behaviors differ. This version also has
+(de)cryption support."

@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="../../../WebResources/OpenAT.css"/>
+    <title>
+Wavecom Open AT 3.02 sample - LCD Clock</title>
+  </head>
+  <body><h1><a href="http://www.wavecom.com/home/index.php"><img border="0" width="250" height="23" src="../../../WebResources/logo.gif"/></a><a href="../../../readme.html" class="LinkH1">
+    Open AT 3.02
+</a>sample - LCD Clock</h1><ul><li><a href="&#10;    #Changes" class="&#10;    IndexTable&#10;    ">Changes</a></li><li><a href="&#10;    #Dependencies" class="&#10;    IndexTable&#10;    ">Dependencies</a></li><li><a href="&#10;    #Application Description" class="&#10;    IndexTable&#10;    ">Application Description</a></li></ul><a name="Changes"><h2>Changes</h2></a><ul><li>V1.10 : Initial revision</li><li>V2.00 : Now uses ADL ; The <a href="&#10;#+LCDSTART">+LCDSTART</a> command disables/enables the application</li><li>V3.00 : Multi-Uart support ; <a href="&#10;../Libraries/MultiApp/multiapp.html&#10;">MultiApp</a> library support</li></ul><a name="Dependencies"><h2>Dependencies</h2></a>
+<p>
+This sample depends on the following libraries :
+<ul><li><a href="../Libraries/MultiApp/multiapp.html">MultiApp</a><br/>
+This MultiApp sample library provides start/stop mechanism to handle several running ADL applications. <br/>&nbsp;</li><li><a href="../Libraries/Drivers/drivers.html">Drivers</a><br/>
+This Drivers sample ADL Library allows applications to use directly some
+specefic devices, plugged on SPI, I2C or Parallel bus. <br/>&nbsp;</li></ul>
+</p>
+<a name="Application Description"><h2>Application Description</h2></a>
+<p>
+This application automaticaly gets the current time
+                        from the SMS service center, and displays it on a LCD,
+                        using the bus API for I2C, SPI and parallel bus, and
+                        the LCD drivers of the <a href="&#10;../Libraries/Drivers/drivers.html&#10;">Drivers</a> library.
+</p>
+<p>
+As this application uses the <a href="&#10;../Libraries/MultiApp/multiapp.html&#10;">MultiApp</a> library, the following start/stop command has to be
+used to control the application execution.
+</p>
+<p>&nbsp;</p><a name="+LCDSTART">
+        &nbsp;
+    </a><span class="cmdtitle">AT+LCDSTART (LCD Clock start/stop command)</span><table border="1" bgcolor="#F5F9FC"><tr><td width="350" class="title">Command</td><td width="350" class="title">Answers</td></tr><tr><td width="350"><b>AT+LCDSTART?</b></td><td width="350">+LCDSTART: 
+                        
+                                &lt;state&gt;
+                            <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+LCDSTART=?</b></td><td width="350">+LCDSTART: 
+                            
+                                    (0-1)
+                                <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+LCDSTART=
+                                &lt;state&gt;
+                                </b></td><td width="350">+CME ERROR: 3<br/>
+                            or<br/>
+                            OK
+                        </td></tr></table>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="100" class="title">Values range</td><td width="400" class="title">Description</td><td width="100" class="title">Default value</td></tr><tr><td width="100"><b>state</b></td><td width="100">0-1</td><td width="400">The current application running state. This parameter is stored in non-volatile memory.</td><td width="100">0</td></tr></table>
+<p>
+The init entry point sent to the <a href="&#10;../Libraries/MultiApp/multiapp.html&#10;">MultiApp</a> library is the <span class="code">lcdclk_init()</span> function.
+The start/stop entry points linked to the <a href="&#10;#+LCDSTART">+LCDSTART</a> command are the <span class="code">lcdclock_Start()</span> and <span class="code">lcdclock_Stop()</span> functions.
+</p>
+
+<p>
+This application displays the current time and date on a LCD, using the bus
+API for IIC, SPI or Parallel bus, and the LCD drivers of the <a href="&#10;../Libraries/Drivers/drivers.html&#10;">Drivers</a> sample
+library.<br/>
+The LCD parameters are set via the <a href="&#10;#+LCDSET">+LCDSET</a> command :
+</p>
+<p>&nbsp;</p><a name="+LCDSET">
+        &nbsp;
+    </a><span class="cmdtitle">AT+LCDSET (LCD settings command)</span><table border="1" bgcolor="#F5F9FC"><tr><td width="350" class="title">Command</td><td width="350" class="title">Answers</td></tr><tr><td width="350"><b>AT+LCDSET?</b></td><td width="350">+LCDSET: 
+                        
+                                &lt;lcd&gt;
+                            <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+LCDSET=?</b></td><td width="350">+LCDSET: 
+                            
+                                    (0-2)
+                                <br/>
+                        OK
+                    </td></tr><tr><td width="350"><b>AT+LCDSET=
+                                &lt;lcd&gt;
+                                </b></td><td width="350">+CME ERROR: 3<br/>
+                            or<br/>
+                            OK
+                        </td></tr></table>
+    &nbsp;<br/><table border="1" bgcolor="#F5F9FC"><tr><td width="100" class="title">Parameter</td><td width="100" class="title">Values range</td><td width="400" class="title">Description</td><td width="100" class="title">Default value</td></tr><tr><td width="100"><b>lcd</b></td><td width="100">0-2</td><td width="400">0 to use Samsung KS0719 SPI LCD driver<br/>
+                    1 to use IIC via PCF8574 LCD driver<br/>
+                    2 to use Parallel LCD driver</td><td width="100">unset</td></tr></table>
+
+
+
+<p>
+The first time the application is downloaded, it sends an SMS to itself, using
+the first entry of the MSISDN (&quot;ON&quot; in +CPBS command) phonebook returned by
+the +CNUM command. This entry should be correctly set, otherwise the
+application will not work.
+</p><p>
+ When the SMS is received, the time and date are set using &quot;AT+CCLK&quot; command,
+and starts displaying it on the current LCD. The current year is stored in a
+flash object.
+</p><p>
+ On further application executions, the current year is compared to the stored
+one, and if they are equals, the SMS initialization is not done, because the
+current date was kept.
+</p>
+
+<br/><p class="update">
+Updated : Mon Jun 13 08:58:42 CEST 2005
+</p></body>
+</html>

@@ -1,0 +1,85 @@
+/********************************************************************************************/
+/*  main.c   -  Copyright Wavecom S.A. (c) 2002                                             */
+/*                                                                                          */
+/*                                                                                          */
+/* DISCLAIMER OF WARRANTY                                                                   */
+/* ======================                                                                   */
+/* This Software is provided free of charge on an 'as is' basis. No warranty is given       */
+/* by Wavecom S.A. in relation to the Software of the uses to which it may be put by you,   */
+/* the user, or its merchantability, fitness or suitability for any particular purpose      */
+/* or conditions; and/or that the use of the Software and all documentation relating        */
+/* thereto by the Licensee will not infringe any third party copyright or other             */
+/* intellectual property rights. Wavecom S.A. shall furthermore be under no obligation      */
+/* to provide support of any nature for the Software and the Documentation.                 */
+/*                                                                                          */
+/* LIMIT OF LIABILITY                                                                       */
+/* ==================                                                                       */
+/* In no event shall Wavecom S.A. be liable for any loss or damages whatsoever or howsoever */
+/* caused arising directly or indirectly in connection with this licence, the Software,     */
+/* its use or otherwise except to the extent that such liability may not be lawfully        */
+/* excluded. Notwithstanding the generality of the foregoing, Wavecom S.A. expressly        */
+/* excludes liability for indirect, special, incidental or consequential loss or damage     */
+/* which may arise in respect of the Software or its use, or in respect of other equipment  */
+/* or property, or for loss of profit, business, revenue, goodwill or anticipated savings.  */
+/*                                                                                          */
+/********************************************************************************************/
+
+/***************************************************************************/
+/*  File       : main.c                                                    */
+/*-------------------------------------------------------------------------*/
+/*  Object     : Customer application                                      */
+/*                                                                         */
+/*  contents   : ADL Main                                                  */
+/*                                                                         */
+/*
+    $Log:   U:/projet/mmi/pvcsarch/archives/open-at/SAMPLES/adl/Duplex_Data/src/main.c-arc  $
+ * 
+ *    Rev 1.3   Dec 08 2003 14:54:18   dpo
+ * * Use Multi-App process
+ * * Flash API update
+ *  13.11.03 | dpo    | 1.2            | * Multi-uart update                
+ * ----------+--------+----------------+-------------------------------------
+ *  18.12.02 | fdn    | 1.0            | Initial revision.                  
+ * ----------+--------+----------------+-------------------------------------
+*/
+/****************************************************************************/
+
+/* includes */
+#include "adl_global.h"
+#include "multi_app.h"
+#include "duplex_data.h"
+
+
+/***************************************************************************/
+/*  Mandatory variables                                                    */
+/*-------------------------------------------------------------------------*/
+/*  wm_apmCustomStack                                                      */
+/*  wm_apmCustomStackSize                                                  */
+/*-------------------------------------------------------------------------*/
+/***************************************************************************/
+u32 wm_apmCustomStack[256];
+const u16 wm_apmCustomStackSize = sizeof(wm_apmCustomStack);
+
+
+/***************************************************************************/
+/*  Function   : adl_main                                                  */
+/*-------------------------------------------------------------------------*/
+/*  Objet      : Customer ADL application initialisation                   */
+/*                                                                         */
+/*  Return     :                                                           */
+/*                                                                         */
+/*-------------------------------------------------------------------------*/
+/*  Variable Name     |IN |OUT|GLB|  Utilisation                           */
+/*--------------------+---+---+---+----------------------------------------*/
+/*  adlInitType       |   |   |   |  Application starting mode             */
+/***************************************************************************/
+void adl_main(adl_InitType_e adlInitType)
+{   
+    /* Duplex Data test application */
+    TRACE (( 1, "Duplex Data sample main" ));
+    TRACE (( 1, __DATE__ ));
+    TRACE (( 1, __TIME__ ));
+    
+    // Load Duplex Data sample
+    ma_LoadApplication ( adlInitType, dxdata_init );
+}

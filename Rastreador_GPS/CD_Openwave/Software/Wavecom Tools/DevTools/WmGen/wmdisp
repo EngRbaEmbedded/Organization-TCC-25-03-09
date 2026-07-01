@@ -1,0 +1,25 @@
+#! /bin/bash
+
+# Check file
+if [ ! -f "$1" ]
+then
+    echo "Makefile ($1) not found..." 1>&2
+    exit 1
+fi
+
+# Check parameter
+if [ -z "$2" ]
+then
+    echo No parameter provided... 1>&2
+    exit 1
+fi
+
+# Check for file type
+if [ "${1%%.mak}" == "$1" ]
+then
+    # XML file : use the display.xsl stylesheet to display required node value
+    xsltproc --param Node $2 $WMATHOME/TgtGen/WmGen/xsl/display.xsl $1 2> /dev/null
+else
+    # Makefile : Use the wmdisp.mak makefile to display required variable from required makefile
+    make disp -f $WMATHOME/TgtGen/WmGen/wmdisp.mak TARGET=$1 VAR=$2 2> /dev/null
+fi
